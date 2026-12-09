@@ -570,6 +570,13 @@ html.js .reveal.is-in { opacity: 1; transform: none; }
 .facts dt { color: var(--dim); }
 .facts__links a { white-space: nowrap; text-decoration: underline; text-decoration-color: var(--hair-2); text-underline-offset: 4px; transition: text-decoration-color .2s ease; }
 .facts__links a:hover { text-decoration-color: currentColor; }
+.course-langs button { padding: 0; color: var(--dim); text-decoration: underline; text-decoration-color: transparent; text-underline-offset: 4px; transition: color .25s ease, text-decoration-color .25s ease; }
+.course-langs button:hover { color: var(--fg); }
+.course-langs button[aria-pressed='true'] { color: var(--fg); text-decoration-color: currentColor; }
+/* the course site and videos of a newly picked course language */
+.swap-in { display: inline-block; animation: swap-in .5s var(--ease) both; animation-delay: calc(var(--i, 0) * 70ms); }
+li.swap-in { display: list-item; }
+@keyframes swap-in { from { opacity: 0; transform: translateY(8px); filter: blur(3px); } to { opacity: 1; transform: none; filter: none; } }
 .lessons { grid-column: 8 / 13; }
 .lessons__unit h3 { font-size: 13px; font-weight: 500; color: var(--slate); padding: 28px 0 10px; letter-spacing: .02em; }
 .season { padding: 32px 0; border-top: 1px solid var(--hair-2); }

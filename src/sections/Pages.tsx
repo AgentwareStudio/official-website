@@ -1,15 +1,15 @@
-import type { ReactNode } from 'react';
+import { useState, type CSSProperties, type ReactNode } from 'react';
 import { LINKS, learn, ui } from '../content';
 import { T } from '../lib';
-import { courseLink, courseVideos, href, locale } from '../i18n';
+import { courseVideos, href, locale } from '../i18n';
 
 // Read at render time: one build renders every locale in turn.
 const showEn = () => locale !== 'en';
 /** `en`: the English label under a translated one (not on English pages); `sub`: a note shown on every page. */
-function JoinLink({ to, label, en, sub, primary = false }: { to: string; label: ReactNode; en?: string; sub?: string; primary?: boolean }) {
+function JoinLink({ to, label, en, sub, primary = false, className, style }: { to: string; label: ReactNode; en?: string; sub?: string; primary?: boolean; className?: string; style?: CSSProperties }) {
   const ext = to.startsWith('http');
   return (
-    <li>
+    <li className={className} style={style}>
       <a className={`join-link ${primary ? 'is-primary' : ''}`} href={ext ? to : href(to)} {...(ext ? { target: '_blank', rel: 'noopener' } : {})}>
         <span className="join-link__zh">{label}</span>
         {(sub || (en && showEn())) && <span className="join-link__en" lang="en">{sub ?? en}</span>}
@@ -48,11 +48,20 @@ const COURSE_NAMES = [['zh-CN', 'AI 抽卡毕业课'], ['ja', 'AIガチャ卒業
 const COURSE_LANGS = [['zh-CN', '中文'], ['ja', '日本語'], ['en', 'English']] as const;
 /** A video channel's link text: the site, then the language (each with its own lang, for the fonts). */
 const videoLabel = (v: ReturnType<typeof courseVideos>[number], sep: string) => <><span lang="en">{v.site}</span>{sep}<span lang={v.lang}>{v.name}</span></>;
+/** Fades in a block that replaced another after a course-language switch (`i`: its place, for a short stagger). */
+const swapIn = (on: boolean, i = 0) => (on ? { className: 'swap-in', style: { '--i': i } as CSSProperties } : {});
 const dotted = (items: readonly (readonly [string, string])[]) =>
   items.map(([l, t], i) => <span key={l} lang={l}>{i > 0 && ' · '}{t}</span>);
 
 export function LearnPage() {
   const c = learn.course;
+  // The course language whose course site and videos are shown: the page's own, until the visitor picks another
+  // under the course languages (the page itself stays in its language). `switched` animates only after a pick.
+  const [courseLang, setCourseLang] = useState<string>(() => (COURSE_LANGS.some(([l]) => l === locale) ? locale : 'en'));
+  const [switched, setSwitched] = useState(false);
+  const pick = (l: string) => { if (l !== courseLang) { setCourseLang(l); setSwitched(true); } };
+  const course = LINKS.course[courseLang];
+  const videos = courseVideos().filter((v) => v.lang === courseLang);
   return (
     <>
       <PageHero crumb="COURSES & LABS" title={learn.title} en={learn.en} lead={learn.lead} status={learn.status} motto={learn.motto} lang={learn.lang} />
@@ -64,16 +73,21 @@ export function LearnPage() {
               <h2 className="course__title" id="ai-gacha-t">{c.name}<em>{dotted(COURSE_NAMES.filter(([, n]) => n !== c.name))}</em></h2>
               <p className="course__desc">{c.body}</p>
               <dl className="facts">
-                <div><dt>{c.langs}</dt><dd>{dotted(COURSE_LANGS)}</dd></div>
+                <div>
+                  <dt>{c.langs}</dt>
+                  <dd className="course-langs">{COURSE_LANGS.map(([l, t], i) => (
+                    <span key={l}>{i > 0 && ' · '}<button type="button" lang={l} aria-pressed={l === courseLang} onClick={() => pick(l)}>{t}</button></span>
+                  ))}</dd>
+                </div>
                 <div>
                   <dt>{ui.learn.videos}</dt>
-                  <dd className="facts__links">{courseVideos().map((v, i) => (
-                    <span key={v.to}>{i > 0 && '\u00a0· '}<a href={v.to} target="_blank" rel="noopener">{videoLabel(v, ' ')}</a></span>
+                  <dd className="facts__links" aria-live="polite">{videos.map((v, i) => (
+                    <span key={v.to} {...swapIn(switched, i)}>{i > 0 && '\u00a0· '}<a href={v.to} target="_blank" rel="noopener">{videoLabel(v, ' ')}</a></span>
                   ))}</dd>
                 </div>
               </dl>
               <ul className="join__actions course__go">
-                <JoinLink primary to={courseLink()} label={ui.learn.actions[0]} sub="learn.agentware.studio" />
+                <JoinLink key={course} primary to={course} label={ui.learn.actions[0]} sub="learn.agentware.studio" {...swapIn(switched)} />
               </ul>
             </div>
           </div>
@@ -93,8 +107,8 @@ export function LearnPage() {
         <div className="wrap page-cta__inner">
           <h2 className="h-section"><T>{learn.cta}</T></h2>
           <ul className="join__actions">
-            <JoinLink primary to={courseLink()} label={ui.learn.actions[0]} sub="learn.agentware.studio" />
-            {courseVideos().map((v) => <JoinLink key={v.to} to={v.to} label={videoLabel(v, ' · ')} sub={v.sub} />)}
+            <JoinLink key={course} primary to={course} label={ui.learn.actions[0]} sub="learn.agentware.studio" {...swapIn(switched)} />
+            {videos.map((v, i) => <JoinLink key={v.to} to={v.to} label={videoLabel(v, ' · ')} sub={v.sub} {...swapIn(switched, i + 1)} />)}
           </ul>
         </div>
       </section>
