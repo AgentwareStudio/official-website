@@ -7,6 +7,9 @@ export const LINKS = {
   youtube: 'https://www.youtube.com/@agentwarestudio',
   // channels in the page's language; other languages use the main channel (youtube above)
   youtubeByLocale: { 'zh-CN': 'https://www.youtube.com/@agentwarecn', ja: 'https://www.youtube.com/@agentwareJapan' } as Record<string, string>,
+  // the studio's Bilibili space, and the first course's collection there (Chinese)
+  bilibili: 'https://space.bilibili.com/692442045',
+  bilibiliCourse: 'https://space.bilibili.com/692442045/lists/9394453?type=season',
   // all courses live under this one site (the first: /ai-gacha/), so the official site links to its root only
   learn: 'https://learn.agentware.studio',
   // the first course in each of its languages: the course introduction pages' buttons go straight to it
@@ -306,7 +309,7 @@ export const ui = {
       verifyFail: '验收未通过：需要人的决定', handback: '停止行动，说明原因与已完成部分，交还人类',
     },
   },
-  learn: { seasonsAria: '三季课程', actions: ['进入课程网站', '订阅 YouTube 频道'] },
+  learn: { seasonsAria: '三季课程', actions: ['进入课程网站'], videos: '课程视频' },
   /** Home pages of the locales without a course introduction of their own (ko, es, fr, de, pt-BR): under the course
    *  card, before the course languages. Empty for zh-CN, en and ja. */
   learnNote: '',

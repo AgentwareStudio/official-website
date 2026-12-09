@@ -65,7 +65,7 @@ UI['en'] = dict(
         ],
         # U+2060 (word joiner) keeps “hands-on” on one line in large headings
         cta='Interactive labs and an AI tutor come with every course—|try them hands-\u2060on right now',
-        actions=['Enter Course Site', 'Subscribe on YouTube'],
+        actions=['Enter Course Site'], videos='Course videos',
         card=dict(title='AI Courses & Labs', body='A good technical course should be a solid piece of work in its own right. Built by practicing engineers, pairing visual animations with interactive web labs and runnable templates.', action='Visit Course Site ↗'),
     ),
     nf=dict(title='This address has no page', lead='The link may have changed. Go back home, or open the curriculum.', actions=['Back to home', 'Open Curriculum']),
@@ -133,7 +133,7 @@ UI['ja'] = dict(
                  body='架空の製造業の6つの業務課題（週報の自動集約、問い合わせメールの仕分け、社内規定 Q&A、社内ツール用 MCP サーバー、複数エージェントによる調査、取引先エージェントとの連携）を題材に、構成案の設計、コンテキスト設計、n8n・Dify・コードでの実装から、攻撃テスト、合格率の評価、ROI 試算までを一通りやり遂げ、そのまま本番導入に使えるシステムを仕上げます。'),
         ],
         cta='すべての講座にミニゲームと AI アシスタントを収録。|今すぐブラウザで試せます',
-        actions=['講座サイトへ', 'YouTube を見る'],
+        actions=['講座サイトへ'], videos='講座動画',
         card=dict(title='AI 公開講座', body='現場の研究開発チームが一から制作する実践講座。仕組みがひと目でわかるアニメーション、ブラウザで試せる演習、そのまま動かせるテンプレートを揃えています。', action='講座サイトへ ↗'),
     ),
     nf=dict(title='このアドレスにページはありません', lead='リンクが変わった可能性があります。ホームに戻るか、講座を開いてください。', actions=['ホームに戻る', 'AI 講座']),

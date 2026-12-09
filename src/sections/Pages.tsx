@@ -1,11 +1,12 @@
+import type { ReactNode } from 'react';
 import { LINKS, learn, ui } from '../content';
 import { T } from '../lib';
-import { courseLink, href, locale, youtubeLink } from '../i18n';
+import { courseLink, courseVideos, href, locale } from '../i18n';
 
 // Read at render time: one build renders every locale in turn.
 const showEn = () => locale !== 'en';
 /** `en`: the English label under a translated one (not on English pages); `sub`: a note shown on every page. */
-function JoinLink({ to, label, en, sub, primary = false }: { to: string; label: string; en?: string; sub?: string; primary?: boolean }) {
+function JoinLink({ to, label, en, sub, primary = false }: { to: string; label: ReactNode; en?: string; sub?: string; primary?: boolean }) {
   const ext = to.startsWith('http');
   return (
     <li>
@@ -45,6 +46,8 @@ function PageHero({ crumb, title, en, lead, status, motto, lang }: { crumb: stri
 // lang so it renders in that language's font (the ja/ko subsets cannot show simplified Chinese).
 const COURSE_NAMES = [['zh-CN', 'AI 抽卡毕业课'], ['ja', 'AIガチャ卒業講座'], ['en', 'Graduating from AI Gacha']] as const;
 const COURSE_LANGS = [['zh-CN', '中文'], ['ja', '日本語'], ['en', 'English']] as const;
+/** A video channel's link text: the site, then the language (each with its own lang, for the fonts). */
+const videoLabel = (v: ReturnType<typeof courseVideos>[number], sep: string) => <><span lang="en">{v.site}</span>{sep}<span lang={v.lang}>{v.name}</span></>;
 const dotted = (items: readonly (readonly [string, string])[]) =>
   items.map(([l, t], i) => <span key={l} lang={l}>{i > 0 && ' · '}{t}</span>);
 
@@ -62,6 +65,12 @@ export function LearnPage() {
               <p className="course__desc">{c.body}</p>
               <dl className="facts">
                 <div><dt>{c.langs}</dt><dd>{dotted(COURSE_LANGS)}</dd></div>
+                <div>
+                  <dt>{ui.learn.videos}</dt>
+                  <dd className="facts__links">{courseVideos().map((v, i) => (
+                    <span key={v.to}>{i > 0 && '\u00a0· '}<a href={v.to} target="_blank" rel="noopener">{videoLabel(v, ' ')}</a></span>
+                  ))}</dd>
+                </div>
               </dl>
               <ul className="join__actions course__go">
                 <JoinLink primary to={courseLink()} label={ui.learn.actions[0]} sub="learn.agentware.studio" />
@@ -85,7 +94,7 @@ export function LearnPage() {
           <h2 className="h-section"><T>{learn.cta}</T></h2>
           <ul className="join__actions">
             <JoinLink primary to={courseLink()} label={ui.learn.actions[0]} sub="learn.agentware.studio" />
-            <JoinLink to={youtubeLink()} label={ui.learn.actions[1]} sub="YouTube" />
+            {courseVideos().map((v) => <JoinLink key={v.to} to={v.to} label={videoLabel(v, ' · ')} sub={v.sub} />)}
           </ul>
         </div>
       </section>

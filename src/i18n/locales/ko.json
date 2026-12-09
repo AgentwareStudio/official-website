@@ -463,9 +463,9 @@
   "learn": {
    "seasonsAria": "세 개의 시즌",
    "actions": [
-    "Enter Course Site",
-    "Subscribe on YouTube"
-   ]
+    "Enter Course Site"
+   ],
+   "videos": "Course videos"
   },
   "nf": {
    "title": "이 주소에는 페이지가 없습니다",

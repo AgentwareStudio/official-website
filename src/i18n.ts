@@ -62,6 +62,14 @@ setLocale(locale, null);
 /** The YouTube channel in the current page's language (the main channel for the others). */
 export const youtubeLink = () => C.LINKS.youtubeByLocale[locale] ?? C.LINKS.youtube;
 
+/** The first course's videos: its Bilibili collection (Chinese) and the YouTube channel of each course language. */
+export const courseVideos = () => [
+  { site: 'Bilibili', lang: 'zh-CN', name: '中文', to: C.LINKS.bilibiliCourse, sub: 'bilibili.com' },
+  { site: 'YouTube', lang: 'zh-CN', name: '中文', to: C.LINKS.youtubeByLocale['zh-CN'], sub: '@agentwarecn' },
+  { site: 'YouTube', lang: 'ja', name: '日本語', to: C.LINKS.youtubeByLocale.ja, sub: '@agentwareJapan' },
+  { site: 'YouTube', lang: 'en', name: 'English', to: C.LINKS.youtube, sub: '@agentwarestudio' },
+];
+
 /** The course introduction (/learn/) exists in these languages only, like the course itself; the other locales link to
  *  the English page (their old addresses redirect there, public/_redirects). */
 export const LEARN_LOCALES: Locale[] = ['en', 'zh-CN', 'ja'];

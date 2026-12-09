@@ -201,7 +201,7 @@ def build(loc: str):
     ui = dict(U['ui'])
     ui['learn'] = {k: U['learn'][k] for k in ('seasonsAria', 'actions')}
     if lc:
-        ui['learn']['actions'] = lc['actions']
+        ui['learn'].update(actions=lc['actions'], videos=lc['videos'])
     ui['nf'] = U['nf']
     ui.pop('studioActions', None)
 

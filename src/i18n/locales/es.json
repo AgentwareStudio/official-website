@@ -463,9 +463,9 @@
   "learn": {
    "seasonsAria": "Tres temporadas",
    "actions": [
-    "Enter Course Site",
-    "Subscribe on YouTube"
-   ]
+    "Enter Course Site"
+   ],
+   "videos": "Course videos"
   },
   "nf": {
    "title": "Esta dirección no tiene página",

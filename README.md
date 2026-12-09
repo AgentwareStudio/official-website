@@ -18,7 +18,7 @@ Core framing on this site:
 
 The home page walks through the paradigm shift (tool era → copilot era → delegation era), what Agentware is not, the architecture, a runnable execution-loop demo, the four pillars, the manifesto, and Agentware Studio itself.
 
-`/learn` introduces the open curriculum and its first course, *Graduating from AI Gacha*, and links to the course site at learn.agentware.studio. Episode lists live on the course site, not here.
+`/learn` introduces the open curriculum and its first course, *Graduating from AI Gacha*, and links to the course site at learn.agentware.studio and to the course videos (the Bilibili collection and the Chinese, Japanese and English YouTube channels, `courseVideos()` in `src/i18n.ts`). Episode lists live on the course site, not here.
 
 The blog and AIKit are separate projects: this site has no blog page and does not link to aikit.pro yet.
 

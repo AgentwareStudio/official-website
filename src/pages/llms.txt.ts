@@ -87,6 +87,7 @@ ${languages}
 - [YouTube](${LINKS.youtube}): Official Agentware Studio YouTube channel.
 - [YouTube (Chinese)](${LINKS.youtubeByLocale['zh-CN']}): The Chinese-language channel.
 - [YouTube (Japanese)](${LINKS.youtubeByLocale.ja}): The Japanese-language channel.
+- [Bilibili](${LINKS.bilibili}): The studio's Bilibili space, with the Chinese course videos.
 `;
   return new Response(text, { headers: { 'Content-Type': 'text/plain; charset=utf-8' } });
 }

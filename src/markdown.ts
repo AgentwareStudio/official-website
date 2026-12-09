@@ -3,7 +3,7 @@
 // HTML (content.ts with the locale's messages), never converted from the HTML; blog pages come from the stored
 // Markdown (src/blog/markdown.ts).
 import * as C from './content';
-import { LOCALES, courseLink, href, messagesFor, setLocale, youtubeLink, type Locale } from './i18n';
+import { LOCALES, courseLink, courseVideos, href, messagesFor, setLocale, youtubeLink, type Locale } from './i18n';
 import { SITE, pageAlternates, pageMeta, pageSub, pageUrl } from './meta';
 import { WECHAT } from './newsletter/config';
 import { NEWSLETTER } from './newsletter/strings';
@@ -82,7 +82,7 @@ function homeBody() {
       + (it.href && it.action ? `\n\n[${label(text(it.action).replace(/\s*[↗→]$/, ''))}](${it.href.startsWith('http') ? it.href : SITE + href(it.href)})` : '')
       + (it.href === '/learn/' && ui.learnNote ? `\n\n${ui.learnNote} 中文 · English · 日本語` : '')).join('\n\n'));
 
-  out.push(`## Links\n\n- GitHub: ${LINKS.github}\n- X: ${LINKS.x}\n- YouTube: ${youtubeLink()}\n- Course site: ${LINKS.learn}`);
+  out.push(`## Links\n\n- GitHub: ${LINKS.github}\n- X: ${LINKS.x}\n- YouTube: ${youtubeLink()}\n- Bilibili: ${LINKS.bilibili}\n- Course site: ${LINKS.learn}`);
   return out.join('\n\n');
 }
 
@@ -93,8 +93,9 @@ function learnBody() {
   return [
     `## ${text(learn.title)}${learn.en && learn.en !== learn.title ? ` · ${learn.en}` : ''}\n\n> ${learn.motto.map(text).filter(Boolean).join(' ')}\n\n${text(learn.lead)}\n\n${text(learn.status)}`,
     `## ${text(c.name)}\n\n${text(c.body)}\n\n${text(c.langs)}: 中文 · 日本語 · English\n\n`
+      + `${text(ui.learn.videos)}:\n\n${courseVideos().map((v) => `- [${v.site} · ${v.name}](${v.to})`).join('\n')}\n\n`
       + learn.seasons.map((s) => `### ${s.no}: ${[s.zh, s.en].filter(Boolean).join(' · ')}\n\n${s.specs ? `${text(s.specs)}\n\n` : ''}${text(s.body)}`).join('\n\n'),
-    `## ${text(learn.cta)}\n\n- [${label(ui.learn.actions[0])}](${courseLink()})\n- [${label(ui.learn.actions[1])}](${youtubeLink()})`,
+    `## ${text(learn.cta)}\n\n- [${label(ui.learn.actions[0])}](${courseLink()})`,
   ].join('\n\n');
 }
 
