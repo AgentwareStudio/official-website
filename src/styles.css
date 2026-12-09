@@ -566,17 +566,23 @@ html.js .reveal.is-in { opacity: 1; transform: none; }
 .course__title em { display: block; font-size: .56em; color: var(--slate); margin-top: 8px; }
 .course__desc { margin-top: 20px; color: var(--slate); font-size: 15px; line-height: 1.85; font-weight: 300; }
 .facts { margin-top: 28px; border-top: 1px solid var(--hair); }
-.facts div { display: grid; grid-template-columns: minmax(6em, max-content) minmax(0, 1fr); gap: 12px; padding: 12px 0; border-bottom: 1px solid var(--hair); font-size: 14px; }
+.facts > div { display: grid; grid-template-columns: minmax(6em, max-content) minmax(0, 1fr); gap: 12px; padding: 12px 0; border-bottom: 1px solid var(--hair); font-size: 14px; }
 .facts dt { color: var(--dim); }
 .facts__links a { white-space: nowrap; text-decoration: underline; text-decoration-color: var(--hair-2); text-underline-offset: 4px; transition: text-decoration-color .2s ease; }
 .facts__links a:hover { text-decoration-color: currentColor; }
-.course-langs button { padding: 0; color: var(--dim); text-decoration: underline; text-decoration-color: transparent; text-underline-offset: 4px; transition: color .25s ease, text-decoration-color .25s ease; }
-.course-langs button:hover { color: var(--fg); }
-.course-langs button[aria-pressed='true'] { color: var(--fg); text-decoration-color: currentColor; }
-/* the course site and videos of a newly picked course language */
-.swap-in { display: inline-block; animation: swap-in .5s var(--ease) both; animation-delay: calc(var(--i, 0) * 70ms); }
-li.swap-in { display: list-item; }
-@keyframes swap-in { from { opacity: 0; transform: translateY(8px); filter: blur(3px); } to { opacity: 1; transform: none; filter: none; } }
+.lang-switch { position: relative; display: inline-block; }
+.lang-switch button { padding: 0; color: var(--dim); text-decoration: underline; text-decoration-color: transparent; text-underline-offset: 4px; transition: color .45s var(--ease), text-decoration-color .2s ease; }
+.lang-switch button:hover, .lang-switch button[aria-pressed='true'] { color: var(--fg); }
+/* before the bar is measured (and without JavaScript) the picked language is underlined */
+.lang-switch:not(.is-measured) button[aria-pressed='true'] { text-decoration-color: currentColor; }
+.lang-switch__sep { color: var(--dim); }
+.lang-switch__bar { position: absolute; left: 0; bottom: -4px; height: 1px; background: var(--fg); transition: transform .6s var(--ease), width .6s var(--ease); }
+/* course-language panels (src/sections/CourseSwitch.tsx): the current one in flow, the others waiting to either side */
+.slides { position: relative; overflow: hidden; touch-action: pan-y; transition: height .6s var(--ease); }
+.slides__panel { transition: transform .7s var(--ease), opacity .5s var(--ease); }
+.slides__panel:not(.is-current) { position: absolute; inset: 0 0 auto; opacity: 0; }
+.slides.is-dragging .slides__panel { transition: none; opacity: 1; }
+.slides a { -webkit-user-drag: none; }
 .lessons { grid-column: 8 / 13; }
 .lessons__unit h3 { font-size: 13px; font-weight: 500; color: var(--slate); padding: 28px 0 10px; letter-spacing: .02em; }
 .season { padding: 32px 0; border-top: 1px solid var(--hair-2); }
@@ -590,7 +596,8 @@ li.swap-in { display: list-item; }
 .page-cta { padding: clamp(96px, 12vw, 160px) 0; }
 .page-cta__inner { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--col-gap); align-items: end; }
 .page-cta__inner .h-section { grid-column: 1 / 8; }
-.page-cta__inner .join__actions { grid-column: 8 / 13; }
+.page-cta__actions { grid-column: 8 / 13; }
+.join__actions--more { border-top: 0; }
 
 /* Newsletter: /start/ (sign-up) and /start/confirm/ */
 .nl-hero__lead { margin-top: clamp(28px, 3vw, 40px); max-width: 38em; }
@@ -972,8 +979,9 @@ html.js .dock.is-docked::before { transform: scaleX(1); }
   .page-hero__foot > :last-child { margin-top: 20px; }
   .course__side, .lessons { grid-column: 1 / -1; }
   .course__sticky { position: static; margin-bottom: 40px; }
-  .page-cta__inner .h-section, .page-cta__inner .join__actions { grid-column: 1 / -1; }
-  .page-cta__inner .join__actions { margin-top: 40px; }
+  .page-cta__inner .h-section, .page-cta__actions { grid-column: 1 / -1; }
+  .page-cta__actions { margin-top: 40px; }
+  .page-cta__actions .join__actions { margin-top: 0; }
 }
 @media (max-width: 640px) {
   :root { --gutter: 20px; --header-h: 64px; }
@@ -1005,7 +1013,7 @@ html.js .dock.is-docked::before { transform: scaleX(1); }
   .era-card__motto { font-size: 40px; }
   .join-link { grid-template-columns: 1fr auto; }
   .join-link__en { display: none; }
-  .facts div { grid-template-columns: minmax(5em, max-content) minmax(0, 1fr); }
+  .facts > div { grid-template-columns: minmax(5em, max-content) minmax(0, 1fr); }
 }
 
 .hero .live-mark { cursor: pointer; }
