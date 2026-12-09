@@ -577,12 +577,11 @@ html.js .reveal.is-in { opacity: 1; transform: none; }
 .lang-switch:not(.is-measured) button[aria-pressed='true'] { text-decoration-color: currentColor; }
 .lang-switch__sep { color: var(--dim); }
 .lang-switch__bar { position: absolute; left: 0; bottom: -4px; height: 1px; background: var(--fg); transition: transform .6s var(--ease), width .6s var(--ease); }
-/* course-language panels (src/sections/CourseSwitch.tsx): the current one in flow, the others waiting to either side */
-.slides { position: relative; overflow: hidden; touch-action: pan-y; transition: height .6s var(--ease); }
-.slides__panel { transition: transform .7s var(--ease), opacity .5s var(--ease); }
-.slides__panel:not(.is-current) { position: absolute; inset: 0 0 auto; opacity: 0; }
-.slides.is-dragging .slides__panel { transition: none; opacity: 1; }
-.slides a { -webkit-user-drag: none; }
+/* course-language prism (src/sections/CourseSwitch.tsx): faces stacked in one cell, turned about the horizontal axis */
+.prism { perspective: 900px; }
+.prism__body { display: grid; transform-style: preserve-3d; transition: transform .9s cubic-bezier(.34, 1.22, .48, 1); }
+.prism__face { grid-area: 1 / 1; backface-visibility: hidden; -webkit-backface-visibility: hidden; opacity: .15; transition: opacity .6s ease; }
+.prism__face.is-current { opacity: 1; }
 .lessons { grid-column: 8 / 13; }
 .lessons__unit h3 { font-size: 13px; font-weight: 500; color: var(--slate); padding: 28px 0 10px; letter-spacing: .02em; }
 .season { padding: 32px 0; border-top: 1px solid var(--hair-2); }

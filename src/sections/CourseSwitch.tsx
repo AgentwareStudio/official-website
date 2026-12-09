@@ -1,6 +1,6 @@
-// The course-language switch on /learn: a segmented row of languages with a sliding underline, and panels (one per
-// language) that slide sideways to the picked one and follow a horizontal swipe.
-import { useEffect, useLayoutEffect, useRef, useState, type PointerEvent, type ReactNode } from 'react';
+// The course-language switch on /learn: a segmented row of languages with a sliding underline, and a triangular prism
+// (one face per language) that rolls to the picked one.
+import { useEffect, useLayoutEffect, useRef, useState, type CSSProperties, type ReactNode } from 'react';
 
 // Layout effects measure before paint in the browser; the build renders without them.
 const useIsoLayoutEffect = typeof window === 'undefined' ? useEffect : useLayoutEffect;
@@ -34,83 +34,45 @@ export function LangSwitch({ langs, value, onPick }: { langs: readonly (readonly
 }
 
 /**
- * One panel per language, side by side: only the current one takes up room, the others wait off to either side
- * (inert). A change of `index` slides them over and eases the height to the new panel's; a horizontal swipe drags
- * them and moves to the neighbour (`onSwipe(±1)`).
+ * The faces of a triangular prism turning about its horizontal axis, one per language: a change of `index` rolls it
+ * the short way round (past the last face back to the first). The faces share one grid cell, so the prism is as tall as
+ * the tallest face; the ones turned away are hidden (backface) and inert.
  */
-export function Slides({ index, onSwipe, className = '', children }: { index: number; onSwipe: (dir: 1 | -1) => void; className?: string; children: ReactNode[] }) {
-  const view = useRef<HTMLDivElement>(null);
-  const prev = useRef(index);
-  const [drag, setDrag] = useState(0);
-  const start = useRef<{ x: number; y: number; id: number; on: boolean } | null>(null);
-  const dragged = useRef(false);
-
-  // Ease the height from the previous panel's to this one's (the panels themselves are out of flow but the current).
+export function Prism({ index, className = '', children }: { index: number; className?: string; children: ReactNode[] }) {
+  const n = children.length;
+  const body = useRef<HTMLDivElement>(null);
+  // Turns so far (in faces), kept unbounded so the prism keeps rolling the same way instead of unwinding.
+  const [turn, setTurn] = useState(index);
+  const [depth, setDepth] = useState(0);
+  if (((turn % n) + n) % n !== index) {
+    const ahead = (((index - turn) % n) + n) % n;
+    setTurn(turn + (ahead <= n / 2 ? ahead : ahead - n));
+  }
+  // The apothem: how far each face stands from the axis, from the face height.
   useIsoLayoutEffect(() => {
-    const el = view.current;
+    const el = body.current;
     if (!el) return;
-    const old = el.children[prev.current] as HTMLElement | undefined;
-    prev.current = index;
-    const to = el.offsetHeight, from = old?.offsetHeight ?? to;
-    if (from === to) return;
-    el.style.height = `${from}px`;
-    void el.offsetHeight;
-    el.style.height = `${to}px`;
-    const t = window.setTimeout(() => { el.style.height = ''; }, 700);
-    return () => { window.clearTimeout(t); el.style.height = ''; };
-  }, [index]);
-
-  const down = (e: PointerEvent) => {
-    if (e.pointerType === 'mouse' && e.button !== 0) return;
-    start.current = { x: e.clientX, y: e.clientY, id: e.pointerId, on: false };
-    dragged.current = false;
-  };
-  const move = (e: PointerEvent) => {
-    const s = start.current;
-    if (!s || s.id !== e.pointerId) return;
-    const dx = e.clientX - s.x, dy = e.clientY - s.y;
-    if (!s.on) {
-      if (Math.abs(dx) < 8 || Math.abs(dx) < Math.abs(dy)) { if (Math.abs(dy) > 8) start.current = null; return; }
-      s.on = true;
-      dragged.current = true;
-      try { view.current?.setPointerCapture(e.pointerId); } catch { // the pointer is already gone
-      }
-    }
-    // resist past the first and last panel
-    const edge = (dx > 0 && index === 0) || (dx < 0 && index === children.length - 1);
-    setDrag(edge ? dx / 3 : dx);
-  };
-  const up = (e: PointerEvent) => {
-    const s = start.current;
-    start.current = null;
-    if (!s || !s.on) return;
-    const w = view.current?.offsetWidth ?? 1;
-    const dx = e.clientX - s.x;
-    setDrag(0);
-    if (Math.abs(dx) > Math.min(80, w * 0.2)) {
-      const dir = dx < 0 ? 1 : -1;
-      if (index + dir >= 0 && index + dir < children.length) onSwipe(dir);
-    }
-  };
-
+    const measure = () => setDepth(el.offsetHeight / (2 * Math.tan(Math.PI / n)));
+    measure();
+    const ro = new ResizeObserver(measure);
+    ro.observe(el);
+    return () => ro.disconnect();
+  }, [n]);
+  const step = 360 / n;
   return (
-    <div
-      className={`slides ${drag ? 'is-dragging' : ''} ${className}`}
-      ref={view}
-      onPointerDown={down} onPointerMove={move} onPointerUp={up} onPointerCancel={up}
-      // a swipe that started on a link does not open it
-      onClickCapture={(e) => { if (dragged.current) { e.preventDefault(); e.stopPropagation(); dragged.current = false; } }}
-    >
-      {children.map((child, i) => (
-        <div
-          key={i}
-          className={`slides__panel${i === index ? ' is-current' : ''}`}
-          style={{ transform: `translateX(calc(${(i - index) * 100}% + ${(i - index) * 24}px + ${drag}px))` }}
-          {...(i === index ? {} : { inert: '', 'aria-hidden': true })}
-        >
-          {child}
-        </div>
-      ))}
+    <div className={`prism ${className}`}>
+      <div className="prism__body" ref={body} style={{ '--d': `${depth}px`, transform: `translateZ(calc(-1 * var(--d))) rotateX(${turn * step}deg)` } as CSSProperties}>
+        {children.map((child, i) => (
+          <div
+            key={i}
+            className={`prism__face${i === index ? ' is-current' : ''}`}
+            style={{ transform: `rotateX(${-i * step}deg) translateZ(var(--d))` }}
+            {...(i === index ? {} : { inert: '', 'aria-hidden': true })}
+          >
+            {child}
+          </div>
+        ))}
+      </div>
     </div>
   );
 }

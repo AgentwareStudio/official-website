@@ -1,7 +1,7 @@
 import { useState, type ReactNode } from 'react';
 import { LINKS, learn, ui } from '../content';
 import { T } from '../lib';
-import { LangSwitch, Slides } from './CourseSwitch';
+import { LangSwitch, Prism } from './CourseSwitch';
 import { courseVideos, href, locale } from '../i18n';
 
 // Read at render time: one build renders every locale in turn.
@@ -57,7 +57,6 @@ export function LearnPage() {
   // The course language whose course site and videos are shown: the page's own, until the visitor picks another
   // under the course languages (the page itself stays in its language).
   const [at, setAt] = useState(() => Math.max(0, COURSE_LANGS.findIndex(([l]) => l === (locale === 'zh-CN' || locale === 'ja' ? locale : 'en'))));
-  const swipe = (dir: 1 | -1) => setAt((i) => Math.min(COURSE_LANGS.length - 1, Math.max(0, i + dir)));
   const course = LINKS.course[COURSE_LANGS[at][0]];
   const videosOf = (l: string) => courseVideos().filter((v) => v.lang === l);
   return (
@@ -78,11 +77,11 @@ export function LearnPage() {
                 <div>
                   <dt>{ui.learn.videos}</dt>
                   <dd className="facts__links">
-                    <Slides index={at} onSwipe={swipe}>{COURSE_LANGS.map(([l]) => (
+                    <Prism index={at}>{COURSE_LANGS.map(([l]) => (
                       <span key={l}>{videosOf(l).map((v, i) => (
-                        <span key={v.to}>{i > 0 && '\u00a0· '}<a href={v.to} target="_blank" rel="noopener" draggable={false}>{videoLabel(v, ' ')}</a></span>
+                        <span key={v.to}>{i > 0 && '\u00a0· '}<a href={v.to} target="_blank" rel="noopener">{videoLabel(v, ' ')}</a></span>
                       ))}</span>
-                    ))}</Slides>
+                    ))}</Prism>
                   </dd>
                 </div>
               </dl>
@@ -110,11 +109,11 @@ export function LearnPage() {
             <ul className="join__actions">
               <JoinLink primary to={course} label={ui.learn.actions[0]} sub="learn.agentware.studio" />
             </ul>
-            <Slides index={at} onSwipe={swipe}>{COURSE_LANGS.map(([l]) => (
+            <Prism index={at}>{COURSE_LANGS.map(([l]) => (
               <ul className="join__actions join__actions--more" key={l}>
                 {videosOf(l).map((v) => <JoinLink key={v.to} to={v.to} label={videoLabel(v, ' · ')} sub={v.sub} />)}
               </ul>
-            ))}</Slides>
+            ))}</Prism>
           </div>
         </div>
       </section>
