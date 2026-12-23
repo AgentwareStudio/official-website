@@ -1,0 +1,406 @@
+{
+ "id": "ep02",
+ "season": 1,
+ "number": 2,
+ "game": true,
+ "en": {
+  "label": "Episode 2",
+  "title": "How many r's in \"strawberry\"?",
+  "videoTitle": "[Graduating from AI Gacha] #2 | An AI that redlines contracts miscounts the r's in \"strawberry\"?",
+  "summary": [
+   "Ask an AI to trim a paragraph to under 100 characters, and it proudly replies, \"Trimmed to 98 characters!\"—while handing you 114. Ask how many r's are in \"strawberry,\" and it confidently says \"2.\"",
+   "How can a model that writes code and edits legal contracts stumble on first-grade counting? Flip the word tiles over on the desk, and you'll see the model never actually sees individual letters in the first place."
+  ],
+  "takeaways": [
+   "How tokenization chops text into multi-letter tiles, and why asking an LLM to count letters, words, or rows in its head is a trap",
+   "Two reliable fixes when the count has to be exact: make it write out one item per numbered line first, or have it write and run a tiny script"
+  ],
+  "gameTitle": "One Cut",
+  "duration": 351,
+  "video": {
+   "youtube": "r2sNs-brNVw",
+   "published": "2026-11-20T02:05:32-08:00"
+  },
+  "chapters": [
+   {
+    "at": 0,
+    "title": "How many r's in \"strawberry\"?",
+    "text": [
+     [
+      0,
+      "\"How many r's are in 'strawberry'?\" \"There are 2.\" \"Count again.\" \"Sure. I counted carefully, and it's definitely 2.\" Back in 2024, screenshots like this went around the internet for a long time. These days, plenty of models get it right. But how did an AI that can write poems and edit contracts get stuck on a question a first grader could answer?"
+     ]
+    ]
+   },
+   {
+    "at": 32,
+    "title": "What the model actually reads",
+    "text": [
+     [
+      32,
+      "Last time, we saw that an AI writes by laying down one tile after another. It reads the same way. Whatever you type is first cut into tiles, and only then does the AI read it. And those cuts don't follow individual letters. For example, \"strawberry\" gets cut into three pieces here: str, aw, and berry. Of the three r's, one is in the first piece, and the other two are packed into the last one."
+     ],
+     [
+      58,
+      "Let's flip those tiles over. On the model's side, each tile is really just an ID number. Those numbers are what it reads. The letters inside are never laid out in front of it one by one. It's a bit like counting the chocolates in a box without opening the wrapper. It did see how \"berry\" is spelled during training, so it answers from memory. Memory is usually right, but now and then it comes up one short."
+     ]
+    ]
+   },
+   {
+    "at": 84,
+    "title": "It never really counts",
+    "text": [
+     [
+      84,
+      "But tokenization is only part of the story. Think back to the last episode. When you ask \"how many,\" the next tile it needs to put down is a number. And that number is drawn by probability, too. Before it answers, it never actually goes through the letters one by one. Without any counting step, what it gives you is just a number that looks like an answer."
+     ]
+    ]
+   },
+   {
+    "at": 107,
+    "title": "Same sentence, different tile counts",
+    "text": [
+     [
+      108,
+      "Let's try another experiment. Take one sentence, \"Meeting tomorrow at 3 p.m. Don't be late,\" and write it in Chinese, Japanese, and English. Then run all three through the same tokenizer. The meaning is exactly the same, but the number of tiles isn't. Switch to a different model, and you may get a different tokenizer and different numbers. So why should you care about the number of tiles? Because, as we'll see later, how much an AI can take in at once is measured in tiles."
+     ]
+    ]
+   },
+   {
+    "at": 139,
+    "title": "Rare words get chopped up",
+    "text": [
+     [
+      139,
+      "Here's a more extreme example: the word \"sesquipedalian.\" It means \"fond of using long words,\" and you almost never see it. Put it through the tokenizer, and it gets split into four pieces. None of those pieces means anything on its own. They're just fragments of the spelling. A common word like \"meeting,\" on the other hand, gets a whole tile to itself. The rarer a word is, the more it gets chopped up. That's because the tokenizer is built from what shows up often in its training text. The more often something appears, the more likely it is to get its own tile."
+     ]
+    ]
+   },
+   {
+    "at": 176,
+    "title": "\"Trimmed to 98 characters\"",
+    "text": [
+     [
+      176,
+      "Say Ben needs to enter a product description into a company system, with a limit of 100 characters. He asks the AI to shorten it for him. It answers right away: \"Done. I've trimmed it to 98 characters.\" But when he pastes it in, the input box turns red: 23 characters over the limit. That 98 was actually just another tile it drew. At no point did the model really count anything."
+     ]
+    ]
+   },
+   {
+    "at": 204,
+    "title": "One letter per line",
+    "text": [
+     [
+      205,
+      "Here's a quick question for you. What if we have the model write out \"strawberry\" first, one letter per line, and then count the r's? What do you think will happen?"
+     ],
+     [
+      217,
+      "The answer: it gets a lot easier. Once the letters are written out one by one, each letter becomes its own tile on the desk. As we saw in episode one, it can see every tile that's already on the desk. The r's that were hidden inside the tiles are now spread out in front of it, so it just has to go down the line and count. It can still slip now and then, but it happens a lot less."
+     ]
+    ]
+   },
+   {
+    "at": 241,
+    "title": "When it must be exact, use code",
+    "text": [
+     [
+      241,
+      "But what if we need it to be exactly right? We can have it write one line of code to do the counting. The code returns 3. No tiles are drawn here, so no matter how many times you run it, you get 3. Let's go back to Ben's example and have the AI write a bit of code to count his description. The code says it's 123 characters. He cuts two sentences, runs it again, and gets 97. Now he can submit it."
+     ],
+     [
+      268,
+      "Last time, we said that when you need accuracy, you should check the answer. This time, I want to add one more thing. For jobs like counting characters or adding up totals, where being off by even one is a problem, it's better to use a different approach. You can have it write out every item, one per line, and then count or calculate. Or you can have it write a little code and run it. And if neither of those is an option, just check your editor's word count yourself. It takes ten seconds."
+     ]
+    ]
+   },
+   {
+    "at": 299,
+    "title": "Next time",
+    "text": [
+     [
+      299,
+      "While writing a report, Ben asks the AI to recommend three papers. He gets three neat references, with authors, journals, years, and even page numbers. He searches for them one by one. He can't find the second one, and he can't find the third one either. Next time, we'll look at how an AI can describe a paper that doesn't exist in such convincing detail."
+     ]
+    ]
+   },
+   {
+    "at": 323,
+    "title": "Bonus: how much log to paste",
+    "text": [
+     [
+      326,
+      "When you paste a long log into Copilot Chat, it also gets cut into tiles before it goes on the desk. How much fits on the desk is measured in tiles. Paste thousands of lines and the desk fills up fast, when the few dozen lines around the error are usually all you need. Also, the same comment written in English or in Japanese comes out to a different number of tiles. How much it costs depends on the model and your plan."
+     ]
+    ]
+   }
+  ]
+ },
+ "zh": {
+  "label": "第 2 集",
+  "title": "strawberry 里有几个 r？",
+  "videoTitle": "【AI 抽卡毕业课】第2集 | 能写诗能改合同的 AI，为什么数不清 strawberry 里有几个 r？",
+  "summary": [
+   "让 AI 把一段话精简到 100 字以内，它信誓旦旦地回复“已为您精简至 98 字”，你一数却有 114 个字；问它 strawberry 里有几个 r，它非常笃定地回答“2 个”。",
+   "一个能写代码、能改合同的模型，为什么连小学生都不会错的数数都搞砸？把桌面上的“字牌”翻过来，你会发现它眼里的文字根本没有一个个字母。"
+  ],
+  "takeaways": [
+   "看清分词（Token）是怎么切文字的，明白为什么直接让 AI 数数、算账、卡字数十有八九会翻车",
+   "遇到需要精确计数或核对数据的活儿，加一句“逐行标号列出来”，或者直接让它写段代码跑出结果"
+  ],
+  "gameTitle": "一刀切",
+  "duration": 333,
+  "video": {
+   "youtube": "4cRY-uyJlf8",
+   "bilibili": "BV1E1st6kEuS",
+   "published": "2026-11-20T02:57:13-08:00"
+  },
+  "chapters": [
+   {
+    "at": 0,
+    "title": "strawberry 里有几个 r？",
+    "text": [
+     [
+      0,
+      "“strawberry 里有几个 r？”“有 2 个。”“你再数一遍。”“好的，我仔细数了一遍，确实是 2 个。”2024 年，这类截图在网上流传了很久。现在，不少模型已经能数对了。可是，一个能写诗、能改合同的 AI，当初怎么会在一道小学题上出错呢？"
+     ]
+    ]
+   },
+   {
+    "at": 30,
+    "title": "AI 读到的是字牌",
+    "text": [
+     [
+      30,
+      "上一集我们说过，AI 写字的时候，是一张牌一张牌往下摆的。其实读字也一样。你输入的话，会先被切成一张张字牌，然后它才开始读。而且切的时候，并不是按字母来切的。比如 strawberry 这个词，在这里就被切成了三块：str、aw、berry。三个 r，一个在第一块里，另外两个挤在最后一块里。"
+     ],
+     [
+      56,
+      "我们再把这几张牌翻过来看看。在模型那边，每张牌对应的其实是一个编号。它读到的就是这几个编号，牌里面的字母，并没有一个一个摆在它面前。这就有点像隔着包装去数一盒巧克力。berry 这个词怎么拼，它在训练的时候见过，所以只能凭印象。印象大多数时候是准的，但偶尔也会少数一个。"
+     ]
+    ]
+   },
+   {
+    "at": 83,
+    "title": "它没有数的过程",
+    "text": [
+     [
+      83,
+      "不过，分词只是原因之一。我们回想一下上一集：问它“有几个”的时候，它要接的下一张牌，是一个数字。而这个数字，同样是按概率抽出来的。在回答之前，它并没有把字母一个一个点过去。没有数的过程，它给出来的，只是一个看起来像答案的数字。"
+     ]
+    ]
+   },
+   {
+    "at": 107,
+    "title": "同一句话，三种语言的牌数",
+    "text": [
+     [
+      107,
+      "我们再来做个实验。同一句话：“明天下午三点开会，别迟到。”分别用中文、日文、英文各写一遍。然后放进同一个分词器里切。意思完全一样，切出来的牌数却不一样。如果换一个模型，分词器也跟着换，牌数又会变。为什么要关心牌数呢？因为后面我们会讲到，AI 一次能看多少内容，就是按牌数来算的。"
+     ]
+    ]
+   },
+   {
+    "at": 136,
+    "title": "不常用的字会被拆碎",
+    "text": [
+     [
+      137,
+      "再来看一个更极端的例子：生僻字“龘”，三条龙叠在一起。把这个字放进分词器，它会被拆成两块。每一块连半个字都算不上，只是一小截编码。常用的词，往往一整个就是一张牌；不常用的字，就会被拆碎。这是因为分词器是按照训练文字里哪些内容常见来切的。一个词出现得越多，就越有可能单独占一张牌。"
+     ]
+    ]
+   },
+   {
+    "at": 165,
+    "title": "“已为您精简至 98 字”",
+    "text": [
+     [
+      166,
+      "假设小明要往公司系统里填一段产品简介，限一百字。他让 AI 帮忙压缩一下。AI 回得很干脆：“已为您精简至 98 字。”小明粘贴进去，输入框却变红了：超出 23 字。那个 98，其实也是一张抽出来的牌。模型从头到尾没有一步真的在数字数。"
+     ]
+    ]
+   },
+   {
+    "at": 190,
+    "title": "让它一个字母一行",
+    "text": [
+     [
+      190,
+      "我们来做个小测试。如果我们让模型先把 strawberry 一个字母一个字母写出来，每个字母占一行，然后再去数 r，会怎么样呢？"
+     ],
+     [
+      203,
+      "答案是：会容易得多。字母一个个写出来以后，每个字母就成了桌上单独的一张牌。上一集我们说过，摆在桌上的牌，它都看得见。刚才包在牌里的 r，现在一张张摊在桌面上，数的时候照着往下点就行了。偶尔也会点错，但是会少很多。"
+     ]
+    ]
+   },
+   {
+    "at": 224,
+    "title": "要分毫不差，就写代码",
+    "text": [
+     [
+      224,
+      "但是如果我们想要分毫不差，应该怎么做呢？可以让它写一行代码去数。代码跑出来的结果是 3。这一步没有抽牌，不管跑多少遍，结果都是 3。我们再回到小明刚才那个例子，让大模型写一段代码来数简介的字数。代码一数，是 123 个字。小明删掉两句，再跑一遍，97 个字，这回可以交了。"
+     ],
+     [
+      250,
+      "上一集我们说，要准确的东西，答案需要核查。这一集再补充一点：像数字数、算合计这种差一个都不行的活儿，最好换个做法。可以让它把每一项单独写出来，一项一行，然后再去数、去算。或者让它写一段代码跑一遍。如果这两样都用不上，就打开编辑器的字数统计自己看一眼，也就十秒钟的事。"
+     ]
+    ]
+   },
+   {
+    "at": 278,
+    "title": "下集预告",
+    "text": [
+     [
+      278,
+      "小明写报告的时候，让 AI 推荐了三篇论文。三条参考文献排得整整齐齐，作者、期刊、年份，连页码都有。他一篇篇拿去搜，第二篇搜不到，第三篇也搜不到。下一集，我们来聊聊，AI 为什么会把一篇根本不存在的论文，说得有鼻子有眼。"
+     ]
+    ]
+   },
+   {
+    "at": 301,
+    "title": "彩蛋：日志该贴多少",
+    "text": [
+     [
+      304,
+      "你往 Copilot Chat 里贴一大段日志的时候，它也是先把日志切成牌，再摆上桌的。桌上能放多少，是按牌数算的。几千行的日志整段贴进去，桌子一下子就满了，其实只贴报错前后那几十行就够了。还有，同样意思的注释，用中文写和用英文写，牌数也不一样。至于要花多少钱，还要看用的是哪个模型、哪种套餐。"
+     ]
+    ]
+   }
+  ]
+ },
+ "ja": {
+  "label": "第2話",
+  "title": "strawberry に r はいくつ？",
+  "videoTitle": "【AIガチャ卒業講座】#2｜契約書も直せるAIが、なぜ strawberry の r を数え間違えるのか？",
+  "summary": [
+   "「100文字以内に要約して」と頼むと、「98文字にまとめました！」と胸を張って114文字の文章を出してくる。strawberry に r がいくつあるか聞くと、大真面目に「2つ」と言い切る。",
+   "流暢な文章やコードを書けるAIが、なぜ小学生でも間違えない文字数カウントでつまずくのでしょうか。机の上の「札（トークン）」を裏返してみると、AIの目には1文字ずつのアルファベットやひらがなが見えていないことがわかります。"
+  ],
+  "takeaways": [
+   "文章がトークンの札に切り分けられる仕組みと、AIにそのまま数や文字数を数えさせるとズレる理由",
+   "1つも間違えたくない集計やカウントでは、「1行に1項目ずつ番号付きで書き出させる」か、計算用のコードを書いて実行させる頼み方"
+  ],
+  "gameTitle": "ひと太刀",
+  "duration": 433,
+  "video": {
+   "youtube": "MJ4liKZGuW0",
+   "published": "2026-11-20T02:40:44-08:00"
+  },
+  "chapters": [
+   {
+    "at": 0,
+    "title": "strawberry に r はいくつ？",
+    "text": [
+     [
+      0,
+      "「strawberry に r はいくつありますか？」「2つです」「もう一回数えて」「はい、丁寧に数え直しました。やはり2つです」——2024年には、こうしたやり取りのスクリーンショットがネットでずいぶん出回りました。今では、ちゃんと数えられるモデルも増えています。でも、詩も書けて契約書も直せるAIが、どうして小学生でも解ける問題でつまずいたのでしょうか。"
+     ]
+    ]
+   },
+   {
+    "at": 37,
+    "title": "AIが読んでいるのは札",
+    "text": [
+     [
+      38,
+      "前回お話ししたように、AIは札を1枚ずつ並べて文章を書いていきます。実は、文章を読むときもまったく同じなんです。入力された文は、まず札に切り分けられてから、AIに渡されます。しかも、切り分けはアルファベット1文字ずつではありません。たとえば「strawberry」は、ここでは「str」「aw」「berry」の3つに切られています。3つの「r」は、最初の札に1つ、残りの2つは最後の札に入っています。"
+     ],
+     [
+      70,
+      "では、この札を裏返してみましょう。モデルの側では、どの札も単なる「番号」に置き換わっています。AIが見ているのはこの番号だけで、札の中の文字が1文字ずつ並べて渡されているわけではないんです。箱を開けずに、包装紙の上から中のチョコの数を当てるようなものですね。「berry」の綴りは学習のときに何度も見ているので、AIは記憶を頼りに答えます。ただ、あくまで記憶頼みなので、たいていは合っていても、たまに1つズレてしまうことがあるんです。"
+     ]
+    ]
+   },
+   {
+    "at": 105,
+    "title": "数える手順がない",
+    "text": [
+     [
+      105,
+      "ただ、札の切り方は原因の1つにすぎません。前回の話を思い出してください。「いくつ？」と聞かれたとき、次に置く札は数字です。そして、この数字も確率で引かれています。答える前に、文字を1つずつ指さして数えているわけではありません。数える手順を踏まないまま、「なんとなく正解らしく見える数字」を出してきただけ、というわけです。"
+     ]
+    ]
+   },
+   {
+    "at": 133,
+    "title": "同じ文でも、言語で札の数が違う",
+    "text": [
+     [
+      133,
+      "もう1つ実験してみましょう。「明日は午後3時から会議です。遅れないでください」という同じ内容の文を、中国語、日本語、英語で書きます。それを同じトークナイザー（分割器）に通してみます。意味はまったく同じなのに、札の数はそろいません。モデルが変わればトークナイザーも変わるので、この数もまた変わります。なぜ札の数を気にするのかというと、あとの回で出てくるように、AIが一度に読める量は「文字数」ではなく「札の数」で決まっているからです。"
+     ]
+    ]
+   },
+   {
+    "at": 169,
+    "title": "めったに使わない字は細かく切られる",
+    "text": [
+     [
+      169,
+      "もっと極端な例も見てみましょう。魚へんに花と書いて、「ほっけ（𩸽）」と読む漢字です。普段はカタカナで書かれることが多いので、この漢字を見かけることはめったにありません。この字をトークナイザーに通すと、3枚の札に分かれてしまいます。しかも、1枚1枚には漢字のパーツすら入っておらず、文字コードの断片が入っているだけです。反対に、「ありがとう」のようによく使う言葉は、5文字あってもまるごと1枚の札になります。めったに使わない字ほど、細かくばらばらにされてしまうんです。トークナイザーは、学習した文章によく出てくるかどうかで切り方を決めているからです。よく出てくる言葉ほど、1枚の札にまとまりやすくなります。"
+     ]
+    ]
+   },
+   {
+    "at": 215,
+    "title": "「98文字にまとめました」",
+    "text": [
+     [
+      216,
+      "たとえば、小林さんが社内システムに製品紹介を入力するとします。「100文字以内」という決まりがあるため、AIに短くしてもらいました。AIは自信たっぷりに、「98文字にまとめました」と返してきました。ところがシステムに貼りつけてみると、入力欄が赤くなって「23文字オーバー」と表示されました。あの「98」という数字も、実はくじで引いた1枚の札にすぎません。モデルは最初から最後まで、一度も本当に文字数を数えてはいなかったんです。"
+     ]
+    ]
+   },
+   {
+    "at": 252,
+    "title": "1文字ずつ書き出させる",
+    "text": [
+     [
+      252,
+      "ここで、ちょっと考えてみましょう。もしモデルに、まず「strawberry」を1行に1文字ずつ書き出させて、それから「r」を数えさせたら、どうなると思いますか？"
+     ],
+     [
+      267,
+      "正解は、「ぐっと正解しやすくなる」です。1文字ずつ書き出すと、それぞれの文字が机の上で独立した1枚の札になります。前回お話ししたとおり、机に並んだ札はすべてAIに見えています。さっきまで札の中に隠れていた「r」が、今は机の上に1枚ずつ並んでいるので、あとは順番に数えていけばいいんです。それでもたまに数え間違えることはありますが、失敗はずっと少なくなります。"
+     ]
+    ]
+   },
+   {
+    "at": 299,
+    "title": "1つも間違えたくないならコード",
+    "text": [
+     [
+      299,
+      "では、1つも間違えたくないときは、どうすればいいでしょうか。文字数を数えるプログラムのコードを1行書かせて、実行させる方法があります。実行した結果は「3」です。ここではくじを引いていないので、何回実行しても確実に「3」になります。さっきの小林さんの例に戻って、製品紹介の文字数もAIにコードを書いて数えてもらいましょう。数えてみると、123文字でした。小林さんが2文削ってもう一度実行すると、97文字。これで安心して提出できます。"
+     ],
+     [
+      335,
+      "前回は、「正確さが必要な答えは裏付けを確認しましょう」というお話をしました。今回はもう1つ付け加えます。文字数を数える、合計を出すといった、1つでもズレると困る作業は、頼み方を変えたほうがいいんです。1項目ずつ書き出させてから数えさせたり計算させたりする。あるいは、プログラムを書かせて実行させる。どちらも使えないときは、エディタの文字数カウント機能などで自分で確かめましょう。10秒で済みます。"
+     ]
+    ]
+   },
+   {
+    "at": 369,
+    "title": "次回予告",
+    "text": [
+     [
+      369,
+      "ある日、小林さんはレポートを書くために、AIに関連する論文を3本挙げてもらいました。参考文献が3つ、著者、雑誌名、発行年、ページ数まできれいにそろっています。ところが1本ずつ検索してみると、2本目は見つからず、3本目も見つかりませんでした。存在しない論文を、AIはどうしてここまでもっともらしく書けてしまうのか。次回はそのお話をします。"
+     ]
+    ]
+   },
+   {
+    "at": 400,
+    "title": "おまけ：ログはどこまで貼るか",
+    "text": [
+     [
+      403,
+      "Copilot Chatに長いログを貼りつけたときも、ログはまず札に切られてから机に並べられます。机に載せられる上限は、札の数で決まっています。何千行も丸ごと貼るとすぐに机がいっぱいになってしまうので、エラーの前後数十行だけ貼れば十分です。それから、同じ意味のコメントでも、日本語で書くか英語で書くかで札の数が変わります。料金がどう変わるかは、使うモデルやプラン次第です。"
+     ]
+    ]
+   }
+  ]
+ }
+}

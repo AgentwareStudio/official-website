@@ -5,7 +5,8 @@ import { label, markdownPath } from '../markdown';
 import { postMarkdownUrl } from '../blog/markdown';
 import { BLOG_LANGS, blogIndex, type BlogLang, type Post } from '../blog/types';
 import { LINKS } from '../content';
-import { LOCALES, hasLearn } from '../i18n';
+import { EPISODES, courseLang, coursePath, episodePath, heading, transcriptsPath } from '../course';
+import { LEARN_LOCALES, LOCALES, hasLearn } from '../i18n';
 import { ALTERNATES, SITE } from '../meta';
 import { PRODUCTS, PRODUCT_LOCALES, copyOf, productPath, productsPath } from '../products';
 
@@ -44,6 +45,12 @@ export async function GET() {
       return `- [${label(copy.name)}${c === 'en' ? '' : ` (${lang})`}](${md(productPath(c, p.slug))}): ${c === 'en' ? `${copy.summary} What it does, the systems it connects to, how agents are created with the Admin Agent, the limits it keeps, use cases and questions.` : `The ${copy.name} product page in ${lang}.`}`;
     })),
   ].join('\n');
+  const inLang = (c: string) => LOCALES.find((l) => l.code === c)!.label;
+  const transcripts = [
+    ...LEARN_LOCALES.map((c) => `- [All transcripts (${inLang(c)})](${SITE}${transcriptsPath(c)}): Every published episode in full, in one file.`),
+    ...LEARN_LOCALES.map((c) => `- [Episode list (${inLang(c)})](${md(coursePath(c))}): Every published episode with its summary, linking to its full transcript.`),
+    ...EPISODES.map((e) => { const t = e[courseLang('en')]; return `- [${label(heading(t))}](${md(episodePath('en', e.id))}): ${t.summary[0]}`; }),
+  ].join('\n');
   const text = `# Agentware Studio
 
 > Agentware Studio is an independent research and creation studio dedicated to Agentware—a class of software designed for the agentic era that shifts human-computer interaction from operating interfaces to delegating intent (\`[ A↗• ] AGENTWARE — SOFTWARE THAT ACTS ON INTENT\`).
@@ -67,6 +74,10 @@ ${products}
 
 - [AI Courses & Labs](${md('/learn/')}): The studio's AI courses, built by practicing engineers (\`Built by engineers. Crafted to last.\`), and the three seasons of its first course, *Graduating from AI Gacha* (\`ai-fundamentals\`, \`ai-coding\`, and \`building-ai-systems\`), with price, length and audience for each.
 - [Course Platform](${LINKS.learn}): Learning portal for *Graduating from AI Gacha* featuring interactive practice games and a course-grounded AI assistant.
+
+## Course transcripts
+
+${transcripts}
 
 ## Newsletter
 

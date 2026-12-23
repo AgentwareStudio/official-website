@@ -309,7 +309,7 @@ export const ui = {
       verifyFail: '验收未通过：需要人的决定', handback: '停止行动，说明原因与已完成部分，交还人类',
     },
   },
-  learn: { seasonsAria: '三季课程', actions: ['进入课程网站'], videos: '课程视频' },
+  learn: { seasonsAria: '三季课程', actions: ['进入课程网站'], videos: '课程视频', transcripts: '文字稿', read: '按集阅读' },
   /** Home pages of the locales without a course introduction of their own (ko, es, fr, de, pt-BR): under the course
    *  card, before the course languages. Empty for zh-CN, en and ja. */
   learnNote: '',

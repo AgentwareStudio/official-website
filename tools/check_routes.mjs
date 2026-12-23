@@ -1,4 +1,5 @@
 import { createHash, randomUUID } from 'node:crypto';
+import { readdirSync } from 'node:fs';
 
 // Exercise the deployed server, rather than treating a local 404 file as proof
 // that the hosting configuration uses it. No Cloudflare credentials are needed.
@@ -108,13 +109,14 @@ async function check(path, kind, visit = 'first') {
       expect(!text.includes('\uFFFD'), 'agentware.md contains invalid UTF-8 or replacement characters');
     } else if (kind === 'page') {
       expect(response.status === 200, 'Existing page must return HTTP 200');
-      const page = /\/products\/$/.test(path) ? 'products' : path.includes('/products/') ? 'product' : path.includes('/learn/') ? 'learn' : path.includes('/start/') ? 'start' : /\/blog\/$/.test(path) ? 'blog' : path.includes('/blog/') ? 'post' : 'home';
+      const page = /\/ai-gacha\/$/.test(path) ? 'course' : path.includes('/ai-gacha/') ? 'episode' : /\/products\/$/.test(path) ? 'products' : path.includes('/products/') ? 'product' : path.includes('/learn/') ? 'learn' : path.includes('/start/') ? 'start' : /\/blog\/$/.test(path) ? 'blog' : path.includes('/blog/') ? 'post' : 'home';
       expect(text.includes(`data-page="${page}"`), 'Wrong HTML entry');
       expect(type.includes('text/html'), 'Page must be HTML');
       expect(row.cacheControl === 'public, max-age=0, must-revalidate', 'Page must revalidate on every visit');
       expect(text.includes(`<link rel="alternate" type="text/markdown" href="https://agentware.studio${markdownPath(path)}">`), 'Page must link its Markdown version');
       expect(/<script type="application\/ld\+json">\{"@context":"https:\/\/schema.org"/.test(text) && (page !== 'post' || text.includes('"@type":"BlogPosting"'))
-        && (page !== 'product' || text.includes('"@type":"SoftwareApplication"')) && (page !== 'products' || text.includes('"@type":"CollectionPage"')), 'Page must carry its structured data');
+        && (page !== 'product' || text.includes('"@type":"SoftwareApplication"')) && (page !== 'products' || text.includes('"@type":"CollectionPage"'))
+        && (page !== 'episode' || (text.includes('"@type":"LearningResource"') && text.includes('"@type":"VideoObject"'))), 'Page must carry its structured data');
       // Check the URLs actually shipped by this deployment, including older builds.
       // Island scripts are referenced by component-url / renderer-url rather than src.
       for (const [, href] of text.matchAll(/(?:src|href|component-url|renderer-url)="(\/(?:assets|fonts|brand)\/[^"?#]+)"/g)) assets.add(href);
@@ -136,8 +138,8 @@ async function batch(items, run) {
   }));
 }
 
-// The pages are the ones the deployed sitemap lists: exactly the 25 localized pages (eight home pages, the course
-// introduction in en, zh and ja, the newsletter sign-up page in all eight, the product list and each product's page
+// The pages are the ones the deployed sitemap lists: exactly the localized pages (eight home pages, the course
+// introduction and the course transcripts in en, zh and ja, the newsletter sign-up page in all eight, the product list and each product's page
 // in en, zh and ja), plus the blog (an index for each blog
 // language and the posts, which change with publishing).
 const LOCALE_PATHS = ['', 'zh/', 'ja/', 'ko/', 'es/', 'fr/', 'de/', 'pt-br/'];
@@ -145,7 +147,11 @@ const LEARN_PATHS = ['', 'zh/', 'ja/'];
 // The products (src/products/index.ts PRODUCTS), in the same three languages as the course introduction.
 const PRODUCT_SLUGS = ['voxnexus'];
 const PRODUCT_PAGES = LEARN_PATHS.flatMap((l) => [`/${l}products/`, ...PRODUCT_SLUGS.map((s) => `/${l}products/${s}/`)]);
-const expected = [...LOCALE_PATHS.map((l) => `/${l}`), ...LEARN_PATHS.map((l) => `/${l}learn/`), ...LOCALE_PATHS.map((l) => `/${l}start/`), ...PRODUCT_PAGES].sort();
+// The course transcripts: a list and one page per published episode (src/course/data).
+const EPISODES = readdirSync(new URL('../src/course/data/', import.meta.url)).map((f) => f.replace('.json', ''));
+const COURSE_LISTS = LEARN_PATHS.map((l) => `/${l}learn/ai-gacha/`);
+const COURSE_PAGES = COURSE_LISTS.flatMap((p) => [p, ...EPISODES.map((e) => `${p}${e}/`)]);
+const expected = [...LOCALE_PATHS.map((l) => `/${l}`), ...LEARN_PATHS.map((l) => `/${l}learn/`), ...LOCALE_PATHS.map((l) => `/${l}start/`), ...PRODUCT_PAGES, ...COURSE_PAGES].sort();
 // The other locales' former course introductions (public/_redirects).
 const REDIRECTS = LOCALE_PATHS.filter((l) => !LEARN_PATHS.includes(l)).flatMap((l) => [
   [`/${l}learn`, '/learn/'], [`/${l}learn/`, '/learn/'], [`/${l}learn/index.md`, '/learn/index.md'],
@@ -159,7 +165,7 @@ if (locs.some((u) => u.origin !== 'https://agentware.studio')) throw new Error('
 const pages = locs.map((u) => u.pathname).sort();
 const isBlog = (p) => /^\/(?:zh\/|ja\/)?blog\/(?:[a-z0-9]+(?:-[a-z0-9]+)*\/)?$/.test(p);
 const site = pages.filter((p) => !isBlog(p));
-if (JSON.stringify(site) !== JSON.stringify(expected)) throw new Error(`Sitemap pages differ from the 25 localized pages: ${site.join(' ')}`);
+if (JSON.stringify(site) !== JSON.stringify(expected)) throw new Error(`Sitemap pages differ from the localized pages: ${site.join(' ')}`);
 for (const index of ['/blog/', '/zh/blog/', '/ja/blog/']) if (!pages.includes(index)) throw new Error(`Sitemap is missing ${index}`);
 if (new Set(pages).size !== pages.length) throw new Error('Duplicate sitemap URLs');
 await check('/llms.txt', 'llms');
@@ -169,7 +175,7 @@ await batch(pages, (path) => check(path, 'page'));
 await batch(REDIRECTS.map(([from]) => from), (path) => check(path, 'redirect'));
 await batch(LOCALE_PATHS.map((l) => `/${l}start/confirm/`), (path) => check(path, 'confirm'));
 await batch(['/api/newsletter/subscribe', '/api/newsletter/confirm'], (path) => check(path, 'api'));
-await batch(pages.map(markdownPath), (path) => check(path, 'markdown'));
+await batch([...pages.map(markdownPath), ...COURSE_LISTS.map((p) => `${p}transcripts.md`)], (path) => check(path, 'markdown'));
 await batch([...assets].sort(), (path) => check(path, 'asset'));
 const missing = [
   '/.bashrc', `/${nonce}`, '/fr/products/', '/ko/products/voxnexus/', `/products/${nonce}/`, `/blog/${nonce}/`, ...pages.filter((path) => !path.endsWith('/learn/')).map((path) => `${path}${nonce}/nested`),
@@ -177,6 +183,8 @@ const missing = [
   // Under the blog font slices' immutable wildcard: the 404 must still revalidate.
   `/fonts/cjk/sc-000.${nonce}.woff2`,
   `/${nonce}/index.md`, `/blog/${nonce}/index.md`, `/zh/blog/${nonce}/index.md`, '/es/blog/index.md',
+  // Transcripts of episodes that are not published, and in languages the course does not have.
+  '/learn/ai-gacha/ep99/', '/learn/ai-gacha/ep99/index.md', '/zh/learn/ai-gacha/ep99/index.md', '/fr/learn/ai-gacha/', '/fr/learn/ai-gacha/index.md',
 ];
 // A unique path is not proof of a cold cache: retain actual cache headers for
 // both requests and leave origin/cache diagnosis to the deployment comparison.

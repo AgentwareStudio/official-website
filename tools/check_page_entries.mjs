@@ -1,11 +1,14 @@
 import assert from 'node:assert/strict';
+import { readdirSync } from 'node:fs';
 import { gzipSync } from 'node:zlib';
 import { withFixture } from './astro_fixture.mjs';
 
 // Build a disposable copy and inspect the actual module graph: each page loads only its own island, and the
 // home-only modules never reach the other pages (not even through a shared chunk).
 // (Blog pages render in the Worker, so they are not among the built HTML files.)
-const ISLAND = { home: 'HomeSite', learn: 'LearnSite', notfound: 'NotFoundSite', start: 'StartSite', confirm: 'StartSite', products: 'ProductsSite', product: 'ProductSite' };
+const ISLAND = { home: 'HomeSite', learn: 'LearnSite', notfound: 'NotFoundSite', start: 'StartSite', confirm: 'StartSite', products: 'ProductsSite', product: 'ProductSite', course: 'BlogSite', episode: 'BlogSite' };
+// The published course episodes: each has a transcript page in three languages, next to the three list pages.
+const episodes = readdirSync(new URL('../src/course/data/', import.meta.url)).length;
 // A product's own scenes and the sounds reach its page only: not the product list, not any other page.
 const productOnly = ['/src/sections/product/Page.tsx', '/src/products/scenes.ts', '/src/products/sound.ts'];
 const homeOnly = [
@@ -60,6 +63,8 @@ await withFixture(async (fixture) => {
     }
     // The products' copy stays out of every other page (the header only imports their paths).
     assert.equal(modules.some((id) => id.endsWith('/src/products/index.ts')), page === 'product' || page === 'products', `${file}: product data`);
+    // The transcripts are page HTML only, never island code.
+    assert.equal(modules.some((id) => id.includes('/src/course/')), false, `${file}: transcript data`);
     pages.push({
       file, page, chunks,
       bytes: chunks.reduce((sum, c) => sum + files.get(c).length, 0),
@@ -67,6 +72,6 @@ await withFixture(async (fixture) => {
       sourceModules: [...new Set(modules.filter((id) => id.includes('/src/')).map((id) => id.slice(id.lastIndexOf('/src/') + 1)))],
     });
   }
-  assert.equal(pages.length, 34, 'All 33 localized pages (8 home, 3 learn, 8 newsletter sign-up and 8 confirmation pages, 3 product lists and 3 product pages) and the shared 404 must be checked');
+  assert.equal(pages.length, 37 + 3 * episodes, 'All localized pages (8 home, 3 learn, 8 newsletter sign-up and 8 confirmation pages, 3 product lists and 3 product pages, 3 transcript lists and every transcript) and the shared 404 must be checked');
   console.log(JSON.stringify({ pages }, null, 2));
 });

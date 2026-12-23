@@ -1,0 +1,388 @@
+{
+ "id": "ep05",
+ "season": 1,
+ "number": 5,
+ "game": true,
+ "en": {
+  "label": "Episode 5",
+  "title": "Long chats make AI dumber",
+  "videoTitle": "Why long chats make AI lose the plot and break context | Graduating from AI Gacha #5",
+  "summary": [
+   "Why do long chats make AI lose the plot and bring back rules you deleted twenty turns ago? Here is what happens when context fills up—and how to reset it.",
+   "Why does AI get sloppier the longer a conversation goes, even resurrecting requirements you killed half an hour ago? Count the papers piled on the desk: six old drafts that mention the hot spring versus one lonely correction buried in the middle of the stack."
+  ],
+  "takeaways": [
+   "Why old drafts overpower single-line corrections in long chats (\"lost in the middle\"), and what happens when the desk hits capacity and starts truncating or summarizing behind your back",
+   "How to rescue a derailed chat without typing exclamation marks: ask the AI for a clean checklist of current decisions, verify it yourself, and carry only that checklist over to a fresh chat"
+  ],
+  "gameTitle": "Don't Let It Topple",
+  "duration": 330,
+  "video": {
+   "youtube": "_cF3ejihmTA",
+   "published": "2026-11-27T03:45:48-08:00"
+  },
+  "chapters": [
+   {
+    "at": 0,
+    "title": "The hot spring is back",
+    "text": [
+     [
+      0,
+      "Ben has spent the whole morning planning a team offsite with an AI. In round forty, he types, \"Put the final plan on one page.\" The plan comes back at a hundred and twenty dollars a head, with a hot spring on the morning of day two. But scroll up to round eight, and there's his own message: \"Make it eighty dollars a head. Cut the hot spring.\" He cut that hot spring himself, so how did it get back in?"
+     ]
+    ]
+   },
+   {
+    "at": 35,
+    "title": "Six pages against one line",
+    "text": [
+     [
+      36,
+      "Let's lay out the whole morning and count. From round two to round seven, the AI rewrote the entire plan every time. So there are six full pages on the desk with a hot spring. The message that cut it is a single line, in round eight. The next thirty-two rounds were about bus times, lunch, and what to do if it rains. That's six pages against one line."
+     ],
+     [
+      61,
+      "That means old and new versions sit side by side on the desk, and not one old plan has been crossed out. Every time the claw comes down, it has to work out which one counts. \"Hot spring\" shows up six times, and \"cut it\" only once. So when it gets to \"Day two, morning,\" the hot spring from the old drafts has a better chance of getting picked again. Most of the time, the AI can tell what's been cut and what hasn't. But the longer the chat, the more old versions are left lying around, and the higher the risk it gets confused."
+     ]
+    ]
+   },
+   {
+    "at": 93,
+    "title": "The middle gets missed",
+    "text": [
+     [
+      93,
+      "There's one more factor: where round eight sits. In a long context, models tend to hold on to the beginning and the end pretty well, but things in the middle are easier to miss. Researchers tested this in 2023. When they moved the key fact into the middle of the context, the model got the answer right noticeably less often. It's only a tendency, though. Newer models do much better, and models vary a lot. Still, round eight happened to land in a spot that's easy to overlook."
+     ]
+    ]
+   },
+   {
+    "at": 123,
+    "title": "Three fixes: which is safest?",
+    "text": [
+     [
+      124,
+      "Let's think about this one. In round forty-one, Ben wants the hot spring gone for good. Here are three options. Which one do you think is the safest bet?"
+     ],
+     [
+      137,
+      "Let's start with A. Ben put three exclamation marks on \"NO hot spring.\" Two rounds later, a new line showed up: \"Hot-spring-themed foot bath.\" B is even worse. Asking the AI for a recap copies those hot spring plans onto the desk one more time, so the desk gets even more crowded. C is the safest. You start a fresh desk with only the new plan on it, and throw all the old ones away."
+     ]
+    ]
+   },
+   {
+    "at": 167,
+    "title": "When the desk fills up",
+    "text": [
+     [
+      167,
+      "If you keep chatting, sooner or later the desk fills up. What happens after that is different from product to product. One approach is to drop the oldest pages. They get pushed off the desk, and round one, \"twenty-three people, leaving Saturday,\" ends up on the floor. The other approach is to summarize. A stack of old cards gets rewritten into one new card that stays on the desk. Which one you get, and when it compresses, depends on the specific product."
+     ],
+     [
+      195,
+      "Let's look closer at that summary card. A whole morning of discussion is squeezed into three lines. And the third line says \"hot spring and barbecue.\" The line that cut the hot spring didn't make it in. The AI writes the summary too, one tile at a time. The shorter it has to be, the more it has to choose, and it can choose wrong."
+     ]
+    ]
+   },
+   {
+    "at": 219,
+    "title": "Make a list, check it yourself",
+    "text": [
+     [
+      220,
+      "This time, Ben asks the AI to list every decision so far, with anything rejected in a separate column called \"Cancelled.\" Then he checks the list himself, top to bottom, and he does find one thing to fix: \"about twenty people\" becomes twenty-three. A summary can drop details, so it's best to read it over yourself."
+     ],
+     [
+      240,
+      "Then he opens a new chat, with nothing on the desk but that list. \"Using this list, give me a one-page final plan.\" This time it's eighty dollars a head, twenty-three people, no hot spring. Forty rounds are now down to one card. There's less clutter on the desk, and the x going in is clearer."
+     ]
+    ]
+   },
+   {
+    "at": 261,
+    "title": "When to start a new chat",
+    "text": [
+     [
+      262,
+      "Remember the \"New chat\" button he threw away last episode? Ben has fished it back out. His habit now is simple: new topic, new chat. And when one topic runs long, and the AI brings back things he rejected, or he has to scroll up several screens to find a line, he has it write the list, checks it, and starts a fresh chat with that list."
+     ]
+    ]
+   },
+   {
+    "at": 284,
+    "title": "Next time",
+    "text": [
+     [
+      285,
+      "Short lists are easier to work with, but you can go too short. Say a new hire starts today. It's their first day, and the desk is empty. Ben walks over and leaves a note: \"Write an email for me.\" Then he walks off. The new hire reads the note and starts typing away. So what kind of email will they write? We'll find out next time."
+     ]
+    ]
+   },
+   {
+    "at": 308,
+    "title": "Bonus: /compact",
+    "text": [
+     [
+      312,
+      "The same goes for code. It's best to keep one session per task. In Claude Code, the slash compact command folds the older part of the current session into a summary card, so you can keep going. But if you start a new session, that summary won't follow you. You have to bring it yourself."
+     ]
+    ]
+   }
+  ]
+ },
+ "zh": {
+  "label": "第 5 集",
+  "title": "聊久了，它就变笨了",
+  "videoTitle": "长对话聊久了AI就变笨？删掉的旧要求复活的上下文真相｜AI抽卡毕业课 #5",
+  "summary": [
+   "长对话聊到第 40 轮，AI 开始答非所问、把早就删掉的旧要求又捡回来？这集讲清上下文被占满后的规律，以及 1 招让它立刻清醒的做法。",
+   "为什么聊得越久，AI 越容易犯糊涂、甚至把早就推翻的旧要求捡回来？我们数了数桌面上堆着的纸：6 份写着“去温泉”的旧方案，对阵夹在半中间那 1 行“不去温泉”的修改意见，机械爪往下接龙时根本架不住旧纸堆的干扰。"
+  ],
+  "takeaways": [
+   "看懂长对话里“新旧信息打架”和“中间内容被忽略”的桌面真相，还有桌子塞满后被截断或压缩的过程",
+   "聊长了想救场，别在原窗口里打感叹号咆哮：先让它列一份当前定稿清单，你亲眼核对完，带着这张干净清单开个新窗口"
+  ],
+  "gameTitle": "别让它塌",
+  "duration": 295,
+  "video": {
+   "youtube": "tM2nmmuK5dY",
+   "bilibili": "BV1pB1xzGEAv",
+   "published": "2026-11-27T03:46:27-08:00"
+  },
+  "chapters": [
+   {
+    "at": 0,
+    "title": "删掉的温泉回来了",
+    "text": [
+     [
+      0,
+      "小明跟 AI 聊了一上午部门团建的方案。聊到第 40 轮，他说：“把最终方案整理成一页。”方案出来了，人均 800 元，第二天上午去泡温泉。可是在第 8 轮，小明打过一句：“人均改成 500，温泉删掉。”亲手删掉的温泉，怎么又回来了呢？"
+     ]
+    ]
+   },
+   {
+    "at": 29,
+    "title": "6 份对 1 行",
+    "text": [
+     [
+      30,
+      "我们把这一上午的对话摊开数一数。从第 2 轮到第 7 轮，AI 每轮都把整份方案重写了一遍。所以写着温泉的方案，桌上一共有 6 份。而删掉温泉的那句话，只有 1 行，在第 8 轮。后面 32 轮，聊的是大巴几点发车、午饭吃什么、下雨了怎么办。算下来是 6 份对 1 行。"
+     ],
+     [
+      54,
+      "这样一来，新旧两版同时摊在桌上，旧方案一份都没被划掉。爪子每次落下来，都得自己判断哪个才算数。桌上写着温泉的有 6 处，说删掉的只有 1 处。所以接到“第二天上午”的时候，旧方案里的温泉，就更容易被重新接上来。很多时候 AI 能分得清哪个删了、哪个没删。但聊得越久，没去掉的旧版本就越多，看走眼的可能也越大。"
+     ]
+    ]
+   },
+   {
+    "at": 83,
+    "title": "中间的内容容易被漏掉",
+    "text": [
+     [
+      83,
+      "还有一点，跟第 8 轮所在的位置有关。在长上下文里，模型对开头和结尾的部分记得比较牢，夹在中间的更容易被漏掉。2023 年有研究者专门测过，如果把关键信息挪到上下文的中间，答对的概率就明显更低。不过这只是一种倾向。新模型改进了不少，各家差别也很大。只是第 8 轮那一行，刚好落在了不太显眼的地方。"
+     ]
+    ]
+   },
+   {
+    "at": 110,
+    "title": "三个办法，哪个最稳？",
+    "text": [
+     [
+      111,
+      "那我们来想一想。第 41 轮，小明想让温泉彻底消失。这里有三个办法，你觉得哪一个最稳呢？"
+     ],
+     [
+      122,
+      "先来看 A。小明给“不要温泉”这行打了三个感叹号。结果两轮之后，方案里多了一行：“温泉主题足浴。”B 更糟。让 AI 复述一遍，等于把带温泉的旧方案又抄一遍摆上桌，桌子反而更挤了。最稳的是 C。新开一张桌子，上面只有新方案，旧方案全部扔掉。"
+     ]
+    ]
+   },
+   {
+    "at": 148,
+    "title": "桌子满了：截掉，还是压成摘要",
+    "text": [
+     [
+      148,
+      "一直聊下去，桌子总会满的。满了以后怎么办，各家产品做法不一样。一种是把旧的截掉。最早的纸被挤下桌，第 1 轮那句“23 个人，周六出发”，就掉到了地上。另一种是压成摘要，把一叠旧卡片重写成一张新卡片，留在桌上。具体哪一种，什么时候压缩，要看具体的产品。"
+     ],
+     [
+      172,
+      "我们凑近看这张摘要卡。一上午的讨论，被压成了三行。第三行是温泉放松，加烧烤。“温泉删掉”那一行，没写进去。摘要也是 AI 一张牌一张牌接出来的。因为写得越短，越要挑哪些留下，挑的时候也可能挑错。"
+     ]
+    ]
+   },
+   {
+    "at": 194,
+    "title": "先列清单，自己核对",
+    "text": [
+     [
+      194,
+      "这次小明让 AI 把定下来的要求列成清单，被否掉的单独列一栏，叫“已取消”。清单出来，他自己拿笔从头核了一遍，还真改了一处：人数那栏的“约 20 人”，改成了 23 人。摘要会漏东西，所以最好还是自己看一遍。"
+     ],
+     [
+      212,
+      "然后他开了一个新对话，桌上只放这一张清单。“按这份清单，出一页最终方案。”这次是人均 500，23 个人，没有温泉。一上午四十轮，缩成了一张卡片。桌上的东西少了，输入的 x 反而更清楚了。"
+     ]
+    ]
+   },
+   {
+    "at": 232,
+    "title": "什么时候开新对话",
+    "text": [
+     [
+      232,
+      "上一集被扔进垃圾桶的“新对话”按钮，小明又捡回来了。他现在的习惯是，换了话题，就开新对话。同一件事聊长了，AI 开始捡回否掉的东西，或者他得往上翻好几屏才找得到一句话，他就先让 AI 写清单，自己核一遍，再带着清单重开一个对话。"
+     ]
+    ]
+   },
+   {
+    "at": 252,
+    "title": "下集预告",
+    "text": [
+     [
+      252,
+      "清单越短越好用，但也有短过头的时候。假设公司新来了一位同事，第一天上班，桌上空空的。小明走过去，放下一张纸条，上面写着“帮我写封邮件”，转身就走了。新同事看着纸条，噼里啪啦打起字来。他会写出一封什么样的邮件呢？下一集我们来看看。"
+     ]
+    ]
+   },
+   {
+    "at": 275,
+    "title": "彩蛋：/compact",
+    "text": [
+     [
+      278,
+      "写代码的时候也一样，最好一个任务开一个会话。Claude Code 的斜杠 compact，会在当前会话里把旧内容折成一张摘要卡，接着往下聊。但如果开新会话，摘要不会自动跟过去，需要你自己带上。"
+     ]
+    ]
+   }
+  ]
+ },
+ "ja": {
+  "label": "第5話",
+  "title": "話が長くなると、AIは鈍くなる",
+  "videoTitle": "長い会話でAIが急劣化？ボツ案が復活するコンテキストの罠｜AIガチャ卒業講座 #5",
+  "summary": [
+   "長い会話を続けるほどAIが的外れになり、ボツにした旧条件を復活させるのはなぜ？コンテキストが詰まる仕組みとリセット手順を解説します。",
+   "やり取りが長くなるほどAIのピントがずれ、とっくにボツにした昔の条件を掘り返してくるのはなぜでしょうか。机の上に積み上がった紙を数えてみると、「温泉に行く」と書かれた古い案が6枚、中盤に埋もれた「温泉はやめる」がたった1行。これではアームが古い案に引っ張られるのも無理はありません。"
+  ],
+  "takeaways": [
+   "長い会話で古い紙と新しい紙がぶつかる仕組みと、机が満杯になったときに裏で起きている切り捨て・要約の動き",
+   "会話が長引いて噛み合わなくなったとき、「違う！！！」と怒鳴る代わりに、決定事項のリストを書き出させて自分で確認し、そのリストだけを持って新しいチャットに引っ越す手順"
+  ],
+  "gameTitle": "崩さないで",
+  "duration": 443,
+  "video": {
+   "youtube": "RVJuanSKfiw",
+   "published": "2026-11-27T03:46:08-08:00"
+  },
+  "chapters": [
+   {
+    "at": 0,
+    "title": "カットした温泉が戻ってきた",
+    "text": [
+     [
+      0,
+      "小林さんは部署の親睦旅行の計画を、午前中ずっとAIと詰めていました。40往復目で、「最終案を1枚にまとめて」と頼みます。出てきた案は、予算が1人1万5千円、2日目の午前は「温泉」です。ところが、履歴をさかのぼると、8往復目に自分でこう打っていました。「予算は1人1万円に。温泉はカットで」。自分でカットしたはずの温泉が、どうしてまた計画に戻ってきたのでしょうか。"
+     ]
+    ]
+   },
+   {
+    "at": 44,
+    "title": "6枚 対 1行",
+    "text": [
+     [
+      44,
+      "では、午前中のやり取りを広げて、数えてみましょう。2往復目から7往復目まで、AIは毎回、計画書をまるごと書き直して出していました。つまり、「温泉入り」の計画書が机の上に6枚も並んでいます。一方、温泉をカットした一文は、8往復目のたった1行だけです。そのあとの32往復は、バスの出発時刻やお昼のお店、雨が降ったときの代案の話でした。計画書6枚に対して、打ち消しの指示はたった1行です。"
+     ],
+     [
+      81,
+      "このとき机の上には、新しい版と古い版が同時に載っています。しかも古い計画書には、1枚も取り消し線が引かれていません。アームは降りてくるたびに、どれが今有効なのかを自分で判断するしかありません。「温泉」と書いてある箇所が6つ、「カット」と言ったのは1か所だけです。そのため、「2日目の午前は」まで書き進めたところで、古い案にある「温泉」のほうが引きずられて選ばれやすくなってしまうのです。たいていは、どれがボツでどれが生きているのか、AIもちゃんと見分けられます。ただ、話が長くなるほど、消されていない古い案が増えて、読み違えるリスクも高まります。"
+     ]
+    ]
+   },
+   {
+    "at": 126,
+    "title": "真ん中の情報は見落とされやすい",
+    "text": [
+     [
+      126,
+      "もう1つ、8往復目という「場所」も関係しています。長いコンテキストの中では、モデルは最初と最後の部分はよく覚えているのですが、真ん中あたりにある情報は見落としやすいんです。2023年の研究では、大事な情報をコンテキストの真ん中に移すと、正答率がはっきり下がることが示されました。ただ、これはあくまで傾向です。新しいモデルではかなり改善されていて、モデルごとの差も大きいです。それでも、8往復目のあの1行は、ちょうど埋もれやすい場所に入ってしまっていました。"
+     ]
+    ]
+   },
+   {
+    "at": 165,
+    "title": "3つの方法、いちばん確実なのは？",
+    "text": [
+     [
+      165,
+      "では、ここで1つ考えてみましょう。41往復目、小林さんは計画から温泉をきれいに消したいと思っています。方法が3つありますが、いちばん確実なのはどれだと思いますか？"
+     ],
+     [
+      182,
+      "まずはAから。小林さんは「温泉はなし」の一文に、びっくりマークを3つ付けて送りました。すると2往復後、計画に「温泉気分の足湯体験」という1行が増えていました。Bはさらに逆効果です。AIにこれまでの経緯を振り返らせると、温泉入りの古い計画をもう一度書き写して机に載せることになり、机がさらに狭くなります。いちばん確実なのはCです。新しい机（チャット）を用意して、そこには決定した新しい条件だけを置き、古い計画書は全部捨ててしまうやり方です。"
+     ]
+    ]
+   },
+   {
+    "at": 225,
+    "title": "机がいっぱい：切り捨てか要約か",
+    "text": [
+     [
+      225,
+      "このまま同じチャットで話し続けると、いずれ机がいっぱいになります。いっぱいになったときどう処理するかは、サービスによって違います。1つは、古いものから順番に切り捨てるやり方です。最初の紙から机の外へ押し出されて、1往復目に書いた「23人、土曜出発」という紙が床に落ちてしまいます。もう1つは、要約にまとめるやり方です。古いカードの束を、要約した新しいカード1枚に書き直して、机に残します。具体的にどちらを使うか、どのタイミングで圧縮するかは、それぞれのサービス次第です。"
+     ],
+     [
+      265,
+      "この「要約カード」を、近くで見てみましょう。午前中いっぱいの議論が、たった3行にまとめられています。3行目は、「温泉でリフレッシュ、およびバーベキュー」です。「温泉カット」の1行は、要約から漏れてしまっています。要約もまた、AIが札を1枚ずつ並べて書いたものです。短く縮めるほど、何を残して何を削るかを選ぶことになり、大事な条件を選び損ねることもあります。"
+     ]
+    ]
+   },
+   {
+    "at": 295,
+    "title": "リストを作らせて自分で確認",
+    "text": [
+     [
+      296,
+      "そこで今回、小林さんはここまでに決まった条件をAIにリストにしてもらい、ボツにしたものは「却下した案」という欄に分けて書き出してもらいました。出てきたリストを自分で上から確認すると、実際に1か所、直すところがありました。人数の「約20人」を、「23人」に直します。AIの要約は細部が漏れることがあるので、やはり一度は自分の目で確認しておいたほうが安心です。"
+     ],
+     [
+      324,
+      "それから新しいチャットを開いて、机にはこの確認済みリストだけを置きます。「このリストどおりに、最終案を1枚でまとめて」。今度の案は、予算1人1万円、23人で、温泉も入っていません。午前中の40往復が、カード1枚にすっきり収まりました。机の上の不要な紙が減ったぶん、入力するxが整理されて、正確な答えが出やすくなったんです。"
+     ]
+    ]
+   },
+   {
+    "at": 355,
+    "title": "新しいチャットを開くタイミング",
+    "text": [
+     [
+      355,
+      "前回ゴミ箱に捨てた「新しいチャット」ボタンを、小林さんはもう一度拾い上げました。今は、話題が変わったら新しいチャットを開くようにしています。同じ件でも、話が長くなってボツにした案が復活したり、前の一文を探すのに何画面もスクロールするようになったりしたら、まず決定事項をリストに書き出させて自分で確認し、そのリストだけを持って新しいチャットを開き直します。"
+     ]
+    ]
+   },
+   {
+    "at": 384,
+    "title": "次回予告",
+    "text": [
+     [
+      384,
+      "ただ、指示は短いほどすっきりしますが、短すぎて失敗することもあります。たとえば、部署に新人さんが来たとします。入社初日で、机の上は空っぽです。そこへ小林さんがやってきて、「メール1本書いといて」とだけ書いたメモを置き、そのまま立ち去ってしまいました。新人さんはメモを見ると、すごい勢いでキーボードを打ち始めます。いったいどんなメールが出来上がるのか、次回はそれを見てみましょう。"
+     ]
+    ]
+   },
+   {
+    "at": 415,
+    "title": "おまけ：/compact",
+    "text": [
+     [
+      418,
+      "コードを書くときも同じで、1つのタスクには1つのセッションを使うのがおすすめです。Claude Codeの「/compact（スラッシュ compact）」は、今のセッションの古いやり取りを要約カードにまとめて、そのまま作業を続けられるようにしてくれます。ただ、完全に新しいセッションを開いた場合、要約は自動では引き継がれません。必要な情報は自分で持っていきましょう。"
+     ]
+    ]
+   }
+  ]
+ }
+}

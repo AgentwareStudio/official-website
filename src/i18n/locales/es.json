@@ -465,7 +465,9 @@
    "actions": [
     "Enter Course Site"
    ],
-   "videos": "Course videos"
+   "videos": "Course videos",
+   "transcripts": "Transcripts",
+   "read": "Read by episode"
   },
   "nf": {
    "title": "Esta dirección no tiene página",

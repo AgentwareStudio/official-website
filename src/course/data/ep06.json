@@ -1,0 +1,400 @@
+{
+ "id": "ep06",
+ "season": 1,
+ "number": 6,
+ "game": true,
+ "en": {
+  "label": "Episode 6",
+  "title": "The new hire's first day",
+  "videoTitle": "Stop 1-line AI prompts: write a Prompt that ships first try | Graduating from AI Gacha #6",
+  "summary": [
+   "Stop typing one-line AI prompts like 'Write me an email.' Treat every Prompt like onboarding a capable new hire on day one, and watch output quality jump.",
+   "You wouldn't blame the new hire when all the context stayed inside your head. Watch what happens to the gacha machine's hit rate as we lay down five simple cards on the desk: Goal, Context, Constraints, Format, and the one card people forget most—an Example."
+  ],
+  "takeaways": [
+   "The five-card task brief (Goal, Context, Constraints, Format, Example), and why pasting one past example beats three paragraphs of formatting instructions",
+   "Two habits that cut rewrites in half: read your prompt once through the eyes of a day-one new hire, and when you aren't sure what context to give, end with \"Ask me 3 clarifying questions before you start\""
+  ],
+  "gameTitle": "Hit-Rate Lab",
+  "duration": 357,
+  "video": {
+   "youtube": "gX_-IOnnZoU",
+   "published": "2026-12-01T02:32:57-08:00"
+  },
+  "chapters": [
+   {
+    "at": 0,
+    "title": "\"Write me an email\"",
+    "text": [
+     [
+      0,
+      "The new hire took Ben's note and was done in ten minutes. The subject line reads \"Great news, plus one tiny change!\" It opens with \"Dearest friend, I hope this finds you smiling!\" Just as the new hire is about to hit Send, Ben grabs the mouse. \"Wait! This goes to a client. The deadline moved from Wednesday to Friday.\" The new hire asks quietly, \"So... no 'dearest'?\""
+     ]
+    ]
+   },
+   {
+    "at": 35,
+    "title": "The AI is a new hire",
+    "text": [
+     [
+      36,
+      "This new hire is sharp, and eager to help. They just don't know the backstory. They have no idea who the client is or what happened to the deadline. All that's on their desk is that note. The AI is this new hire. As we saw two episodes ago, every time you open a new chat, it's the AI's first day on the job."
+     ],
+     [
+      56,
+      "To put it in episode one terms, the x this time is just those five words. With just those five words, a long, gushing letter is a perfectly reasonable answer. But it could just as easily come out as an invitation, or a thank-you note. That means the odds of getting one you could actually send to a client are pretty low. The trouble is with the note that went in."
+     ]
+    ]
+   },
+   {
+    "at": 80,
+    "title": "It was all in Ben's head",
+    "text": [
+     [
+      80,
+      "When Ben wrote that note, he had a lot of information in his head. It's for Mr. Grant, a department head at A Corp. The deadline slips two days because a supplier's parts came in late. And Mr. Grant was not happy the last time a deadline slipped. Ben knew all that, so \"write an email for me\" felt clear enough. But it was all in his head. None of it made it onto the desk."
+     ],
+     [
+      105,
+      "So what happens if we put those cards on the desk, one at a time? Add the recipient, and \"Dearest friend\" becomes \"Dear Mr. Grant.\" Add the new deadline, and the date shows up. Add the reason, and there's a line explaining it. Then one more card: \"Under 150 words, no promises of compensation.\" Now four screens of text shrink to half a screen. It's the same new hire. The only thing that changed is the cards on the desk."
+     ]
+    ]
+   },
+   {
+    "at": 133,
+    "title": "A prompt is a task brief",
+    "text": [
+     [
+      133,
+      "Whatever you put on the desk to explain the task is called a prompt. It's really a task brief, just like the handover note you'd leave for a new colleague. In episode one, we said that once the model is picked, what you can change is mostly x. So writing a prompt means designing that x. Which cards go in, and how you word them, changes the odds."
+     ]
+    ]
+   },
+   {
+    "at": 157,
+    "title": "Five cards, and the example",
+    "text": [
+     [
+      158,
+      "When you explain a task, a few kinds of cards come up a lot. There's the goal—what the email has to achieve. Here, that's getting the client to accept the delay without losing the account. There's context, meaning what happened: the parts arrived two days late. Then constraints—what not to say, like no promises of compensation. Format is how long and what shape: here, a hundred and fifty words in three paragraphs. And there's one more card: an example. That's the one people forget most."
+     ],
+     [
+      191,
+      "Say Ben digs up an email he sent Mr. Grant last year and puts it on the desk. Suddenly the tone, the length, even the sign-off all line up. That works far better than three lines of \"formal but friendly.\" There's just one problem. The deadline says March 15. That date was copied straight from last year's email. So when you give it an example, add a line like \"Match this tone, but use the details for this time.\""
+     ]
+    ]
+   },
+   {
+    "at": 219,
+    "title": "Quiz: which card is missing?",
+    "text": [
+     [
+      220,
+      "Here's a quick question for you. Say Ben now wants a long set of meeting minutes cleaned up, and he puts these three cards on the desk. So which card do you think he should add first?"
+     ],
+     [
+      233,
+      "If he adds nothing, the AI dutifully lists twenty-three points, from next quarter's budget down to \"meeting room AC too cold.\" Now what if we add one line? \"This goes to the department head who missed the meeting. He only needs the two things he has to sign off on.\" The twenty-three points drop to three: two things the department head has to sign off on, and one risk. Once it knows who's reading and what they'll do next, it can tell what to leave out."
+     ]
+    ]
+   },
+   {
+    "at": 261,
+    "title": "When unsure, let it ask",
+    "text": [
+     [
+      261,
+      "That said, you don't need to turn these cards into a form you fill out every time. If you just want one sentence translated, you don't need a goal or context. So how do you decide which cards you need? Picture a real new hire getting your note. What would they come back and ask you? If you're still not sure, end with \"Before you start, ask me about anything that's unclear.\" It really will raise its hand and ask."
+     ],
+     [
+      288,
+      "These days, before he hits send, Ben pretends he's the new hire on day one and reads his prompt from the top. Anywhere he'd have to guess, he adds a card. And if the result is off, he doesn't just spin again. He works out which card is missing, adds it, then spins. After all, if you spin the same x ten more times, the odds stay right where they were."
+     ]
+    ]
+   },
+   {
+    "at": 312,
+    "title": "Next time",
+    "text": [
+     [
+      313,
+      "But sometimes every card is there, and it still goes wrong. Take a scheduling puzzle with five people and three shifts. There are four rules, each one spelled out, all on the desk. It hands back a schedule in seconds, but it broke two of the four rules. Next time, we'll see what happens when we get it to write a rough draft first."
+     ]
+    ]
+   },
+   {
+    "at": 335,
+    "title": "Bonus: an instruction file for AI",
+    "text": [
+     [
+      339,
+      "In a code project, you can keep an instruction file written for the AI, though the file name depends on the tool. You can put in how to run the tests and which folders to leave alone. It lands on the desk automatically in every new session, like a handover note already waiting on the new hire's first day."
+     ]
+    ]
+   }
+  ]
+ },
+ "zh": {
+  "label": "第 6 集",
+  "title": "第一天上班的新同事",
+  "videoTitle": "提示词只写一句话全是套话？4步写出直接能用的Prompt｜AI抽卡毕业课 #6",
+  "summary": [
+   "只发一句“帮我写封邮件”，AI 交回来的全是放哪儿都行的套话？把提示词（Prompt）当成给第一天上班的新同事交代任务，出货率立刻不一样。",
+   "可我们每天面对 AI 时，往往只扔过去半句话，然后怪它写出一堆没法用的官话。当你把目的、背景、限制、格式和例子一张张摆上桌，你会亲眼看到扭蛋机侧面的“出货率”蹭蹭往上涨。"
+  ],
+  "takeaways": [
+   "随时能套用的任务说明五张卡（目的、背景、限制、格式、例子），尤其是胜过千言万语的那张“例子卡”",
+   "发指令前先拿“新同事视角”扫一眼；如果自己还没想清楚需要补什么背景，直接在结尾加一句“动手前先向我提三个问题”"
+  ],
+  "gameTitle": "出货率实验室",
+  "duration": 348,
+  "video": {
+   "youtube": "rLw7AIejBmQ",
+   "bilibili": "BV1Ga1ezEENP",
+   "published": "2026-12-01T02:33:37-08:00"
+  },
+  "chapters": [
+   {
+    "at": 0,
+    "title": "“帮我写封邮件”",
+    "text": [
+     [
+      0,
+      "新同事拿着那张“帮我写封邮件”的纸条，十分钟就交了稿。标题是“好消息，和一个小小的调整！”开头写着“亲爱的朋友，见信如晤！”正准备发送时，小明一把按住他：“等等！收件人是客户，交期从周三改到周五了。”新同事小声问：“那……还写‘亲爱的’吗？”"
+     ]
+    ]
+   },
+   {
+    "at": 32,
+    "title": "AI 就是第一天上班的新同事",
+    "text": [
+     [
+      32,
+      "这位新同事脑子很快，干活也积极。只是他什么都不知道，客户是谁，交期出了什么事，他一概不清楚。他桌上就只有这一张纸条。AI 就是这位新同事。上上集我们讲过，每开一个新对话，它都相当于第一天上班。"
+     ],
+     [
+      53,
+      "用第 1 集的话来说，这次投进去的 x，就是这六个字。光凭这六个字，写成一封热情洋溢的长信，完全行得通。但也有可能写成邀请函，或者感谢信。所以能直接发给客户的那一封，抽中的概率——也就是出货率——低得可怜。问题就出在投进去的那张纸条上。"
+     ]
+    ]
+   },
+   {
+    "at": 77,
+    "title": "信息都在小明脑子里",
+    "text": [
+     [
+      77,
+      "其实小明写纸条的时候，脑子里装着一大堆信息。收件人是 A 公司的郭部长。交期晚两天，是因为供应商的零件晚到了。而且这位部长上次延期的时候就很不高兴。这些他心里都有数，所以觉得“帮我写封邮件”已经说清楚了。可这些全在小明的脑子里，一张都没有放桌上。"
+     ],
+     [
+      102,
+      "那我们把这些卡片一张一张放桌上，看看会怎么样。放下收件人，“亲爱的朋友”就变成了“郭部长，您好”。放下新交期，日期就出来了。再放下原因，信里多了一句解释。最后放一张“两百字以内，不要承诺赔偿”，四屏长信就缩成了半屏。还是同一个新同事，变的只是桌上的卡片。"
+     ]
+    ]
+   },
+   {
+    "at": 129,
+    "title": "提示词就是任务说明",
+    "text": [
+     [
+      129,
+      "这些放到桌上、用来交代任务的内容，就叫 Prompt，也就是提示词。它就是一份任务说明，跟你留给新同事的交接单是一回事。第 1 集我们说过，模型选定以后，我们能改的主要就是 x。所以写提示词，就是在设计这个 x。放哪张卡、每张怎么写，出货率都会跟着变。"
+     ]
+    ]
+   },
+   {
+    "at": 153,
+    "title": "五种卡片和例子",
+    "text": [
+     [
+      153,
+      "交代任务的时候，常用的卡片有这么几种。一张是目的，也就是这封邮件要办成什么事。这里就是让客户接受延期，单子也别丢。一张是背景，出了什么事，比如零件晚到了两天。还有限制，哪些话不能说，比如不要承诺赔偿。格式，就是写多长、写成什么样，这里是两百字，分三段。另外还有一张，是例子。这一张最容易被忘掉。"
+     ],
+     [
+      184,
+      "比如小明翻出去年写给郭部长的一封邮件，放到桌子上。这下新邮件的语气、长短，还有结尾那句客套话，一下子全对上了，比写三行“正式又不失亲切”管用得多。不过有一处不对，交期写成了“3 月 15 日”。这个日期，是从去年那封邮件里照搬过来的。所以放例子的时候，最好顺手交代一句：“学它的语气，内容按这次的来。”"
+     ]
+    ]
+   },
+   {
+    "at": 213,
+    "title": "小测试：会议纪要缺哪张卡？",
+    "text": [
+     [
+      214,
+      "我们来做个小测试。假设小明又让它整理一份三千字的会议纪要，桌上放了这三张卡。那么，你觉得最该补上的是哪一张呢？"
+     ],
+     [
+      227,
+      "我们先看看，如果什么都不补，它会老老实实列出 23 条，从下季度预算，一直列到“会议室空调太冷”。如果我们补上一句：“发给没来开会的部长，他只需要知道哪两件事要他拍板。”结果 23 条变成了 3 条，两件要部长拍板的事，加一个风险。它知道了给谁看、看完要做什么，才知道哪些可以删掉。"
+     ]
+    ]
+   },
+   {
+    "at": 254,
+    "title": "拿不准就让它先问",
+    "text": [
+     [
+      254,
+      "不过，这几种卡也不用订成一张每次都要填满的表。比如只是让它把一句话翻成英文，就用不着写目的和背景。那要放哪几张呢？可以想一想，如果换成一个真的新同事，接到这张纸条，他会回头问你什么？要是拿不准，就在最后加一句：“开始之前，有不清楚的地方先问我。”它真的会举手提问。"
+     ],
+     [
+      280,
+      "现在小明发出去之前，会先把自己当成第一天上班的新同事，把提示词从头读一遍。读到哪里需要靠猜，就在哪里补一张卡。结果不满意的时候，他也不急着再扭一次，会先想想桌上缺了哪张卡，补上了再扭。因为同一个 x 就算再扭十次，出货率也还是那么一点。"
+     ]
+    ]
+   },
+   {
+    "at": 303,
+    "title": "下集预告",
+    "text": [
+     [
+      303,
+      "不过有时候，卡片一张都不缺，它还是会翻车。比如一道排班题，5 个人，3 个班次，还有 4 条限制，每一条都写得清清楚楚，全摆在桌上。它很快交回了一张排班表，可是 4 条限制里，它违反了 2 条。下一集，我们来试试让它先打个草稿，再交答案。"
+     ]
+    ]
+   },
+   {
+    "at": 326,
+    "title": "彩蛋：写给 AI 的项目说明书",
+    "text": [
+     [
+      329,
+      "在代码项目里，可以放一份写给 AI 的项目说明书，不过不同工具认的文件名不太一样。测试怎么跑、哪些目录不要碰，都可以写进去。以后每开一个新会话，它都会自动放上桌，就像新同事入职那天，桌上已经摆好了一份交接单。"
+     ]
+    ]
+   }
+  ]
+ },
+ "ja": {
+  "label": "第6話",
+  "title": "初出社の新人さん",
+  "videoTitle": "一言プロンプトは卒業！そのまま使える答えが出る指示の型｜AIガチャ卒業講座 #6",
+  "summary": [
+   "「メールを書いて」の一言プロンプトで一般論しか返らない理由とは？初日の新人さんに仕事を渡す感覚で指示を組み立てるコツを解説します。",
+   "AIに頼むときも同じです。目的、背景、制約、形式、そして「過去のお手本」のカードを1枚ずつ机に並べていくと、ガチャの当たり率が面白いように跳ね上がります。"
+  ],
+  "takeaways": [
+   "すぐ使える指示書の5枚のカード（目的・背景・制約・形式・お手本）と、言葉で説明するより10倍速い「お手本1つ」の威力",
+   "送信ボタンを押す前に「今日入った新人さんにこれで通じるか？」と読み直す視点と、何を伝えるべきか迷ったときに使える「まず私に3つ質問して」という一言"
+  ],
+  "gameTitle": "当たり率ラボ",
+  "duration": 478,
+  "video": {
+   "youtube": "yCDR26hzJEM",
+   "published": "2026-12-01T02:33:18-08:00"
+  },
+  "chapters": [
+   {
+    "at": 0,
+    "title": "「メール1本書いといて」",
+    "text": [
+     [
+      0,
+      "新人さんは「メール1本書いといて」というメモを受け取って、10分で書き上げました。件名は「うれしいお知らせと、ちょっとした変更です！」。書き出しは「親愛なる皆さまへ！」です。そのまま送信しようとしたところで、小林さんが慌てて止めました。「待って！宛先は取引先のお客さんだよ。納期が水曜から金曜に延びたっていうお詫びの連絡なんだ」。新人さんが小声で聞きます。「じゃあ……『親愛なる』は、なしですか？」"
+     ]
+    ]
+   },
+   {
+    "at": 43,
+    "title": "AIは初出社の新人さん",
+    "text": [
+     [
+      43,
+      "この新人さんは、頭の回転が速くて、やる気もあります。ただ、事情を何も知らないんです。お客さんが誰なのか、納期に何があったのか、まったく聞かされていません。机の上には、メモが1枚あるだけです。AIは、まさにこの新人さんと同じです。前々回お話ししたように、新しいチャットを開くたびに、AIにとっては毎回が「入社初日」なんです。"
+     ],
+     [
+      71,
+      "第1話の言い方を借りると、今回入れたxは、メモのこの一言だけです。これだけなら、テンションの高い長文の手紙が出てきても、まったくおかしくありません。招待状になることもあれば、お礼状になることもあります。ですから、取引先にそのまま送れるビジネスメールが出てくる確率は、かなり低くなります。問題は、新人さんではなく、渡したメモのほうにあるわけです。"
+     ]
+    ]
+   },
+   {
+    "at": 99,
+    "title": "情報は小林さんの頭の中",
+    "text": [
+     [
+      100,
+      "小林さんがメモを書いたとき、自分の頭の中にはいろいろな情報が入っていました。宛先はA社の山田部長。納期が2日遅れるのは、部品の入荷が遅れたから。しかも山田部長は、前回の延期のときもかなりご機嫌斜めでした。自分では全部わかっているので、「メール1本書いといて」で通じると思ってしまったんです。でも、それは全部小林さんの頭の中にあるだけで、机の上には1枚も置かれていません。"
+     ],
+     [
+      131,
+      "では、その情報のカードを1枚ずつ机に置いていくと、どうなるでしょうか。「宛先」を置くと、「親愛なる皆さまへ」が「山田部長 いつもお世話になっております」に変わります。「新しい納期」を置くと、正確な日付が入ります。「理由」を置くと、お詫びと説明が1文増えます。最後に「200字以内、補償の約束はしない」というカードを置くと、4画面分もあった長文が、画面半分にすっきり縮まりました。新人さんは同じ新人さんのままで、変わったのは机の上のカードだけです。"
+     ]
+    ]
+   },
+   {
+    "at": 171,
+    "title": "プロンプトは仕事の指示書",
+    "text": [
+     [
+      171,
+      "こうして机に置く「仕事の指示書」のことを、プロンプトと呼びます。中身は仕事の説明書で、新人さんに渡す引き継ぎメモと同じです。第1話で、モデルを選んだら、私たちが動かせるのは基本的に「x」だけだとお話ししました。つまりプロンプトを書くことは、そのxを設計することなんです。どのカードを置くか、どう書くかで、良い答えが出る確率が大きく変わってきます。"
+     ]
+    ]
+   },
+   {
+    "at": 200,
+    "title": "5つのカードとお手本",
+    "text": [
+     [
+      201,
+      "仕事を伝えるカードには、よく使う定番の種類がいくつかあります。まずは「目的」。このメールで何を実現したいかです。今回なら、納期延期を受け入れてもらい、今後の取引も維持することですね。次に「背景」。何が起きたのか、つまり部品の入荷が2日遅れたことです。「制約」は、やってはいけないこと。たとえば、補償は約束しない。「形式」は、文字数や構成で、今回は「200字以内、3段落」です。そしてもう1つ、「お手本（具体例）」というカードもあります。実はこれがいちばん忘れられがちです。"
+     ],
+     [
+      244,
+      "たとえば小林さんが、去年山田部長に送ったメールを探し出して、お手本として机に置いたとします。すると新しいメールのトーンも長さも、結びのあいさつも、一気にお手本どおりにそろいました。「丁寧だけど堅すぎず」と言葉で3行説明するより、実物を1つ見せるほうがよほど効きます。ただ、1か所だけおかしなところがありました。納期が「3月15日」になっているんです。これは、去年のメールに書いてあった日付をそのまま引っ張ってきてしまったものです。ですから、お手本の例を置くときは、「文面のトーンはこれに合わせて、日付や内容は今回の条件どおりに書いて」と一言添えておきましょう。"
+     ]
+    ]
+   },
+   {
+    "at": 291,
+    "title": "考えてみよう：議事録に足りないカードは？",
+    "text": [
+     [
+      291,
+      "では、ここで1つ考えてみましょう。今度は3000字の議事録を整理してもらうことにして、小林さんは机にこの3枚のカードを置きました。この場合、いちばん足すべきカードはどれだと思いますか？"
+     ],
+     [
+      310,
+      "まず、何も足さないとどうなるでしょうか。AIは律儀に23項目を並べます。来期の予算の話から、「会議室の冷房が効きすぎている」という雑談まで全部入りです。では、ここに一文足したらどうなるでしょう。「会議に出られなかった部長に送る。部長が知りたいのは、決裁が必要な2件だけ」。すると23項目が3つに絞られました。部長の決裁が必要な2件と、重要なリスクが1つです。「誰が読み、読んだあとに何をするのか」がわかって初めて、何を削っていいかが判断できるんです。"
+     ]
+    ]
+   },
+   {
+    "at": 351,
+    "title": "迷ったら先に質問させる",
+    "text": [
+     [
+      351,
+      "ただ、毎回すべてのカードをきっちり埋める「申請書」のように考える必要はありません。たとえば一文を英訳してもらうだけなら、目的も背景もいりません。どのカードを置くか迷ったら、「人間の新人さんがこのメモを受け取ったら、何を聞き返してくるだろう？」と考えてみてください。それでも迷うなら、プロンプトの最後に「書き始める前に、わからないことがあれば質問して」と一行足しておきます。すると、AIは本当に手を挙げて質問してくれます。"
+     ],
+     [
+      386,
+      "今の小林さんは、指示を送る前に、入社初日の新人になったつもりでプロンプトを最初から読み直します。事情を知らないと推測するしかない部分があれば、そこにカードを1枚足します。出てきた結果がいまいちでも、すぐにはガチャを回し直しません。机の上にどのカードが足りないかを考えて、カードを足してからもう一度回します。同じxのまま10回回しても、良い答えが出る確率は変わらないからです。"
+     ]
+    ]
+   },
+   {
+    "at": 416,
+    "title": "次回予告",
+    "text": [
+     [
+      417,
+      "ただ、カードが全部そろっていても、AIが失敗することはあります。たとえばシフト表の問題で、5人を3つの時間帯に割り当てます。守るべき条件は4つ。1つずつはっきり書いて、全部机に載せました。AIはすぐにシフト表を返してきましたが、4つの条件のうち2つを破っていました。いきなり答えを出させずに、先に「下書き」を書かせたら、結果は変わるのか。次回はそれを試してみましょう。"
+     ]
+    ]
+   },
+   {
+    "at": 449,
+    "title": "おまけ：AI向けの説明書ファイル",
+    "text": [
+     [
+      452,
+      "プログラムのプロジェクトには、AI向けの説明書ファイルを置いておけます。ファイル名はツールによって少しずつ違いますが、そこにテストの実行方法や、勝手に書き換えてはいけないディレクトリを書いておきます。すると、新しいセッションを開くたびに自動で机に載るので、新人さんの初日に、最初から引き継ぎメモが机に置いてある状態を作れます。"
+     ]
+    ]
+   }
+  ]
+ }
+}

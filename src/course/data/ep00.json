@@ -1,0 +1,175 @@
+{
+ "id": "ep00",
+ "season": 1,
+ "number": 0,
+ "game": true,
+ "en": {
+  "label": "Episode 0",
+  "title": "Trailer: Same AI, different results",
+  "videoTitle": "[Graduating from AI Gacha] #0 (Trailer) | Same AI, same prompt—why did one get a usable reply?",
+  "summary": [
+   "Two people send the exact same one-line request to the exact same AI. One gets four lines of generic filler that could apply to any meeting on earth. The other gets a finished agenda ready to paste straight into the calendar invite.",
+   "The entire difference is what was sitting on the AI's desk before they hit send.",
+   "If you think of AI as a gacha machine, the model inside (f) is fixed, and the input you drop in (x) is the one part you control. Across 14 short animated episodes, we step behind that desk to see how the model lays down words, why it slips up in predictable ways, and how to turn lucky pulls into reliable work."
+  ],
+  "takeaways": [
+   "Why inconsistent AI results almost always trace back to what's missing from the desk",
+   "How the next 13 episodes take you from random gacha pulls to a repeatable workflow"
+  ],
+  "gameTitle": "Two Desks",
+  "duration": 130,
+  "video": {
+   "youtube": "jYeYaJG43Xs",
+   "published": "2026-11-20T02:01:43-08:00"
+  },
+  "chapters": [
+   {
+    "at": 0,
+    "title": "Same request, two results",
+    "text": [
+     [
+      0,
+      "Same AI, same request. Ben and Tom hit Enter at the same moment: \"Put together an agenda for next week's client meeting.\" Ben gets four lines: opening, company intro, discussion, wrap-up. That agenda would work for any meeting, which means it doesn't really work for this one. Tom gets a full table: a ten o'clock start, the first fifteen minutes on the two issues left over from last time, who presents, and what materials to prepare. He pastes it straight into the meeting invite. They used the same AI, so where does the difference come from?"
+     ]
+    ]
+   },
+   {
+    "at": 42,
+    "title": "The difference is on the desk",
+    "text": [
+     [
+      42,
+      "Let's pull the camera back a little. Behind each screen, there's a desk. On Ben's desk, there's just that one note. On Tom's desk, next to the same note, sit the minutes from last time, the client's two open questions, and a sticky note that says \"one hour, four people on their side.\" Whatever is on the desk is all the AI can see. It wasn't at the last meeting, so anything the desk leaves out, it has to guess based on what a typical meeting looks like."
+     ]
+    ]
+   },
+   {
+    "at": 73,
+    "title": "What this course covers",
+    "text": [
+     [
+      73,
+      "In this course, we'll work through how that happens, step by step. First, we'll unpack how an AI writes an answer one piece at a time, and why something that can write poetry still miscounts the r's in \"strawberry.\" Then we'll figure out when it invents papers that don't exist, when you can trust what it says, and when you need to check. After that, we'll learn how to set up its desk: what background to give it, which documents to hand over, and when to let it search or use tools. Once you understand that, you'll be able to see for yourself why one answer is good and another isn't."
+     ]
+    ]
+   },
+   {
+    "at": 107,
+    "title": "What you can do by the end",
+    "text": [
+     [
+      108,
+      "By the end of the course, you'll know how to brief an AI so the first thing it gives you is usable, instead of going through dozens of rounds of revisions. You'll know which parts of an answer you can rely on, and which parts you should double-check yourself. And you'll be able to build AI into your everyday work, and hand it the repetitive jobs."
+     ]
+    ]
+   }
+  ]
+ },
+ "zh": {
+  "label": "第 0 集",
+  "title": "预告：同一个 AI，差在哪",
+  "videoTitle": "【AI 抽卡毕业课】第0集·预告 | 同样一句话发给同一个 AI，为什么别人拿到的直接能用？",
+  "summary": [
+   "两个人把一模一样的一句话发给同一个 AI：一个人只拿到四行放哪儿都行的场面话，另一个人却拿到了一张直接能发给全员的会议议程表。",
+   "差别全在 AI 面前的那张“桌子”上摆了什么。",
+   "把 AI 当成一台扭蛋机的话，模型本身你改不了，但每次投进去的 x 全由你决定。这套课用 14 集动画带你站到桌子后面，看清它是怎么接龙、为什么会犯傻、又该怎么把活儿稳稳当当地交给它。"
+  ],
+  "takeaways": [
+   "为什么用 AI 时灵时不灵，问题往往出在桌面上缺了东西",
+   "接下来 13 集怎么一步步把“看运气抽卡”变成“稳定出货”"
+  ],
+  "gameTitle": "两张桌子",
+  "duration": 133,
+  "video": {
+   "youtube": "oRVLvLxlycI",
+   "bilibili": "BV1E1st6kEs8",
+   "published": "2026-11-20T02:56:39-08:00"
+  },
+  "chapters": [
+   {
+    "at": 0,
+    "title": null,
+    "text": [
+     [
+      0,
+      "同一个 AI，同一句话。小明和小刚同时按下回车：“帮我准备下周客户会议的议程。”小明拿到的是四行字：开场、公司介绍、讨论、总结。这样的议程，放到哪场会上都说得通，可真要用的时候，哪场会都用不上。小刚拿到的却是一张表：十点开始，前十五分钟先过上次没解决的两个问题，谁来讲、要准备什么资料，都写好了。他直接把这张表贴进了会议邀请。同样是用 AI，差距到底出在哪儿呢？"
+     ],
+     [
+      44,
+      "我们把镜头往后拉一点。两块屏幕后面，各有一张桌子。小明的桌上，只有那一张纸条。小刚的桌上，除了同一张纸条，还摆着上次的会议纪要、客户追问的两个问题，还有一张写着“会议只开一小时，对方来四个人”的便签。AI 能看到的，就只有桌上这些东西。上次那场会它没有参加过，桌上没给的内容，它就只能照着一般的会议去猜。"
+     ],
+     [
+      74,
+      "接下来这门课，我们会一步一步把这件事弄明白。我们会先拆开看看，AI 到底是怎么一个字一个字写出回答的，为什么它能写诗，却会数错 strawberry 里有几个 r。然后搞清楚，它什么时候会一本正经地编出不存在的论文，什么时候可以放心用，什么时候必须核查。再往后，我们会学怎么给它准备好桌子：该交代什么背景，该给什么资料，什么时候让它查资料、用工具。这些弄明白了，你再看 AI 的回答，就知道好坏差在哪里。"
+     ],
+     [
+      109,
+      "学完这门课，你会知道该怎么跟 AI 交代任务，让它第一次给出的东西就能直接用，不用来回改上几十轮。你也会知道它的回答哪些地方可以放心用，哪些地方一定要自己再核对一遍。再往后，你还可以把 AI 接进自己每天的工作里，把那些重复的活儿交给它。"
+     ]
+    ]
+   }
+  ]
+ },
+ "ja": {
+  "label": "第0話",
+  "title": "予告：同じAIなのに、何が違う？",
+  "videoTitle": "【AIガチャ卒業講座】#0 予告｜同じAIに同じ一言を送ったのに、なぜ隣の人は一発で使える答えを引けるのか",
+  "summary": [
+   "同じAIに、まったく同じ一言を送った2人。片方に返ってきたのは、どの会議にも当てはまる当たり障りのない4行。もう片方に返ってきたのは、そのまま会議招集メールに貼れる完成したアジェンダでした。",
+   "差を生んだのは、AIの前にある「机の上」に何が置いてあったかです。",
+   "AIを1台のガチャマシンだとすると、中身のモデル（f）は私たちには変えられませんが、毎回投入する x は自分で設計できます。この講座では全14話のアニメーションで机の向こう側に回り、AIがどうやって文章をつなぎ、なぜ時々トンチンカンなミスをし、どうすれば安心して仕事を任せられるのかを1つずつ見ていきます。"
+  ],
+  "takeaways": [
+   "AIの出力が毎回ブレる理由と、机の上に置く情報（x）で「当たり率」が変わる仕組み",
+   "これから13話で「運任せのガチャ」から卒業するまでのロードマップ"
+  ],
+  "gameTitle": "2つの机",
+  "duration": 181,
+  "video": {
+   "youtube": "QB0p-lz4g08",
+   "published": "2026-11-20T02:36:37-08:00"
+  },
+  "chapters": [
+   {
+    "at": 0,
+    "title": "同じ指示、違う結果",
+    "text": [
+     [
+      0,
+      "同じAIに、まったく同じ指示。小林さんと森さんが同時にEnterキーを押しました。「来週の打ち合わせのアジェンダを作って」——小林さんに返ってきたのは、「あいさつ」「会社紹介」「意見交換」「まとめ」の4行だけです。どんな会議に出しても間違いではありませんが、いざそのまま使おうとすると、中身がなさすぎてどの会議にも使えません。一方、森さんに返ってきたのは、具体的な表でした。10時開始で、最初の15分は前回持ち越しになった2点の確認。誰が説明するのか、どの資料を使うのかまで書かれています。森さんは、それをそのまま会議の案内メールに貼りつけました。同じAIを使っているのに、この差はどこから来るのでしょうか。"
+     ]
+    ]
+   },
+   {
+    "at": 63,
+    "title": "差は机の上にある",
+    "text": [
+     [
+      63,
+      "少しカメラを引いてみましょう。2つの画面の奥には、それぞれ机があります。小林さんの机にあるのは、指示を書いたメモが1枚だけ。一方、森さんの机には、同じメモのほかに、前回の議事録と、お客様からの質問が2つ、それに「会議は1時間、先方は4名」という走り書きが置いてあります。AIに見えているのは、この机の上にあるものだけなんです。AIは前回の会議に出ていませんから、机の上にないことは、「よくある会議」を想像して埋めるしかありません。"
+     ]
+    ]
+   },
+   {
+    "at": 104,
+    "title": "この講座で学ぶこと",
+    "text": [
+     [
+      104,
+      "この講座では、その仕組みを一歩ずつ解き明かしていきます。まずは、AIが答えを少しずつ書き進めていく仕組みをひもとき、詩まで書けるAIが、なぜ「strawberry」の「r」の数を間違えるのかを見ていきます。次に、存在しない論文をもっともらしく作ってしまうのはどんなときか、どこまでなら任せてよくて、どこからは人間の確認が必要なのかを整理します。そのあとは、「AIの机」の整え方です。どんな背景を伝え、どんな資料を渡すのか。どのタイミングで検索やツールを使わせるのか。ここまでわかれば、AIの答えの良し悪しがどこで分かれるのか、自分で見極められるようになります。"
+     ]
+    ]
+   },
+   {
+    "at": 152,
+    "title": "学び終えたらできること",
+    "text": [
+     [
+      153,
+      "講座を終えるころには、AIへの頼み方がわかって、何十往復もやり取りして直さなくても、最初の回答からそのまま使えるようになります。AIの答えのどこは信用してよくて、どこは自分で確かめるべきかも判断できるようになります。さらに、AIを毎日の仕事に組み込んで、繰り返しの作業を安心して任せられるようになります。"
+     ]
+    ]
+   }
+  ]
+ }
+}

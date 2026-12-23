@@ -1,0 +1,52 @@
+{
+  "ep00": {
+    "zh": { "youtube": "oRVLvLxlycI", "bilibili": "BV1E1st6kEs8", "published": "2026-11-20T02:56:39-08:00" },
+    "ja": { "youtube": "QB0p-lz4g08", "published": "2026-11-20T02:36:37-08:00" },
+    "en": { "youtube": "jYeYaJG43Xs", "published": "2026-11-20T02:01:43-08:00" }
+  },
+  "ep01": {
+    "zh": { "youtube": "YBOQE8oEPr8", "bilibili": "BV1E1st6kEt1", "published": "2026-11-20T02:57:00-08:00" },
+    "ja": { "youtube": "tyclnJkce6I", "published": "2026-11-20T02:41:55-08:00" },
+    "en": { "youtube": "PdJWSJYG1FQ", "published": "2026-11-20T02:04:35-08:00" }
+  },
+  "ep02": {
+    "zh": { "youtube": "4cRY-uyJlf8", "bilibili": "BV1E1st6kEuS", "published": "2026-11-20T02:57:13-08:00" },
+    "ja": { "youtube": "MJ4liKZGuW0", "published": "2026-11-20T02:40:44-08:00" },
+    "en": { "youtube": "r2sNs-brNVw", "published": "2026-11-20T02:05:32-08:00" }
+  },
+  "ep03": {
+    "zh": { "youtube": "SE8B5XPhukA", "bilibili": "BV1E1st6kEKP", "published": "2026-11-20T03:04:02-08:00" },
+    "ja": { "youtube": "4FXlThrZ8B0", "published": "2026-11-20T02:41:02-08:00" },
+    "en": { "youtube": "50kfSHkTbJQ", "published": "2026-11-20T02:06:28-08:00" }
+  },
+  "ep04": {
+    "zh": { "youtube": "V7pi4dIGZrc", "bilibili": "BV15W1FzdEqo", "published": "2026-11-24T02:02:50-08:00" },
+    "ja": { "youtube": "myximJWyuT0", "published": "2026-11-24T02:22:00-08:00" },
+    "en": { "youtube": "Ya8p_DES3J8", "published": "2026-11-24T02:14:26-08:00" }
+  },
+  "ep05": {
+    "zh": { "youtube": "tM2nmmuK5dY", "bilibili": "BV1pB1xzGEAv", "published": "2026-11-27T03:46:27-08:00" },
+    "ja": { "youtube": "RVJuanSKfiw", "published": "2026-11-27T03:46:08-08:00" },
+    "en": { "youtube": "_cF3ejihmTA", "published": "2026-11-27T03:45:48-08:00" }
+  },
+  "ep06": {
+    "zh": { "youtube": "rLw7AIejBmQ", "bilibili": "BV1Ga1ezEENP", "published": "2026-12-01T02:33:37-08:00" },
+    "ja": { "youtube": "yCDR26hzJEM", "published": "2026-12-01T02:33:18-08:00" },
+    "en": { "youtube": "gX_-IOnnZoU", "published": "2026-12-01T02:32:57-08:00" }
+  },
+  "ep07": {
+    "zh": { "youtube": "PKlMNNn-znk", "bilibili": "BV18LkxzjEht", "published": "2026-12-04T01:55:42-08:00" },
+    "ja": { "youtube": "ea_pwh6DwQc", "published": "2026-12-04T01:55:48-08:00" },
+    "en": { "youtube": "X-b0k2bz4n0", "published": "2026-12-04T01:55:54-08:00" }
+  },
+  "ep08": {
+    "zh": { "youtube": "0T1wD_ggXkk", "bilibili": "BV1YwCtzoEWN", "published": "2026-12-11T04:14:42-08:00" },
+    "ja": { "youtube": "CHn42_KDxY0", "published": "2026-12-11T04:14:52-08:00" },
+    "en": { "youtube": "KkK4B-6KVyI", "published": "2026-12-11T04:15:01-08:00" }
+  },
+  "ep09": {
+    "zh": { "youtube": "4CLh9jO3K94", "bilibili": "BV14gUszpEtD", "published": "2026-12-19T23:48:15-08:00" },
+    "ja": { "youtube": "64eg_l1XuU4", "published": "2026-12-19T23:48:23-08:00" },
+    "en": { "youtube": "MWq2r9x091k", "published": "2026-12-19T23:48:39-08:00" }
+  }
+}

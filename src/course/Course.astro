@@ -1,0 +1,37 @@
+---
+// The list of transcripts: one row per published episode, in course order.
+import '../blog/blog.css';
+import './course.css';
+import { localeHref, type Locale } from '../i18n';
+import { EPISODES, clock, courseLang, courseUi, episodePath, transcriptsPath } from './index';
+interface Props { code: Locale }
+const { code } = Astro.props;
+const ui = courseUi(code);
+---
+<section class="page-hero">
+  <div class="wrap">
+    <p class="eyebrow"><a href={localeHref(code, '/learn/')}>{ui.learn}</a> <span aria-hidden="true">//</span> {ui.course}</p>
+    <h1 class="page-hero__title">{ui.course}<em>{ui.transcript}</em></h1>
+    <div class="page-hero__foot"><span></span><div><p class="page-hero__lead">{ui.lead}</p></div></div>
+  </div>
+</section>
+<section class="ct-list" aria-label={ui.all}>
+  <div class="wrap">
+    <ol class="bi-rows">
+      {EPISODES.map((e) => {
+        const t = e[courseLang(code)];
+        return (
+          <li class="bi-row">
+            <span class="bi-row__no mono">{t.label}</span>
+            <span class="bi-row__date mono">{clock(t.duration)}</span>
+            <div class="bi-row__main">
+              <h2 class="bi-row__title"><a class="bi-stretch" href={episodePath(code, e.id)}>{t.title}</a></h2>
+              <p class="bi-row__summary">{t.summary[0]}</p>
+            </div>
+          </li>
+        );
+      })}
+    </ol>
+    <p class="ct-list__all"><a href={transcriptsPath(code)}>{ui.allInOne}</a></p>
+  </div>
+</section>

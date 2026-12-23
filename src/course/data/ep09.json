@@ -1,0 +1,424 @@
+{
+ "id": "ep09",
+ "season": 1,
+ "number": 9,
+ "game": false,
+ "en": {
+  "label": "Episode 9",
+  "title": "Give it hands",
+  "videoTitle": "Tool Calling & MCP explained: how AI checks live weather | Graduating from AI Gacha #9",
+  "summary": [
+   "No live weather on Monday, exact exchange rates on Tuesday—all from flipping one switch. Here is how Tool Calling and MCP give AI hands off the desk.",
+   "How does a claw trapped at a desk reach out to live weather, calculators, and company databases? It writes a \"request slip\" (Tool Calling) and hands it off the desk. Watch what happens when that outside tool times out—and the AI calmly invents a number anyway."
+  ],
+  "takeaways": [
+   "How Tool Calling passes request slips outside the desk, and why MCP (Model Context Protocol) acts like a universal USB-C plug for connecting tools and databases",
+   "One habit that saves you from silent failures: whenever AI uses a tool to look up numbers or live data, click open the collapsed tool-call log to verify the tool actually returned a result"
+  ],
+  "gameTitle": "Tool Conveyor",
+  "duration": 376,
+  "video": {
+   "youtube": "MWq2r9x091k",
+   "published": "2026-12-19T23:48:39-08:00"
+  },
+  "chapters": [
+   {
+    "at": 0,
+    "title": "One switch, and it knows the weather",
+    "text": [
+     [
+      0,
+      "On Monday, Ben asks an AI, \"What's the weather in Osaka tomorrow?\" It tells him it can't access real-time information. On Tuesday, he asks the same AI the same question. This time it says, \"Cloudy, then light rain, high of 19, sixty percent chance of rain,\" and adds the exchange rate. The model hasn't changed. All Ben did in between was flip one switch in the settings."
+     ]
+    ]
+   },
+   {
+    "at": 33,
+    "title": "The weather is off the desk",
+    "text": [
+     [
+      34,
+      "Let's start with the claw. It can only pick up tiles on the desk, one at a time. As we said in episode 1, the knobs are locked once training ends, so the newest thing inside is only as new as the training cutoff. Tomorrow's weather isn't in the knobs, and it isn't on the desk either. When the claw reaches the edge of the desk, it stops, because the weather is out there."
+     ]
+    ]
+   },
+   {
+    "at": 57,
+    "title": "Request slips: tool calling",
+    "text": [
+     [
+      58,
+      "With the switch on, it has a new move: it can write a request slip. On this one, it fills in the weather lookup tool, the city, Osaka, and the date, tomorrow. The slip goes off the desk, a weather tool out there actually looks it up, and the result comes back to the desk. The model reads it and keeps writing its answer. The claw never leaves the desk the whole time. All it does is write slips."
+     ],
+     [
+      84,
+      "So what did that switch actually turn on? Let's rewind and see. The moment it's on, a tool list appears in the corner of the desk, showing which tools there are and what each one needs. Because it can see that list, it knows when to write a slip. Outside the desk, there's a program watching for slips. When it spots one, it hands it to the right tool and puts the result back on the desk. This is called tool calling."
+     ]
+    ]
+   },
+   {
+    "at": 109,
+    "title": "Exact math goes to a tool",
+    "text": [
+     [
+      110,
+      "Here's another example. Ben wants his average overtime for the last three months, and all three numbers have odd minutes. If it just plays the tile game, it says \"about 20 hours 10 minutes.\" That's close, but it's still wrong. With a calculator tool, the slip it writes is a formula. The result that comes back is 20 hours, 3 minutes, 20 seconds. This time it's not a second off. In episode 2, we said exact math needs a different method, and this time it skipped the tile game."
+     ]
+    ]
+   },
+   {
+    "at": 143,
+    "title": "Quiz: which jobs need a tool?",
+    "text": [
+     [
+      144,
+      "Here are four jobs. Let's do a quick quiz and figure out which ones it should write a slip for and hand off to a tool. The tool list has search, calculation, and file reading. Which tool would you match to each job?"
+     ],
+     [
+      160,
+      "Checking the last train and searching the shared drive both need tools. Timetables change, and the files aren't on the desk. Softening an email and brainstorming names don't, since everything it needs is already on the desk. A tool would just add waiting. One more case to watch for: if \"read the shared drive\" isn't on the tool list, it can't write that slip at all. If you're lucky, it tells you it can't find the file. If you're not, it makes up something like \"Meeting notes, FINAL, v3.\""
+     ]
+    ]
+   },
+   {
+    "at": 191,
+    "title": "The tool timed out; it answered anyway",
+    "text": [
+     [
+      192,
+      "Tools can fail, too. One day, Ben asks, \"What's the last bullet train from Tokyo to Shin-Osaka tonight?\" The slip goes out, but all that comes back is one line: \"Request timed out.\" It glances at that and carries on anyway: \"The last train leaves at 10:30 p.m.\" So Ben takes his time over dinner and gets to the station at ten, but that train isn't on the board. Even when the result comes back empty, it can still make up a time that just sounds like when a last train usually leaves."
+     ]
+    ]
+   },
+   {
+    "at": 224,
+    "title": "Open the tool log",
+    "text": [
+     [
+      224,
+      "So how do you tell which step went wrong? Many products let you expand the tool call log, so you can see the slip it sent and the result it got back. Once, Ben asked about tomorrow's weather, and something seemed off. When he expanded it, the slip said the date was today. The weather tool did nothing wrong. It looked up today's weather, exactly as asked. So don't stop at the last line. Open it up, and check what it sent and what the tool actually returned."
+     ]
+    ]
+   },
+   {
+    "at": 255,
+    "title": "MCP: one standard plug",
+    "text": [
+     [
+      255,
+      "Say your company wants to hook up calendars, shared drives, ticketing, and databases to an AI. It used to take a separate connection for every pairing of system and AI product, until you had a drawer full of adapters. MCP is a standard plug for exactly this. If a system offers a plug in that format, any AI app that supports MCP can use it. Plug it in, and the tool list gets a few more lines. The work itself stays the same. It writes a slip, the system does the job, and the result comes back to the desk."
+     ]
+    ]
+   },
+   {
+    "at": 288,
+    "title": "When to make it use tools",
+    "text": [
+     [
+      289,
+      "So for math, anything recent, or anything in a file, let a tool handle it. Turn the switch on, or spell it out in the question: \"search for current sources and cite them,\" or \"run code to calculate it.\" When you get the answer, open the tool record. If a number has no tool record, you can't confirm it was looked up or calculated, so it needs checking against a source. In episode 1, we said to check numbers and dates. Now there's one more thing to look at: did it actually look anything up?"
+     ]
+    ]
+   },
+   {
+    "at": 319,
+    "title": "Next time",
+    "text": [
+     [
+      320,
+      "In this episode, the claw learned to pass slips to tools off the desk. But for some jobs, the hard part is knowing how to do them. For example, Ben's weekly sales report comes with two pages of rules, and he pastes all of them in every Monday. In week four, he only pastes page one. And an order that's twelve days late comes out marked green. Is there a better way than pasting the same rules every week? Next time, we'll give it a manual."
+     ]
+    ]
+   },
+   {
+    "at": 348,
+    "title": "Bonus: a database over MCP",
+    "text": [
+     [
+      351,
+      "In Copilot and Claude Code, you can hook up databases, browsers, and ticketing systems through MCP. Say you connect a database and ask how many users signed up yesterday. What it sends out is a line of SQL, and the database sends back the result. Open that SQL and check that the conditions are right. And give it a read-only database account to start with."
+     ]
+    ]
+   }
+  ]
+ },
+ "zh": {
+  "label": "第 9 集",
+  "title": "给它装上手",
+  "videoTitle": "工具调用与MCP通俗讲解：AI怎么自己查天气、算汇率、操作文件｜AI抽卡毕业课 #9",
+  "summary": [
+   "昨天还说查不了天气，今天连实时汇率都能报出来，中间只差打开工具调用（Tool Calling）和 MCP。5 分钟看懂怎么给 AI 装上能干活的手。",
+   "困在桌子上的机械爪，是怎么摸到桌子外面的天气、计算器和公司数据库的？原来它学会了写“请求单”递出桌外，但也带来了新的隐患：万一外面的工具超时报错，它居然会面不改色地自己瞎猜一个数交差。"
+  ],
+  "takeaways": [
+   "看懂工具调用（Tool Calling）递请求单的全过程，以及为什么 MCP 协议被称为连接所有软件的“统一插头”",
+   "拿到数字或实时结果后，顺手点开对话框里的“工具调用记录”看一眼，确认结果真的来自工具返回，防止它在工具报错时悄悄硬编"
+  ],
+  "gameTitle": "工具传送带",
+  "duration": 378,
+  "video": {
+   "youtube": "4CLh9jO3K94",
+   "bilibili": "BV14gUszpEtD",
+   "published": "2026-12-19T23:48:15-08:00"
+  },
+  "chapters": [
+   {
+    "at": 0,
+    "title": "一个开关，就能查天气了",
+    "text": [
+     [
+      0,
+      "周一，小明问 AI：“明天大阪天气怎么样？”AI 说它查不了实时信息。到了周二，他问同一个 AI 同一个问题，这回它说：“多云转小雨，最高 19 度，降水概率六成。”还顺手报了汇率。模型并没有换。这两天之间，小明只是在设置里打开了一个开关。"
+     ]
+    ]
+   },
+   {
+    "at": 32,
+    "title": "天气在桌子外面",
+    "text": [
+     [
+      33,
+      "我们先来看这只爪子。它只能抓桌上的牌，而且一次只抓一张。第 1 集说过，旋钮训练完就定住了，里面最新的东西，也停在训练截止的那一天。明天的天气，既不在旋钮里，也不在桌上。爪子伸到桌边，就够不着了，因为天气在桌子外面。"
+     ]
+    ]
+   },
+   {
+    "at": 55,
+    "title": "请求单：工具调用",
+    "text": [
+     [
+      55,
+      "开关打开以后，它多了一种接法，就是接出一张请求单。比如这张单子上，工具填的是天气查询，城市是大阪，日期是明天。请求单递到桌子外面，由外面的天气工具去查，再把查到的结果放回桌上。它看着这张结果，接着往下写回答。从头到尾，爪子一步都没离开过桌子，它做的只是写单子。"
+     ],
+     [
+      83,
+      "那么，这个开关到底打开了什么呢？我们倒回去看一下。开关一开，桌角就多了一张工具清单，写着有哪些工具，每个要填什么。正因为它看得见这张清单，才会在该写单子的时候写单子。桌子外面还有一圈程序，专门盯着请求单。看到一张，就交给对应的工具去办，再把结果摆回来。这一套叫 Tool Calling，也就是工具调用。"
+     ]
+    ]
+   },
+   {
+    "at": 112,
+    "title": "精确计算交给工具",
+    "text": [
+     [
+      112,
+      "再看一个例子。小明想算这三个月的平均加班时间，三个数都带着零零碎碎的分钟。如果直接接龙，它报的是“20 小时 10 分左右”。差得不多，但就是不对。有了计算工具，它写出去的单子就是一道算式。算回来的结果是 20 小时 3 分 20 秒。这回一秒都不差。第 2 集说过，精确的计算要换个做法，这一次它就没走接龙那条路。"
+     ]
+    ]
+   },
+   {
+    "at": 145,
+    "title": "小测试：哪些事该交给工具？",
+    "text": [
+     [
+      145,
+      "这里有四件事。我们来做个小测试，看看哪几件需要让它写请求单，交给工具去办。工具列表有搜索、计算和读文件，你会分别派给哪个工具呢？"
+     ],
+     [
+      160,
+      "查末班车，还有翻共享盘，这两件要交给工具。因为时刻表会改，文件也在桌子外面。改邮件和起名字，材料都在桌上，接龙就够了。硬挂一个工具，只会让你多等几秒。还有一种情况：如果工具清单上根本没有“读共享盘”这一项，它就写不了这张单子。运气好的话，它会说找不到。运气不好，它就给你编一个“会议纪要终版 v3”出来。"
+     ]
+    ]
+   },
+   {
+    "at": 190,
+    "title": "工具超时，它照样回答",
+    "text": [
+     [
+      191,
+      "工具也有失手的时候。有一天小明问：“今晚从东京去新大阪，最后一班新干线是几点？”单子递出去了，可回来的结果只有一行字，写着“请求超时”。它看了一眼，照样接出一句：“最后一班是 22 点 30 分。”小明就慢悠悠地吃完晚饭，十点拖着箱子到了车站，屏幕上根本没有这班车。就算返回结果什么也没有，它也可能照着“末班车一般是几点”的样子接出来一个虚构的时间。"
+     ]
+    ]
+   },
+   {
+    "at": 223,
+    "title": "展开看工具记录",
+    "text": [
+     [
+      223,
+      "那我们怎么知道错在哪一步呢？不少产品能把工具调用展开，它递出去的单子和拿回来的结果，都在里面。有一次小明问明天的天气，越看越不对劲。展开一看，请求单上写的日期是“今天”。天气工具一点也没错，它老老实实查的就是今天。所以，不要只看它最后那句话。展开看一看，它递出去的是什么，工具真正返回的又是什么。"
+     ]
+    ]
+   },
+   {
+    "at": 252,
+    "title": "MCP：统一的插头",
+    "text": [
+     [
+      252,
+      "假设公司想把日历、共享盘、工单系统、数据库都接给 AI，以前的做法是，一个系统配一个 AI 产品，就得单写一套接法，转接头堆了满满一抽屉。MCP 就是给这件事定的统一插头。系统只要按这个规格做好插头，支持 MCP 的 AI 应用就都能插上。插上以后，工具清单上会多出几行。干活的方式还是一样，它写单子，外面的系统去办，再把结果放回桌上。"
+     ]
+    ]
+   },
+   {
+    "at": 284,
+    "title": "什么时候让它用工具",
+    "text": [
+     [
+      284,
+      "所以，要算数、要查最新消息、要翻文件，就让它用工具。可以打开开关，也可以在问题里写明：“检索最新资料并附上来源”，“用代码计算并给出结果”。拿到答案以后，展开看一眼工具记录。如果一个数字后面什么记录都没有，就没法确认它查过、算过，这个数就需要对照来源核查。第 1 集我们说过，数字和日期要核查。现在又多了一个要看的地方，就是它到底有没有去查。"
+     ]
+    ]
+   },
+   {
+    "at": 318,
+    "title": "下集预告",
+    "text": [
+     [
+      319,
+      "这一集，爪子学会了给桌子外面的工具递单子。不过有些活儿，真正难的地方在于“怎么做”。比如小明每周一要做销售周报，要求写了整整两页，每次都整份贴进对话框。到了第四周，他只贴了第一页。结果一单延期了十二天的订单，被标成了绿色。这种每次都要重新交代一遍的要求，有没有更省事的办法呢？下一集，我们来给它准备一本操作手册。"
+     ]
+    ]
+   },
+   {
+    "at": 352,
+    "title": "彩蛋：用 MCP 接数据库",
+    "text": [
+     [
+      354,
+      "在 Copilot 和 Claude Code 里，数据库、浏览器、工单系统，都可以用 MCP 接进来。比如接上数据库以后，问它昨天新注册了多少用户，它递出去的是一句 SQL，结果由数据库返回来。这时可以展开那句 SQL，看看条件写得对不对。还有，数据库账号最好先给只读的。"
+     ]
+    ]
+   }
+  ]
+ },
+ "ja": {
+  "label": "第9話",
+  "title": "AIに「手」をつけてあげる",
+  "videoTitle": "ツール呼び出しとMCPとは？AIが天気や為替を調べられる仕組み｜AIガチャ卒業講座 #9",
+  "summary": [
+   "昨日は「天気は不明」と言ったAIが今日は為替まで答える理由とは？ツール呼び出しとMCPでAIに外部システムをつなぐ仕組みを解説します。",
+   "机の上から出られないはずのアームが、どうやって外の天気や計算機、社内データベースに触れるようになったのか。AIが「依頼票」を書いて外のツールに仕事を頼む仕組みと、ツールがタイムアウトしたときにAIがやりがちな危ない挙動を見ていきます。"
+  ],
+  "takeaways": [
+   "ツール呼び出し（Tool Calling）で依頼票をやり取りする流れと、社内システムをつなぐ共通プラグ規格「MCP」の役割",
+   "計算や最新情報の取得はツールに任せ、答えが返ってきたら必ず「ツールの実行記録」を開いて、エラーのあとに当てずっぽうで書いた数字でないか確かめる習慣"
+  ],
+  "gameTitle": "道具ベルトコンベア",
+  "duration": 561,
+  "video": {
+   "youtube": "64eg_l1XuU4",
+   "published": "2026-12-19T23:48:23-08:00"
+  },
+  "chapters": [
+   {
+    "at": 0,
+    "title": "スイッチ1つで天気がわかる",
+    "text": [
+     [
+      0,
+      "月曜日、小林さんがAIに「明日の大阪の天気は？」と聞くと、「リアルタイムの情報は取得できません」という答えでした。ところが火曜日、同じAIに同じ質問をすると、「曇りのち小雨、最高気温19度、降水確率60パーセント」。さらに今日の為替レートまで教えてくれました。モデルは変わっていません。この1日のあいだに小林さんがしたのは、設定のスイッチを1つオンにしただけでした。"
+     ]
+    ]
+   },
+   {
+    "at": 44,
+    "title": "天気は机の外にある",
+    "text": [
+     [
+      45,
+      "まず、机の上のアームを見てください。アームがつかめるのは机の上の札だけで、しかも一度に1枚ずつです。第1話でお話ししたように、関数のつまみは学習が終わった時点で固定されます。中に入っている一番新しい情報も、学習データの締め切り日（カットオフ）で止まっています。明日の天気は、つまみの中にも、机の上にもありません。アームを机の端までどれだけ伸ばしても、外には届きません。最新の天気は、机の外の世界にあるからです。"
+     ]
+    ]
+   },
+   {
+    "at": 81,
+    "title": "依頼票：ツール呼び出し",
+    "text": [
+     [
+      81,
+      "そこで設定のスイッチを入れると、しりとりの続け方が1つ増えます。「外への依頼票を書く」という続け方です。たとえばこの依頼票なら、「ツール：天気検索」「都市：大阪」「日付：明日」と書きます。依頼票が机の外に渡されると、外にある天気検索ツールが実際にネットやAPIを調べて、その結果を机の上に戻してくれます。AIは戻ってきた結果を見ながら、回答の続きを書いていきます。最初から最後まで、アーム自体は一歩も机から出ていません。AIがやっているのは、依頼票を書くことだけです。"
+     ],
+     [
+      123,
+      "では、あのスイッチを入れたとき、机の上で何が変わったのでしょうか。巻き戻して見てみましょう。スイッチを入れた瞬間、机の隅に「使えるツール一覧」のカードが1枚増えています。どんなツールがあって、それぞれどんな形式で依頼を書けばいいのかが載っています。この一覧が机の上で見えているから、依頼票を書くべき場面で、ちゃんと書式どおりに票を書けるんです。机の外側には、依頼票を見張っているプログラムが控えています。依頼票が出されたら担当のツールに渡して、返ってきた結果を机に置きます。この仕組みを「Tool Calling（ツール呼び出し）」と呼びます。"
+     ]
+    ]
+   },
+   {
+    "at": 166,
+    "title": "正確な計算はツールで",
+    "text": [
+     [
+      166,
+      "もう1つ例を見てみましょう。小林さんは、直近3か月分の残業時間の平均を出したいと思っています。3か月とも、「〇時間〇分」という半端な端数がついています。しりとりだけで答えさせると、「20時間10分くらい」と返ってきました。惜しいのですが、間違っています。ここで計算ツールが使える状態なら、AIが書く依頼票は「計算式」になります。計算ツールから返ってきた答えは、「20時間3分20秒」でした。今度は1秒も狂っていません。第2話で、正確な計算には別のやり方が必要だとお話ししましたが、今回はまさに、しりとりの推測を使わずに計算ツールで答えています。"
+     ]
+    ]
+   },
+   {
+    "at": 213,
+    "title": "考えてみよう：ツールに任せる仕事は？",
+    "text": [
+     [
+      213,
+      "ここに4つの仕事があります。依頼票を書いて外部のツールに頼むべき仕事はどれか、ちょっと考えてみましょう。使えるツール一覧には「検索」「計算」「ファイル読み込み」があります。どの仕事にどのツールを割り当てますか？"
+     ],
+     [
+      233,
+      "「最終の新幹線を調べる」のと、「共有ドライブからファイルを探す」のは、ツールの出番です。時刻表はダイヤ改正などで変わりますし、社内のファイルは机の外にあるからです。一方、「メールの文面を柔らかくする」のと、「新機能の名前を考える」のは、必要な材料がすでに机の上にそろっているので、AIのしりとりだけで十分です。無理にツールを使わせても、待ち時間が延びるだけです。もう1つ気をつけたいのは、ツール一覧に「共有ドライブを読む」というツールがない場合です。そもそも依頼票が書けません。運が良ければ「アクセスできません」と正直に言ってくれますが、運が悪いと、「議事録_最終版_v3.docx」といったもっともらしいファイル名を勝手にでっち上げてしまいます。"
+     ]
+    ]
+   },
+   {
+    "at": 290,
+    "title": "ツールがタイムアウトしても答えてしまう",
+    "text": [
+     [
+      290,
+      "また、ツール自体が失敗することもあります。ある日、小林さんが聞きました。「今夜、東京から新大阪への最終の新幹線は何時？」。AIから検索の依頼票が送られましたが、ツールから返ってきた結果は「リクエストがタイムアウトしました」の一行だけでした。それなのにAIは、「最終は22時30分発です」と答えてしまったんです。小林さんはゆっくり夕食をとって、夜10時にスーツケースを引いて駅に着きましたが、電光掲示板にそんな列車はありません。ツールから返ってきた結果が空っぽでも、AIは「最終の新幹線ってだいたいこのくらいの時間だろう」というパターンに合わせて、ありもしない時刻をもっともらしく作ってしまうことがあるんです。"
+     ]
+    ]
+   },
+   {
+    "at": 340,
+    "title": "ツールの実行記録を開く",
+    "text": [
+     [
+      341,
+      "では、どこで間違えたのかは、どうやって見分ければいいでしょうか。多くのAIサービスでは、ツールの実行履歴（詳細）を開いて、AIが送った依頼票と、ツールが返した実際の結果を確認できます。あるとき、小林さんが「明日の天気」を聞いたら、どうも答えの様子がおかしい。詳細を開いて見てみると、依頼票には「日付：今日」と書かれていました。天気ツールは何も間違っていません。AIから言われたとおり、今日の天気を調べて返しただけです。ですから、AIの最終的な回答だけで判断しないでください。詳細を開いて、「AIがどんな依頼を送ったのか」「ツールが実際に何を返したのか」を確かめましょう。"
+     ]
+    ]
+   },
+   {
+    "at": 389,
+    "title": "MCP：共通のプラグ規格",
+    "text": [
+     [
+      389,
+      "たとえば、カレンダー、共有ドライブ、チケット管理、データベースといった社内のシステムをAIにつなごうとすると、これまでは、システムとAI製品の組み合わせごとに、専用のつなぎ方を1つずつ開発する必要がありました。机の引き出しが変換アダプタだらけになってしまうようなものです。そこで策定された「共通のプラグ規格」が、「MCP（Model Context Protocol）」です。システム側がこの規格でプラグを用意しておけば、MCPに対応したAIアプリならどれにでもそのまま挿せます。プラグを挿すと、机の隅のツール一覧が何行か増えます。基本的な動き方は変わりません。AIが依頼票を書き、外のシステムが処理して、結果を机に戻します。"
+     ]
+    ]
+   },
+   {
+    "at": 438,
+    "title": "いつツールを使わせるか",
+    "text": [
+     [
+      438,
+      "ですから、正確な計算や最新情報の確認、ファイルの操作は、ツールに任せましょう。設定のスイッチを入れるか、指示の中に「最新の情報を検索して、出典をつけて」「コードを実行して計算して」と書いておきます。そして答えが出たら、ツールの実行記録を開いてみてください。記録が何もついていない数字は、本当に調べたのか、それとも頭の中で適当に作ったのか確認できません。第1話で「数字と日付は確認しましょう」というお話をしましたが、これからは見るべきポイントがもう1つ増えます。「そもそも、本当にツールを使って調べたのかどうか」です。"
+     ]
+    ]
+   },
+   {
+    "at": 481,
+    "title": "次回予告",
+    "text": [
+     [
+      481,
+      "今回、アームは机の外の道具に依頼票を出せるようになりました。ただ、仕事によっては、難しいのは「調べること」よりも「どう進めるか」のほうです。たとえば小林さんは毎週月曜に営業週報を作ります。作成ルールは2ページ分あって、毎回まるごとチャットに貼りつけています。ところが4週目、うっかり1ページ目しか貼りませんでした。すると、12日も遅れている注文が、問題なしの「緑」で塗られてしまいました。毎回同じ長い説明を貼らなくても済む方法はないのか。次回は、AIに「手順書」を渡すお話をします。"
+     ]
+    ]
+   },
+   {
+    "at": 522,
+    "title": "おまけ：MCPでデータベースにつなぐ",
+    "text": [
+     [
+      525,
+      "CopilotでもClaude Codeでも、データベースやブラウザ、チケット管理ツールをMCPでつなぐことができます。たとえばデータベースをつないで「昨日の新規登録は何人？」と聞くと、AIが依頼票として送るのはSQLのクエリ文で、実行結果はデータベースが返してくれます。このとき、AIが書いたSQLを開いて、抽出条件が合っているかを見ておきましょう。それから、AIにつなぐデータベースのアカウントは、事故を防ぐために「読み取り専用」にしておくのがおすすめです。"
+     ]
+    ]
+   }
+  ]
+ }
+}

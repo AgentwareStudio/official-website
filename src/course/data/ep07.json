@@ -1,0 +1,388 @@
+{
+ "id": "ep07",
+ "season": 1,
+ "number": 7,
+ "game": true,
+ "en": {
+  "label": "Episode 7",
+  "title": "Let it draft first",
+  "videoTitle": "Chain of Thought explained: stop AI breaking rules in logic | Graduating from AI Gacha #7",
+  "summary": [
+   "Ask for a shift schedule right away and AI breaks two rules while claiming all rules met. Here is why Chain of Thought and scratchpad reasoning fix it.",
+   "When you demand the final answer immediately, the model only gets one pass per cell. Give it a scratchpad on the desk to write out its intermediate steps first, and those steps become part of the visible input x for every tile that follows."
+  ],
+  "takeaways": [
+   "Why \"drafting on the desk\" (Chain of Thought) and turning on \"Thinking\" mode make such a big difference on multi-constraint problems",
+   "Why you can never trust an AI's self-reported \"I double-checked everything,\" and how to make it state its plan and wait for your green light on complex work"
+  ],
+  "gameTitle": "Shift Puzzle",
+  "duration": 383,
+  "video": {
+   "youtube": "X-b0k2bz4n0",
+   "published": "2026-12-04T01:55:54-08:00"
+  },
+  "chapters": [
+   {
+    "at": 0,
+    "title": "Done in 3 seconds, 2 rules broken",
+    "text": [
+     [
+      0,
+      "There's a trade show next Saturday, and the booth needs a schedule. Five people, three shifts, and four rules. Ben hands the whole thing to an AI. Three seconds later, he gets a clean table, with a line at the bottom saying all conditions are met. But David is at a client's all morning, yet he's put on the morning shift. And Ben is working morning and afternoon back to back, even though the rules say no back-to-back shifts. So it broke two of the four rules, and still gave itself a check mark."
+     ],
+     [
+      40,
+      "Ben doesn't look closely. He posts it straight to the team chat: \"Schedule's done, thanks all.\" A minute later, David replies, \"I'm at the client's all morning, though?\" Then Emma chimes in: \"You're working the booth morning and afternoon?\" Ben quickly unsends the message. Doing it himself would have taken ten minutes. The AI took three seconds, plus one awkward unsend."
+     ]
+    ]
+   },
+   {
+    "at": 65,
+    "title": "Each cell gets one pass",
+    "text": [
+     [
+      65,
+      "Let's rewind the table and watch how it got filled in. It's still the tile game, one cell at a time, from left to right. Each tile gets one pass through the machine, and that pass does a fixed amount of work, whether the question is hard or easy. Here, it has to sort out several things at once: who speaks English, who has to be paired with whom, who's out, and who'd end up back to back. Four rules, five people, six slots, all sorted out in the few passes it takes to fill this cell. So it picked the tile that looked most natural: David."
+     ]
+    ]
+   },
+   {
+    "at": 98,
+    "title": "Draft first, table last",
+    "text": [
+     [
+      99,
+      "So what can he do? Ben adds a line: \"Work it out step by step. Write down your reasoning. Give me the table last.\" This time, it doesn't jump straight to the table. It starts writing on scratch paper. \"Only Ben and Emma speak English. Every shift needs one of them, so one of them works two shifts.\" \"There are no back-to-back shifts, so that person takes morning and evening.\" When it's done, the scratch paper stays on the desk, and the schedule comes last."
+     ],
+     [
+      129,
+      "Back in episode one, we saw that it can see every tile already on the desk. The words on the scratch paper are tiles on the desk too. So by the time it fills in the schedule, the draft is already part of x, and every cell after that is filled in looking at it. This time, it didn't break a single rule. It's the same model. The only thing added is a page of notes it wrote itself."
+     ]
+    ]
+   },
+   {
+    "at": 156,
+    "title": "Quiz: where does the draft go wrong?",
+    "text": [
+     [
+      156,
+      "But drafts can go wrong too. Here's one from another run, and the table at the end breaks the rules again. So let's check this draft together. Out of these six lines, which one do you think is the first to go wrong?"
+     ],
+     [
+      172,
+      "The answer is line five. Lines one to four are fine. Line five forgets \"no back-to-back,\" and puts Ben on morning and afternoon. Line six follows line five, and the table follows line six. So it's wrong all the way down, even though every step looks perfectly logical. It sees the draft, so it builds on the draft. Sometimes it catches its own mistake and goes back, but not this time. The upside is that you can see exactly where it went off course. Ask for just the table, and you can't even see that."
+     ]
+    ]
+   },
+   {
+    "at": 208,
+    "title": "\"Checked\" still needs checking",
+    "text": [
+     [
+      209,
+      "There's one more thing to watch out for. Some drafts end with \"Checked. All four rules met.\" And yet one cell in the table is wrong. The words on the scratch paper came out tile by tile too. They really do shape what comes next. But the paper makes no promises about what actually happened inside the machine. So when it says \"checked,\" take the four rules and check the table yourself."
+     ]
+    ]
+   },
+   {
+    "at": 235,
+    "title": "\"Thinking\" mode",
+    "text": [
+     [
+      236,
+      "That scratch paper is now a switch in a lot of AI products, with names like \"thinking\" or \"reasoning.\" Turn it on, and it writes a long draft before answering. Some products fold the draft up so you can open it. Some only show a summary. The draft is tiles too. The more it writes, the longer you wait, and the more tokens it uses. For things like schedules, money, or comparisons with tangled conditions, it's worth the wait."
+     ],
+     [
+      265,
+      "Ben liked the results, so now he leaves it on for everything. One day his manager writes, \"Sent you the files,\" and Ben asks the AI to reply with \"Got it, thanks.\" It thinks for 23 seconds. It analyzes the manager's tone, weighs \"Got it\" against \"Noted,\" and gives serious thought to an exclamation mark. And the final reply is \"Got it, thanks.\""
+     ]
+    ]
+   },
+   {
+    "at": 290,
+    "title": "Have it repeat the plan first",
+    "text": [
+     [
+      290,
+      "So what if the job is bigger? Say it's next month's on-call schedule, with twelve people and twenty-two rules. This time Ben says: \"Don't build it yet. List the rules as you understand them, and your plan. Wait for my OK.\" Right away he spots a problem: rule nine, \"one shift per person per day,\" has turned into \"per week.\" Ben changes one word. It's like working with a new hire. Having them repeat it back first beats redoing the work. Just save this for the hard jobs."
+     ]
+    ]
+   },
+   {
+    "at": 324,
+    "title": "Next time",
+    "text": [
+     [
+      325,
+      "With the schedule done, Ben asks one more thing: \"At our company, can I expense a late-night taxi on a business trip?\" The answer is quick and tidy: \"Fully reimbursed with a receipt. Submit within 30 days of the trip.\" But when he opens the company's travel policy, the taxi rule doesn't match a single line. No amount of careful drafting would have helped here, because that policy has never been on its desk. Next time, we'll hand it a reference book, so it can answer from your company's own rules."
+     ]
+    ]
+   },
+   {
+    "at": 357,
+    "title": "Bonus: Plan mode",
+    "text": [
+     [
+      360,
+      "Copilot and Claude Code both have a Plan mode. It reads the code first and writes a plan: which files to change, what to change in each, and how to test it. If a step is wrong, you just fix one sentence. It only touches the files once you say yes. If you only find out after it's changed twelve files, you'll be rolling them back one by one."
+     ]
+    ]
+   }
+  ]
+ },
+ "zh": {
+  "label": "第 7 集",
+  "title": "让它先打草稿",
+  "videoTitle": "让AI先打草稿再作答：5分钟看懂推理与思维链为什么更准｜AI抽卡毕业课 #7",
+  "summary": [
+   "让 AI 直接给排班表，它三秒交卷还说满足全部条件，细看却踩了两条坑。这集讲清让 AI 先打草稿的推理原理，多加这一步准确率大涨。",
+   "直接要最终答案时，AI 填每一个格子都只算一轮，中间没有推演过程。可一旦让它先在桌面上铺张草稿纸、把推理步骤写出来，那些写出来的字就变成了桌面上看得见的输入 x，后面的接龙瞬间稳了一大截。"
+  ],
+  "takeaways": [
+   "明白为什么“先打草稿”和打开模型的“思考（Thinking）模式”能让复杂排期、逻辑题的准确率大幅上升",
+   "警惕 AI 自己写的“已核对无误”；遇到跨多步的大活儿，先让它列出执行计划，你点头确认了再让它动手"
+  ],
+  "gameTitle": "排班谜题",
+  "duration": 362,
+  "video": {
+   "youtube": "PKlMNNn-znk",
+   "bilibili": "BV18LkxzjEht",
+   "published": "2026-12-04T01:55:42-08:00"
+  },
+  "chapters": [
+   {
+    "at": 0,
+    "title": "三秒排完，踩了两条限制",
+    "text": [
+     [
+      0,
+      "下周六有个展会，展位要排班。5 个人，3 个班次，还有 4 条限制。小明把题目丢给了 AI。三秒钟，它就交回一张表，最后还附了一行“已满足全部条件”。可是张伟上午要去见客户，却被排在了上午。小明从上午一直站到下午，可限制里写着，不能连上两个相邻的班。四条限制它踩了两条，还顺手给自己打了个勾。"
+     ],
+     [
+      39,
+      "小明没细看，直接把表贴进了部门群，还说了句“排好了，辛苦大家”。一分钟后，张伟回复：“我上午在客户那儿啊。”王芳也跟了一句：“你上午下午连着站，不累吗？”小明只好把消息撤回了。这张表他自己排要十分钟，交给 AI 只用了三秒，却多了一次撤回。"
+     ]
+    ]
+   },
+   {
+    "at": 62,
+    "title": "每一格只算一轮",
+    "text": [
+     [
+      63,
+      "我们把这张表倒回去，看看它是怎么填出来的。其实还是接龙，从左往右，一格一格地填。每接一张牌，机器都要算一轮，这一轮的计算量是固定的，题目难还是容易都一样。它得同时理清好几件事：谁会英语，谁要跟谁同班，谁上午不在，后面会不会连班。四条限制、五个人、六个位子，都得在填这一格的那几轮计算里理清。结果它挑了一张看起来最顺的牌：张伟。"
+     ]
+    ]
+   },
+   {
+    "at": 94,
+    "title": "先打草稿，再填表",
+    "text": [
+     [
+      94,
+      "那怎么办呢？小明在题目后面加了一句：“先一步步推，把过程写出来，最后再给表。”这一回，它没急着画表，先在草稿纸上写了起来：“会英语的只有小明和王芳，三个班都得有一个，所以他俩里有一个人要上两个班。”“又不能连着上，那这个人就只能上午加傍晚。”写完，草稿纸就摊在桌上，表格最后才动笔。"
+     ],
+     [
+      121,
+      "第 1 集我们说过，已经摆在桌上的牌，它都能看见。草稿纸上的字，也是摆在桌上的牌。所以到了填表那一步，草稿就成了 x 的一部分，后面每一格都是看着它接的。这一次，四条限制一条都没踩。模型还是那个模型，只是桌上多了一张它自己写的草稿纸。"
+     ]
+    ]
+   },
+   {
+    "at": 145,
+    "title": "小测试：草稿从哪一行错的？",
+    "text": [
+     [
+      146,
+      "不过，草稿也会写错。这是另一次扭出来的草稿，最后排出来的表，又踩了限制。那我们来检查一下这张草稿。这六行里，你觉得是从第几行开始出错的呢？"
+     ],
+     [
+      161,
+      "答案是第 5 行。前四行都没有问题。第 5 行把“不能连着上”给忘了，小明就被排成了上午加下午。第 6 行照着第 5 行接，表格又照着第 6 行接，就这样一路错下去，每一步还都很有条理。它看得见草稿，所以也会照着草稿往下接。有时候它会自己发现、回头改，但这一次没有。不过好处是，你能一眼看出它是从哪一步走歪的。如果直接要表，你连这一点都看不到。"
+     ]
+    ]
+   },
+   {
+    "at": 193,
+    "title": "“检查完毕”也要自己对",
+    "text": [
+     [
+      193,
+      "还有一点要注意。有的草稿，最后一行写着“检查完毕，四条全部满足”。可是表里明明有一格是错的。草稿纸上的字，也是一张一张接出来的。它确实会影响后面接什么。但是机器里面到底是怎么算的，这张纸并不能打包票。所以看到“检查完毕”这几个字，你还是得自己拿着四条限制，把表对一遍。"
+     ]
+    ]
+   },
+   {
+    "at": 221,
+    "title": "“思考”模式",
+    "text": [
+     [
+      221,
+      "这张草稿纸，现在不少 AI 产品已经直接做成了一个开关，名字一般叫“思考”或者“推理”。打开以后，它会先写一大段草稿再回答。有的产品把草稿折起来让你点开看，有的只给你看个摘要。草稿也是字牌，写得越多，你等得越久，用掉的 Token 也越多。像排班、算账，或者几个条件互相牵制的比较，就值得多等一会儿。"
+     ],
+     [
+      247,
+      "小明尝到了甜头，从此不管做什么都开着它。有一次部长发来一句“资料已发你邮箱”，他让 AI 帮忙回一句“收到，谢谢”。结果它思考了 23 秒。分析了部长的语气，比较了“收到”和“好的”哪个更得体，还认真考虑了要不要加感叹号。最后给出的回复是：“收到，谢谢。”"
+     ]
+    ]
+   },
+   {
+    "at": 273,
+    "title": "大任务先复述，再动手",
+    "text": [
+     [
+      273,
+      "那如果题目再大一点呢？比如下个月的值班表，12 个人，22 条限制。这回小明是这么说的：“先别排，把你理解的限制逐条列出来，再说说打算怎么排，我确认了你再动手。”一列出来就发现，第 9 条本来是“每人每天最多一个班”，被它写成了“每周”。小明只改了一个字。这跟带新同事一样，先听他复述一遍，比干完再返工省事。不过这招留给难的任务就好。"
+     ]
+    ]
+   },
+   {
+    "at": 307,
+    "title": "下集预告",
+    "text": [
+     [
+      308,
+      "表排好了，小明又顺手问了一句：“我们公司出差，深夜打车能报销吗？”它答得又快又整齐：“凭发票实报实销，出差结束后三十天内提交。”可小明翻出公司的财务制度一看，打车那一条，跟它说的没有一句对得上。这时候草稿打得再认真也没用，因为这份规定从来就没上过它的桌。下一集，我们就给它递一本参考书，让它照着公司自己的规定来回答。"
+     ]
+    ]
+   },
+   {
+    "at": 338,
+    "title": "彩蛋：Plan 模式",
+    "text": [
+     [
+      341,
+      "Copilot 和 Claude Code 都有一个 Plan 模式。它会先读代码，写出一份方案：要改哪几个文件，每个文件改什么，怎么测试。如果方案里有一步不对，你改一句话就行。等你同意了，它才开始动文件。要是等它把 12 个文件都改完才发现，就得一个个退回去了。"
+     ]
+    ]
+   }
+  ]
+ },
+ "ja": {
+  "label": "第7話",
+  "title": "まず下書きを書かせる",
+  "videoTitle": "AIに先に下書きさせるだけで精度激変！推論の仕組みを解説｜AIガチャ卒業講座 #7",
+  "summary": [
+   "シフト表を3秒で出させると条件を2つ破るAI。先に下書きを書かせるだけで推論の精度が跳ね上がる仕組みをアニメーションで解説します。",
+   "いきなり完成形の表を書かせようとすると、AIは1マスにつき1回しか計算できません。先に机の上に下書きの紙を広げさせて途中の手順を書き出させると、その下書き自体が机の上の入力 x になり、複雑な条件でも一気に崩れにくくなります。"
+  ],
+  "takeaways": [
+   "「先に下書きを書かせる」ことやモデルの「思考（Thinking）」モードが、複雑なパズルや条件整理で効く仕組み",
+   "AI自身が書く「確認しました」を鵜呑みにしないこと、そして大きな作業を頼むときはまず計画を書き出させて、人間がOKを出してから手を動かさせる進め方"
+  ],
+  "gameTitle": "シフトパズル",
+  "duration": 525,
+  "video": {
+   "youtube": "ea_pwh6DwQc",
+   "published": "2026-12-04T01:55:48-08:00"
+  },
+  "chapters": [
+   {
+    "at": 0,
+    "title": "3秒で完成、条件を2つ破る",
+    "text": [
+     [
+      0,
+      "来週の土曜に展示会があり、ブースのシフトを組むことになりました。5人を3つの時間帯に割り当てます。条件は4つです。小林さんは、条件をそのままAIに渡しました。3秒で表が1つ出てきて、最後には「すべての条件を満たしています」という一行まで付いています。ところがよく見ると、午前は客先に行くはずの田中さんが、午前の枠に入っています。さらに、「2枠連続では入らない」という条件があるのに、小林さんが午前から午後まで連続で入っています。4つの条件のうち2つを破っているのに、堂々とチェックマークまで付けているんです。"
+     ],
+     [
+      51,
+      "小林さんは中身をよく確かめないまま、「シフトを組みました。よろしくお願いします」と部署のグループチャットに貼ってしまいました。1分後、田中さんから返信が来ます。「すみません、午前は客先なんですが……」。山田さんも続きます。「小林さん、午前と午後ぶっ通しで立つんですか？」。小林さんは、慌てて送信を取り消しました。自分で組めば10分の仕事です。AIに任せたら3秒でしたが、送信を取り消す気まずい手間が1回増えただけでした。"
+     ]
+    ]
+   },
+   {
+    "at": 87,
+    "title": "1マスにかけられる計算は決まっている",
+    "text": [
+     [
+      87,
+      "では、この表を巻き戻して、AIがどうやってマスを埋めたのかを見てみましょう。やっていることは、やはり「しりとり」です。左上から1マスずつ順番に埋めていきます。札を1枚置くたびに、計算が1回まわります。その1回あたりの計算量は決まっていて、問題が難しくても増えたりはしません。ここでAIは、いくつもの条件を同時にさばく必要があります。「英語ができるのは誰か」「誰と誰を組ませるか」「午前にいないのは誰か」「この先、連続勤務にならないか」。条件が4つ、メンバーが5人、枠が6つ。そのすべてを、目の前の1マスを埋める数回の計算だけでさばかなければなりません。結局その場で選ばれたのは、一番それらしく見えた「田中」の札でした。"
+     ]
+    ]
+   },
+   {
+    "at": 138,
+    "title": "先に下書き、表は最後",
+    "text": [
+     [
+      138,
+      "こういうとき、どうすればいいのでしょうか。小林さんは指示の最後に一文を足しました。「順を追ってステップごとに考え、その過程を書き出してから、最後に表を出して」。すると今度は、いきなり表を作らずに、まず下書きのメモを書き始めました。「英語ができるのは小林さんと山田さんだけ。3つの時間帯すべてに1人ずつ必要だから、どちらかが2回入ることになる」「連続で入るのはNGだから、2回入る人は午前と夕方の枠になる」——書き終えた下書きは、そのまま机の上に広がっています。そして、いちばん最後に表を書きました。"
+     ],
+     [
+      177,
+      "第1話で、「机に並んだ札はすべてAIに見えている」というお話をしました。自分で書き出した下書きの文字も、机に並んだ札です。ですから、最後の表を埋める段階では、この下書きもすでに「x」の一部になっていて、AIはその下書きを見ながら各マスを埋めていけます。今回は、4つの条件を1つも破っていません。モデルはまったく同じままで、増えたのは、AI自身が書いた下書き1枚だけです。"
+     ]
+    ]
+   },
+   {
+    "at": 210,
+    "title": "考えてみよう：下書きは何行目から間違えた？",
+    "text": [
+     [
+      210,
+      "ただ、その下書き自体が途中で間違えることもあります。これは別の回に出てきた下書きで、最後に出た表はまた条件を破っていました。では、この下書きをチェックしてみましょう。6行のうち、何行目から間違っていると思いますか？"
+     ],
+     [
+      232,
+      "正解は「5行目」です。4行目までは問題ありません。5行目で「連続はNG」という条件を忘れて、小林さんを午前と午後に入れてしまっています。6行目はその5行目を見て書かれ、最後の表は6行目を見て書かれます。こうして1か所間違ったまま、論理の筋道だけはきれいに通っていくんです。机の下書きが見えているので、AIは下書きのとおりに続きを書いてしまいます。途中で自ら気づいて直すこともありますが、今回は見落としました。ただ、下書きがあれば「どこで道を外れたのか」が一目でわかります。いきなり表だけ出されたら、どこで間違えたのかすら見えません。"
+     ]
+    ]
+   },
+   {
+    "at": 279,
+    "title": "「確認しました」も自分で確かめる",
+    "text": [
+     [
+      279,
+      "もう1つ、気をつけたいことがあります。下書きの最後に「確認しました。4つの条件すべてを満たしています」と書いてあるのに、実際の表には間違ったマスが1つ残っている、といったケースです。下書きの文字も、1枚ずつしりとりで出てきたものです。後に続く札に影響を与えるのは確かですが、機械の中で実際にどう計算されたかまで、この紙が保証してくれるわけではありません。ですから、たとえ「確認しました」と書いてあっても、4つの条件を手元に置いて、最終的な表は自分の目で照らし合わせてください。"
+     ]
+    ]
+   },
+   {
+    "at": 321,
+    "title": "「思考」モード",
+    "text": [
+     [
+      321,
+      "最近では、この「下書き」をスイッチ1つで使えるようにしたAIサービスも増えています。呼び方は「思考（Thinking）」や「推論（Reasoning）」など、サービスによってさまざまです。オンにすると、回答を出す前にまず長い下書きを書いてから答えるようになります。下書きを折りたたんで見せるものもあれば、要約だけ見せるものもあります。もちろん、下書きも札（トークン）なので、たくさん書けばそれだけ待ち時間が延びますし、消費するトークンも増えます。それでも、シフト表の作成や複雑な計算、いくつもの条件が絡み合う比較なら、待つ価値は十分にあります。"
+     ],
+     [
+      360,
+      "これに味をしめた小林さんは、それ以来、どんなときも推論スイッチを入れっぱなしにしています。あるとき部長から「資料をメールで送りました」と連絡があったので、「承知しました。ありがとうございます」という返信をAIに頼みました。すると、AIが考え込むこと23秒。部長の口調を分析し、「了解しました」と「承知しました」のどちらが適切かを比較し、末尾に「！」を付けるべきかどうかまで真剣に検討しています。そうして23秒後に出てきた返信は——「承知しました。ありがとうございます」でした。"
+     ]
+    ]
+   },
+   {
+    "at": 399,
+    "title": "大きな仕事は先に復唱させる",
+    "text": [
+     [
+      399,
+      "では、問題がもっと複雑になったらどうすればいいでしょうか。たとえば来月の当番表で、12人のメンバーに条件が22個あるとします。小林さんは頼み方を変えました。「まだ表は作らないで。まず、理解した条件の整理と、どう組むかの方針だけを書き出して。こちらが確認してから次に進めて」。出てきた一覧を見ると、9番目の「1人1日1回まで」が「1週間に1回まで」に変わっていました。小林さんが直したのは、その一言だけです。人間の新人さんと同じで、複雑な仕事は先に復唱してもらうほうが、全部作り終わったあとでやり直すよりずっと楽なんです。もちろん、このやり方は難しい仕事のときだけで十分です。"
+     ]
+    ]
+   },
+   {
+    "at": 448,
+    "title": "次回予告",
+    "text": [
+     [
+      449,
+      "シフト表が片付いたので、小林さんはついでにAIに聞いてみました。「うちの会社、出張で深夜にタクシーを使ったら、経費で落ちる？」。返ってきた答えは素早くて、きれいに整理されています。「領収書があれば実費精算できます。出張終了後30日以内に申請してください」。ところが社内の旅費規程を開いてみると、タクシーのルールは1つも合っていませんでした。会社の規程は一度もAIの机に載ったことがないので、どれだけ丁寧に下書きを書かせても防げないんです。次回は、AIに「参考資料」を渡して、会社の規程どおりに答えてもらう方法を見ていきます。"
+     ]
+    ]
+   },
+   {
+    "at": 491,
+    "title": "おまけ：Planモード",
+    "text": [
+     [
+      494,
+      "CopilotにもClaude Codeにも、「Planモード」があります。いきなりコードを書き換えるのではなく、まずコードを読んで、「どのファイルをどう変えて、どうテストするか」という計画を書き出してくれます。もし計画のどこかが違っていたら、その場で一文直せば済みます。こちらがOKを出して初めて、実際のファイルに手を付けます。もし12個のファイルを全部書き換えたあとで方向違いに気づいたら、1つずつ元に戻す羽目になってしまいますからね。"
+     ]
+    ]
+   }
+  ]
+ }
+}

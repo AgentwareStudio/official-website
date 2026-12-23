@@ -1,0 +1,11 @@
+---
+// Page first: its stylesheet has to come before the transcripts' (blog.css overrides the font stacks).
+import Page from '../../../../../layouts/Page.astro';
+import Episode from '../../../../../course/Episode.astro';
+import { episodeDoc, episodeLocalePaths } from '../../../../../course/pages';
+
+export const getStaticPaths = episodeLocalePaths;
+const { code } = Astro.props;
+const id = Astro.params.episode!;
+---
+<Page page="episode" code={code} doc={episodeDoc(id, code)}><Episode code={code} id={id} /></Page>

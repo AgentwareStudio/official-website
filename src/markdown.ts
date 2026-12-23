@@ -94,6 +94,7 @@ function learnBody() {
     `## ${text(learn.title)}${learn.en && learn.en !== learn.title ? ` · ${learn.en}` : ''}\n\n> ${learn.motto.map(text).filter(Boolean).join(' ')}\n\n${text(learn.lead)}\n\n${text(learn.status)}`,
     `## ${text(c.name)}\n\n${text(c.body)}\n\n${text(c.langs)}: 中文 · 日本語 · English\n\n`
       + `${text(ui.learn.videos)}:\n\n${courseVideos().map((v) => `- [${v.site} · ${v.name}](${v.to})`).join('\n')}\n\n`
+      + `[${label(ui.learn.transcripts)}](${SITE}${markdownPath(href('/learn/ai-gacha/'))})\n\n`
       + learn.seasons.map((s) => `### ${s.no}: ${[s.zh, s.en].filter(Boolean).join(' · ')}\n\n${s.specs ? `${text(s.specs)}\n\n` : ''}${text(s.body)}`).join('\n\n'),
     `## ${text(learn.cta)}\n\n- [${label(ui.learn.actions[0])}](${courseLink()})`,
   ].join('\n\n');

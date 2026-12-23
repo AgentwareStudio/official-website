@@ -31,13 +31,15 @@
   // browser navigation that matches no asset would otherwise get the 404 page without the Worker being invoked.
   // So do llms.txt and llms-full.txt (they list the posts); the blog's Markdown versions (/blog/index.md, …) fall
   // under /blog/*. The blog's font slices go to it first too: their wildcard cache rule (tools/astro_site.mjs) must
-  // not reach the static 404 page served for a missing slice.
+  // not reach the static 404 page served for a missing slice. The course transcripts' Markdown also renders in the
+  // Worker (src/course/markdown.ts); their HTML pages stay static.
   "assets": {
     "html_handling": "auto-trailing-slash",
     "not_found_handling": "404-page",
     "run_worker_first": [
       "/blog", "/blog/*", "/zh/blog", "/zh/blog/*", "/ja/blog", "/ja/blog/*", "/sitemap.xml", "/llms.txt", "/llms-full.txt", "/fonts/cjk/*",
-      "/api/*"
+      "/api/*",
+      "/learn/ai-gacha/*.md", "/zh/learn/ai-gacha/*.md", "/ja/learn/ai-gacha/*.md"
     ]
   },
   // Newsletter (src/newsletter, README "Newsletter"): the sender and the Resend segment of each edition

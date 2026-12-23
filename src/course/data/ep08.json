@@ -1,0 +1,406 @@
+{
+ "id": "ep08",
+ "season": 1,
+ "number": 8,
+ "game": true,
+ "en": {
+  "label": "Episode 8",
+  "title": "Hand it a reference book",
+  "videoTitle": "How RAG works: stop AI inventing rules, search your docs | Graduating from AI Gacha #8",
+  "summary": [
+   "Asked about company expense policy, AI invented all four rules from scratch. Here is how RAG pulls the right pages from your docs before answering.",
+   "An 1,800-page company wiki won't fit on one desk. So how do you get AI to answer from your real documents? We station a \"librarian\" (RAG) next to the desk to pull the three most relevant pages off the shelf and lay them on the table before the claw starts writing—and look at the two places where even that goes wrong."
+  ],
+  "takeaways": [
+   "How Retrieval-Augmented Generation (RAG) works under the hood, and its two classic failure modes: pulling the wrong pages vs. misreading the right pages",
+   "Two lines to add whenever you give AI reference docs: \"Quote the exact paragraph for every claim\" and \"If the documents don't cover it, say 'Not stated in the docs' instead of guessing\""
+  ],
+  "gameTitle": "Search Cards",
+  "duration": 406,
+  "video": {
+   "youtube": "KkK4B-6KVyI",
+   "published": "2026-12-11T04:15:01-08:00"
+  },
+  "chapters": [
+   {
+    "at": 0,
+    "title": "Not one rule matches",
+    "text": [
+     [
+      0,
+      "Ben asks an AI: \"At our company, can I expense a late-night taxi on a business trip?\" It lists four rules, with a deadline and an approval process. It reads like it came straight off the company intranet. But when he looks up the actual travel policy, section 4.2 says you can only claim a taxi after 10 p.m. or when carrying large samples, and you have to attach the ride record. Not one of the AI's four rules matches. The AI has never seen this policy, and yet it answered as if it had."
+     ],
+     [
+      42,
+      "Back in episode 3, we saw that training squeezes the patterns in huge amounts of text into the parameters. The internet is full of articles about expenses. Phrases like \"fully reimbursed,\" \"within thirty days,\" and \"manager sign-off\" show up together all the time, so they flow into each other easily. But your company's policy is locked away on the intranet. The model never got near it during training. So with nothing on the desk, it goes with what a typical company would say. Each tile sounds fine, but put together, they make up a policy that doesn't exist."
+     ]
+    ]
+   },
+   {
+    "at": 77,
+    "title": "1,800 pages won't fit",
+    "text": [
+     [
+      78,
+      "So what if we just put the policy on the desk? Say Ben tries to carry every company policy over at once. The handbook, the travel rules, and years of notices add up to eighteen hundred pages. On most products, that won't fit. Even if it did, we saw in episode 5 that when the desk gets crowded, the stuff in the middle tends to get missed. And all he actually needs is two lines on one page."
+     ]
+    ]
+   },
+   {
+    "at": 103,
+    "title": "RAG: search first, then answer",
+    "text": [
+     [
+      104,
+      "So let's try a different approach. First, we cut the eighteen hundred pages into short passages and put them on a bookshelf. When Ben asks a question, it goes to a librarian first. The librarian finds the passages most related to the question. Some systems search by keywords, and some by meaning. Say it finds three. It photocopies them, labels each one with its source, and puts them on the desk. This is called RAG. You search first, put what you find on the desk, and then answer."
+     ],
+     [
+      137,
+      "Let's ask the same question again. This time it says that under section 4.2, you can claim it after 10 p.m. or when carrying large samples, as long as you attach the ride record. There's a source link, too, and clicking it takes you to that page. Not one knob inside the machine has moved. The only change is three photocopies on the desk. Ben is still a little unsure, so he sends a screenshot to accounting. The reply is one word: \"Correct.\""
+     ]
+    ]
+   },
+   {
+    "at": 169,
+    "title": "It found the wrong pages",
+    "text": [
+     [
+      170,
+      "But adding a search step also adds one more place to go wrong. A week later, after working late, Ben asks, \"Can I expense a taxi home tonight?\" This time, the librarian brings back section 7 of the overseas travel policy, which says taxi fares are fully reimbursed. The word \"taxi\" does match. So the AI goes by that photocopy: \"Yes, it's fully reimbursed.\" Then accounting sends his claim back. That day, Ben wasn't on a trip, let alone out of the country."
+     ]
+    ]
+   },
+   {
+    "at": 201,
+    "title": "Quiz: right pages, wrong answer",
+    "text": [
+     [
+      201,
+      "A few days later, he actually is on a business trip, takes a taxi at 9 p.m., and asks again. This time, the three pages the librarian brings back are exactly the right ones. But the answer is still wrong. So where's the problem? The three pages and the AI's answer are on screen. Let's compare them."
+     ],
+     [
+      225,
+      "The page says \"after 10 p.m.,\" but he got in at nine. In the answer, that's shrunk to just \"at night.\" And the answer mentions an \"original receipt,\" but that's not on any of the three pages. It brought that along from what a typical company would say. Putting passages on the desk doesn't make the habits from training go away. This time, it found the right pages, but misread them."
+     ]
+    ]
+   },
+   {
+    "at": 252,
+    "title": "First, check what it found",
+    "text": [
+     [
+      252,
+      "So what should you do when the AI gets it wrong? Start by checking which passages it found. A lot of products list them under the answer, and you can click through to the original text. If the passages are wrong, the search is the problem. Ask in different words, or tell it exactly which document and which version to use. If the passages are right but the answer isn't, have it paste the exact sentence, word for word, and compare it yourself."
+     ]
+    ]
+   },
+   {
+    "at": 280,
+    "title": "If it's not there, say so",
+    "text": [
+     [
+      281,
+      "Then Ben asks, \"Can my family stay with me on a business trip?\" None of the three pages mention family. But the AI answers anyway: \"Yes, at your own expense.\" So he adds a line: \"Answer only from the documents I gave you. If they don't say, say so.\" When he asks again, it says the documents don't mention this, and suggests checking with HR. An honest \"it's not in there\" is far more useful than a made-up answer. It still doesn't always follow that instruction, though, so keep checking the sources."
+     ]
+    ]
+   },
+   {
+    "at": 316,
+    "title": "No RAG system? Be the librarian",
+    "text": [
+     [
+      317,
+      "Now let's go back to the very first question. If your company doesn't have a RAG system, that's fine. Ben can be the librarian himself. In an AI tool his company allows, he drags in the 2025 travel policy. Then he adds one line: \"Answer only from this document. Quote the section word for word. If it doesn't say, tell me.\" The answer comes back with section 4.2 quoted. Checking it against the original takes him about ten seconds."
+     ]
+    ]
+   },
+   {
+    "at": 346,
+    "title": "Next time",
+    "text": [
+     [
+      347,
+      "Next week, Ben has a trip to Osaka. On Monday, he asks the AI, \"What's the weather in Osaka tomorrow?\" It tells him it can't access real-time information. On Tuesday, he asks the same AI the same question. This time it says, \"Cloudy, then light rain, high of 19,\" and throws in today's exchange rate too. So how could it suddenly look up the weather a day later? We'll get to that next time."
+     ]
+    ]
+   },
+   {
+    "at": 374,
+    "title": "Bonus: #codebase",
+    "text": [
+     [
+      376,
+      "If you ask Copilot which file handles login checks, it might give you a standard-looking path, the kind a typical project would have. But your project doesn't have that file. Add #codebase to the question, and it searches your code first, puts the files it finds on the desk, and then answers. Claude Code usually searches first too. Once you get the answer, check which files it looked at."
+     ]
+    ]
+   }
+  ]
+ },
+ "zh": {
+  "label": "第 8 集",
+  "title": "给它一本参考书",
+  "videoTitle": "RAG通俗讲解：1招逼AI老实查资料，别再凭空胡编规定｜AI抽卡毕业课 #8",
+  "summary": [
+   "问 AI 公司报销规定，它凭空编出一套像模像样的假条款？这集用“图书管理员”讲透 RAG（检索增强生成），让它老老实实查资料再回答。",
+   "1800 页的内部制度塞不进一张桌子，怎么让 AI 老老实实按公司规定说话？我们在桌子旁边请来一位“图书管理员”（RAG）：先去书架翻出最相关的那几页复印件摆上桌，再让机械爪看着复印件回答。"
+  ],
+  "takeaways": [
+   "看懂企业知识库（RAG）是怎么运作的，以及它为什么还是会在“找错资料”和“看错资料”两个地方翻车",
+   "给 AI 喂资料时，加上两句保命要求：“每一条结论标出原文第几段”和“资料里没写就直说没写，不准猜”"
+  ],
+  "gameTitle": "检索卡",
+  "duration": 368,
+  "video": {
+   "youtube": "0T1wD_ggXkk",
+   "bilibili": "BV1YwCtzoEWN",
+   "published": "2026-12-11T04:14:42-08:00"
+  },
+  "chapters": [
+   {
+    "at": 0,
+    "title": "报销规定，一条都对不上",
+    "text": [
+     [
+      0,
+      "小明问 AI：“我们公司出差，深夜打车能报销吗？”AI 列了四条，有期限也有流程，读起来像是从公司内网上抄来的。可小明翻出公司的差旅规定一看，第 4.2 条写的是，晚上 10 点以后，或者带着大件样品，才能报销，还要附上乘车记录。AI 给的那四条，一条都对不上。它没见过这份规定，可回答的口气，却像是见过一样。"
+     ],
+     [
+      38,
+      "第 3 集我们讲过，训练就是把海量文字里的规律，压进参数里。网上讲报销的文章非常多，“实报实销”“三十天内”“领导签字”这些说法，经常一个挨着一个出现，所以接起来特别顺。可是你们公司的规定，锁在内网的文件柜里，训练的时候模型根本碰不到。桌上没有这份资料，它就只能照着“一般公司”的样子往下接。每张牌单看都很顺，合起来却是一套不存在的规定。"
+     ]
+    ]
+   },
+   {
+    "at": 68,
+    "title": "1800 页放不上桌",
+    "text": [
+     [
+      69,
+      "那如果把规定直接放到桌上，行不行呢？比如小明打算把公司的制度一口气全搬上去，员工手册、差旅规定、历年的通知，一共一千八百页。这么多东西，大多数产品的桌子都放不下。就算放得下，第 5 集也看到过，桌上东西一多，中间那部分就容易被忽略。可他真正要问的，只是其中一页上的两行字。"
+     ]
+    ]
+   },
+   {
+    "at": 94,
+    "title": "RAG：先检索，再回答",
+    "text": [
+     [
+      95,
+      "那我们换个办法。先把这一千八百页切成一小段一小段，放到书架上。小明一提问，问题先交给一位图书管理员。管理员去书架上找出跟问题最相关的几段，有的系统按关键词找，有的按意思找。比如找到三段，就复印下来，每张贴上出处，摆到桌上。这种做法叫 RAG，就是先检索，把找到的段落放到桌上，再回答。"
+     ],
+     [
+      123,
+      "我们把同一个问题再问一次。这回它说：“根据差旅规定第 4.2 条，晚上 10 点以后，或者带着大件样品，可以报销，要附乘车记录。”后面还挂着出处，一点就能翻到那一页。机器里的旋钮一个都没动，只是桌上多了三页复印件。小明还是有点不放心，截图发给了财务。财务只回了一个字：“对。”"
+     ]
+    ]
+   },
+   {
+    "at": 151,
+    "title": "找错了资料",
+    "text": [
+     [
+      152,
+      "不过，多了找资料这一步，也就多了一个可能出错的地方。一周后，小明加完班，问 AI：“晚上打车回家能报销吗？”这次管理员找来的是《海外出差规定》第 7 条，上面写着“出租车费实报实销”。“出租车”三个字确实对上了。AI 就照着复印件回答：“可以，实报实销。”结果报销单被财务退了回来。小明那天根本没出差，更没出国。"
+     ]
+    ]
+   },
+   {
+    "at": 183,
+    "title": "小测试：资料对了，答案还错",
+    "text": [
+     [
+      183,
+      "又过了几天，小明真去出差了，晚上九点打了个车，又问了一次。这回管理员找来的三页，正好是该找的那几页。可回答还是不对。问题出在哪里呢？三页复印件和 AI 的回答都在画面上，我们对照着看一看。"
+     ],
+     [
+      203,
+      "复印件上写的是晚上 10 点以后，可小明九点就上车了。到了回答里，只剩下“晚上”两个字。还有回答里的“发票原件”，三页复印件上一个字都找不到。这是它从“一般公司”那里顺手带过来的。段落虽然放到了桌上，可它学过的那些套话并不会因此消失。这一次资料找对了，是读的时候出了错。"
+     ]
+    ]
+   },
+   {
+    "at": 231,
+    "title": "答错时先看它找了哪几段",
+    "text": [
+     [
+      231,
+      "那 AI 答错的时候，该怎么办呢？先看看它找来的是哪几段。不少产品会在回答下面列出参考的段落，点开就是原文。如果段落就不对，是检索出了问题。可以换个说法再问，或者直接告诉它查哪份文件、哪一版。如果段落是对的，答案却不对，就让它把原文那一句一字不差地贴出来，你自己对照一下。"
+     ]
+    ]
+   },
+   {
+    "at": 258,
+    "title": "资料里没有就说没有",
+    "text": [
+     [
+      258,
+      "小明又问：“出差能带家属同住吗？”找来的三页都没提家属，可它照样回答：“可以，费用自理。”于是小明加了一句：“只根据给你的资料回答，资料里没有就说没有。”再问一次，它说资料里没有提到这一条，建议问一下人事。能老实说一句“没有”，比编一个答案有用得多。不过它偶尔还是不会照做，所以出处还是要看一眼。"
+     ]
+    ]
+   },
+   {
+    "at": 288,
+    "title": "没有 RAG 也能这样做",
+    "text": [
+     [
+      289,
+      "我们再回到最开始那个问题。如果公司没有搭好 RAG，也没关系，小明可以自己当这个图书管理员。在公司允许用的 AI 工具里，把 2025 版的差旅规定拖进对话框。再加上一句：“只根据这份资料回答，引用条款原文，没写的就说没写。”回答带着第 4.2 条的原文回来了。小明对照原文扫了一眼，也就十秒钟。"
+     ]
+    ]
+   },
+   {
+    "at": 315,
+    "title": "下集预告",
+    "text": [
+     [
+      316,
+      "下周小明要去大阪出差。周一，他问 AI：“明天大阪天气怎么样？”AI 说它查不了实时信息。到了周二，他问同一个 AI 同一个问题，这回它说：“明天多云转小雨，最高 19 度。”还顺手报了今天的汇率。只隔了一天，它怎么就能查到天气了呢？下一集我们就来讲这个。"
+     ]
+    ]
+   },
+   {
+    "at": 341,
+    "title": "彩蛋：#codebase",
+    "text": [
+     [
+      344,
+      "你问 Copilot 登录校验写在哪个文件，它可能照着“一般项目”的样子，报一个很标准的路径。可你的项目里根本没有这个文件。如果在问题里加上 #codebase，它会先搜代码库，把找到的文件摆上桌再回答。Claude Code 通常也会先搜。回答出来以后，看一眼它找了哪几个文件。"
+     ]
+    ]
+   }
+  ]
+ },
+ "ja": {
+  "label": "第8話",
+  "title": "参考書を渡す",
+  "videoTitle": "RAGとは？社内規程をAIにでっち上げさせない検索の仕組み｜AIガチャ卒業講座 #8",
+  "summary": [
+   "社内規程をAIに聞いたら、それっぽい嘘が返ってきた？本棚から該当ページを探して机に置くRAG（検索拡張生成）の仕組みを解説します。",
+   "1800ページもある社内規程は、そのままでは1つの机に載りきりません。そこで机の横に「司書さん（RAG）」を置いて、本棚から関係ありそうな数ページだけを探して机に並べてから答えさせる仕組みと、それでも間違えてしまう2つの落とし穴を見ていきます。"
+  ],
+  "takeaways": [
+   "社内ナレッジ連携（RAG）が動く仕組みと、「探す資料を間違える」「見つけた資料を読み違える」という2つの失敗パターン",
+   "AIに資料を渡して質問するときに必ず添えたい2つの指示：「根拠にした箇所を原文のまま引用して」「資料に書いていなければ推測せずに『記載なし』と答えて」"
+  ],
+  "gameTitle": "検索カード",
+  "duration": 547,
+  "video": {
+   "youtube": "CHn42_KDxY0",
+   "published": "2026-12-11T04:14:52-08:00"
+  },
+  "chapters": [
+   {
+    "at": 0,
+    "title": "経費のルールが1つも合わない",
+    "text": [
+     [
+      0,
+      "小林さんがAIに聞きました。「うちの会社で、出張中に深夜タクシーを使ったら、経費で落ちる？」。返ってきたのは4項目。申請期限も承認の流れもそろっていて、まるで社内ポータルからそのまま書き写してきたかのような内容です。ところが実際の旅費規程を開くと、第4.2条には「夜10時以降、または大型のサンプルを運搬する場合に限り、乗車記録を添えて精算できる」と書いてあります。AIが挙げた4項目は、どれ1つとして合っていませんでした。AIはこの規程を見たことがないはずなのに、まるで見てきたかのような口ぶりで答えています。"
+     ],
+     [
+      54,
+      "第3話でお話ししたように、モデルの学習というのは、大量の文章にあるパターンをパラメータに詰め込むことです。一般的な経費精算について書かれた文章は、ネット上にいくらでもあります。「実費精算」「30日以内」「上長の承認」といった言い回しはいつもセットで出てくるので、スルスルと自然につながるんです。でも、あなたの会社の規程は、社内の鍵付きキャビネットや限定サーバーの中にあります。学習のときに、モデルが目にすることはありません。机の上にその資料がなければ、AIは「世間のよくある会社」のパターンでしりとりを続けるしかありません。札は1枚1枚どれも自然なのに、つなげると「うちの会社には存在しない規程」が出来上がってしまいます。"
+     ]
+    ]
+   },
+   {
+    "at": 103,
+    "title": "1800ページは机に載らない",
+    "text": [
+     [
+      104,
+      "では、会社の規程を全部そのまま机に載せれば解決するでしょうか。たとえば小林さんが、社内の規程集をまるごと机に運び込もうとしたとします。就業規則に旅費規程、過去の通達まで合わせると、全部で1800ページです。これだけあると、たいていのサービスでは机に載りきりません。仮に載ったとしても、第5話で見たように、量が増えるほど真ん中あたりの情報が見落とされやすくなります。しかも、いま小林さんが知りたいのは、1800ページのうちの1ページにある、たった2行だけなんです。"
+     ]
+    ]
+   },
+   {
+    "at": 142,
+    "title": "RAG：先に検索してから答える",
+    "text": [
+     [
+      142,
+      "そこで、やり方を変えてみましょう。まず1800ページを細かい段落に切り分けて、机の横の本棚に並べておきます。小林さんが質問すると、その質問はまず「司書」役のプログラムに渡されます。司書は本棚から、質問にいちばん関係が深そうな段落を探し出します。キーワードの一致で探す仕組みもあれば、意味の近さで探す仕組みもあります。たとえば関連する段落が3つ見つかったら、そこだけコピーして、1枚ずつに出典を書いてから机の上に置きます。このやり方を「RAG（検索拡張生成）」と呼びます。まず関連箇所を検索して、見つけた段落だけを机に載せてからAIに答えさせる、という流れです。"
+     ],
+     [
+      190,
+      "では、同じ質問をもう一度してみましょう。今度は、「旅費規程第4.2条により、夜10時以降、または大型のサンプルを運ぶ場合は精算できます。乗車記録を添付してください」と正確に答えました。回答には出典のリンクも付いていて、クリックすると元の規程のページが開きます。機械の中のつまみは1つも動いていません。机の上に、関連するコピーが3枚置かれただけです。それでも少し心配だった小林さんは、回答のスクリーンショットを経理担当者に送りました。返ってきたのは、「合ってます」の一言でした。"
+     ]
+    ]
+   },
+   {
+    "at": 230,
+    "title": "資料の取り違え",
+    "text": [
+     [
+      230,
+      "ただ、「資料を探す」という手順が増えたぶん、間違えるポイントも1つ増えます。1週間後、残業を終えた小林さんが聞きました。「夜、タクシーで家に帰ったら精算できる？」。今回、司書が本棚から持ってきたのは、「海外出張規程」の第7条でした。そこには「タクシー代は実費精算」と書いてあります。たしかに「タクシー」という言葉は入っていますね。AIはこのコピーのとおりに、「できます。実費精算です」と答えました。ところが後日、精算書は経理から差し戻されました。その日の小林さんは出張中ではありませんし、もちろん海外にも行っていません。"
+     ]
+    ]
+   },
+   {
+    "at": 274,
+    "title": "考えてみよう：資料は合っているのに答えが違う",
+    "text": [
+     [
+      274,
+      "さらに数日後、出張先で夜9時にタクシーに乗った小林さんが、またAIに聞きました。今回、司書が持ってきた3枚のコピーは、まさに参照すべき国内旅費規程のページでした。それなのに、AIの答えはやっぱり間違っています。いったいどこがおかしいのでしょうか。3枚のコピーとAIの回答が画面に出ていますので、見比べてみましょう。"
+     ],
+     [
+      301,
+      "コピーには「夜10時以降」と書いてありますが、小林さんが乗ったのは夜9時です。それがAIの回答では、単なる「夜間」にすり替わっています。さらに、回答にある「領収書の原本を提出」という言葉は、3枚のコピーのどこにも出てきません。これはAIが学習した「よくある会社のルール」から、勝手に混ぜてしまったものです。正確な段落を机に載せても、学習で身についた定番の言い回しが消えるわけではありません。今回は、「探す段階」は合っていたのに、「読む段階」で間違えてしまったんです。"
+     ]
+    ]
+   },
+   {
+    "at": 341,
+    "title": "間違えたら、まず見つけた段落を確認",
+    "text": [
+     [
+      341,
+      "では、AIが間違えたらどう対処すればいいでしょうか。まずは、司書が「どの段落を見つけてきたのか」を確認します。回答の下に参照した箇所を表示してくれるサービスも多く、開けば原文が読めます。そもそも見つけてきた段落が違うなら、検索の問題です。質問の仕方を変えるか、「どの文書のどの版を見るか」をはっきり指定しましょう。逆に、見つけてきた段落は合っているのに答えが違うなら、該当する条文をそのまま引用させて、自分の目で照らし合わせます。"
+     ]
+    ]
+   },
+   {
+    "at": 377,
+    "title": "資料にないなら「記載なし」",
+    "text": [
+     [
+      377,
+      "小林さんは、もう1つ聞いてみました。「出張に家族を同伴してもいい？」。司書が見つけてきた3枚には、家族に関する記述は一言もありません。それでもAIは、「可能です。ただしご家族の分は自己負担となります」と答えました。そこで小林さんは、指示に一文を足しました。「渡した資料だけをもとに答えて。資料に書いていなければ『書いていない』と答えて」。もう一度聞くと、今度は「渡された資料には記載がありません。人事部にご確認ください」と返ってきました。もっともらしい答えをでっち上げられるより、「記載がありません」と言ってもらえるほうがずっと役に立ちます。ただ、こう指示してもたまに破ることがあるので、出典の確認は毎回欠かさないようにしましょう。"
+     ]
+    ]
+   },
+   {
+    "at": 431,
+    "title": "RAGがなくても自分で司書になれる",
+    "text": [
+     [
+      431,
+      "では、冒頭の質問に戻りましょう。社内に本格的なRAGのシステムがなくても大丈夫です。小林さん自身が「司書」をやればいいんです。会社が利用を認めているAIツールに、最新の旅費規程ファイルをドラッグ＆ドロップで渡します。そして一言添えます。「この資料だけをもとに答えて。該当する条文はそのまま引用して。書いていないことは『書いていない』と言って」。すると、第4.2条の原文付きで正確な答えが返ってきました。引用された原文とさっと見比べるだけなら、10秒ほどで済みます。"
+     ]
+    ]
+   },
+   {
+    "at": 474,
+    "title": "次回予告",
+    "text": [
+     [
+      475,
+      "来週、小林さんは大阪へ出張します。月曜日、AIに聞いてみました。「明日の大阪の天気は？」。答えは、「リアルタイムの情報は取得できません」でした。ところが火曜日、同じAIに同じ質問をすると、「曇りのち小雨、最高気温19度」。ついでに今日の為替レートまで教えてくれました。たった1日で、どうして最新の天気がわかるようになったのか。次回はその仕組みを見ていきます。"
+     ]
+    ]
+   },
+   {
+    "at": 509,
+    "title": "おまけ：#codebase",
+    "text": [
+     [
+      512,
+      "Copilotに「ログインのチェック処理はどのファイルにある？」とそのまま聞くと、「世間のよくあるプロジェクト」のパターンで、それらしいファイルパスをでっち上げることがあります。でも、そんなファイルは自分のプロジェクトには存在しません。質問に「#codebase」を付けると、まずプロジェクト内のコードを検索して、見つけたファイルを机に載せてから答えてくれます。Claude Codeも、たいていは先にファイル検索を行います。答えが出たら、実際にどのファイルを見て答えたのかを確かめておきましょう。"
+     ]
+    ]
+   }
+  ]
+ }
+}

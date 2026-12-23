@@ -1,0 +1,406 @@
+{
+ "id": "ep04",
+ "season": 1,
+ "number": 4,
+ "game": true,
+ "en": {
+  "label": "Episode 4",
+  "title": "The AI's desk",
+  "videoTitle": "New chat forgot 3 hours of work? Context Window explained | Graduating from AI Gacha #4",
+  "summary": [
+   "Why does a new chat forget three hours of work the moment you switch tabs? Here is how the Context Window actually works behind the AI's desk.",
+   "Every time you click \"New Chat,\" the AI gets a brand-new, empty desk. The mechanical claw above the desk carries nothing over from yesterday's table, and it can't peek at files on your computer or deadlines in your head. It only sees what is physically lying on the current desk right now."
+  ],
+  "takeaways": [
+   "A clear picture of the \"context window\": how to tell at a glance what is sitting on the AI's desk and what is invisible to it",
+   "How to stop repeating yourself: paste background docs up front when opening a new chat, and put standing rules or role details into Project Instructions or Memory so they automatically follow you to every new desk"
+  ],
+  "gameTitle": "Pack the Desk",
+  "duration": 341,
+  "video": {
+   "youtube": "Ya8p_DES3J8",
+   "published": "2026-11-24T02:14:26-08:00"
+  },
+  "chapters": [
+   {
+    "at": 0,
+    "title": "A new chat, and it's lost",
+    "text": [
+     [
+      0,
+      "Yesterday afternoon, Ben worked on a client proposal with an AI. They went from two until after five, through seven drafts. This morning, he opens a new chat and types, \"Picking up from yesterday. Make section three a bit shorter.\" The AI answers cheerfully: \"Sure! Which document's section three do you mean? Could you paste it in?\" Three hours and seven drafts, and it has no idea what he's talking about."
+     ]
+    ]
+   },
+   {
+    "at": 36,
+    "title": "The claw takes nothing with it",
+    "text": [
+     [
+      36,
+      "To see why, let's go back to yesterday's desk. Every time Ben sent a message, the claw came down, read the whole desk from the top, laid out a reply, and went back up. And it didn't take anything with it. Remember from episode one: after training, the knobs in the function stay put. Three hours of chatting didn't move a single one. So how did it remember what changed in draft two? Because draft two was lying right there on the desk."
+     ]
+    ]
+   },
+   {
+    "at": 64,
+    "title": "What's on the desk: the context window",
+    "text": [
+     [
+      65,
+      "So what's actually on this desk? In the corner, there's a card from the company behind the product. It tells the AI how to talk, and sometimes what today's date is. Ben has never seen it. Then there's every message Ben sent, and every reply the AI wrote. Its own words stay on the desk too. And the PDF he uploaded? The text from it is on the desk as well. This desk is what we call the context window."
+     ],
+     [
+      92,
+      "In episode one, we called the tiles already on the desk x. Now let's widen the frame. The card you've never seen, the AI's own replies, and the file you uploaded are all part of x. Every tile it lays down is worked out from this whole desk, all of x. Of course it still knows what it learned in training. But the proposal Ben revised seven times yesterday isn't on the desk anymore, so it has no way of knowing about it."
+     ]
+    ]
+   },
+   {
+    "at": 121,
+    "title": "How big is the desk?",
+    "text": [
+     [
+      121,
+      "So how big is this desk? It's measured in tokens, the tiles from episode two. Common models today hold anywhere from about a hundred thousand to over a million. A hundred thousand or so is roughly a book a few hundred pages long. But the same text breaks into a different number of tiles in English, Chinese, or Japanese, so how many pages fit depends on the language. So the desk is already plenty big—the catch is that this morning, Ben moved to a new one."
+     ]
+    ]
+   },
+   {
+    "at": 151,
+    "title": "New chat, new desk",
+    "text": [
+     [
+      152,
+      "Clicking \"New chat\" usually means moving to a new desk. Yesterday's seven drafts are still on the old one. On the new desk, there's just the corner card and the line Ben just typed. The claw comes down, reads \"section three,\" and looks all over the desk, but there's nothing there. So all it can do is ask. Seen that way, the AI was actually doing its job pretty well."
+     ]
+    ]
+   },
+   {
+    "at": 177,
+    "title": "Project instructions and memory",
+    "text": [
+     [
+      177,
+      "Some things do follow you to the new desk, though. Some products let you set up a \"project.\" If you write instructions there, every new chat in that project starts with them on the desk. Some also have a \"memory\" feature. It picks out a few things from your chats, writes them on sticky notes, and brings them along to later chats. But a sticky note only holds a few lines. Hours of actual conversation stay on the old desk."
+     ],
+     [
+      203,
+      "But those sticky notes can cause trouble, too. Say that last month, Ben had the AI help him plan the year-end party. A note went into memory: \"Ben is organizing the year-end party.\" This week, he starts a new chat and asks for a quarterly report. The last line of the report says, \"We recommend announcing this quarter's revenue right after the party raffle.\" Once a note is on the desk, it's part of x, even when today's topic has nothing to do with parties."
+     ]
+    ]
+   },
+   {
+    "at": 231,
+    "title": "Quiz: what's on the desk?",
+    "text": [
+     [
+      232,
+      "Let's try a little exercise. Say you've just opened a new chat and you're on your second message. Of these five cards, which ones do you think are on the desk?"
+     ],
+     [
+      243,
+      "Here's the answer. Your latest message and the AI's previous reply are on the desk. The memory notes are too, if memory is turned on. Yesterday's final draft is on a different desk, so it can't see that. And the \"due Friday\" card? Even if it's perfectly clear in your head, as long as you haven't written it down, the AI will never see it."
+     ]
+    ]
+   },
+   {
+    "at": 269,
+    "title": "What Ben should have done",
+    "text": [
+     [
+      269,
+      "So, back to the start. What should Ben have done? He could paste yesterday's final draft into the new chat and add three lines: who the client is, the budget cap, and the tone. Then he sends \"make section three a bit shorter\" again. This time, it goes from six hundred words down to two hundred and twenty. Anything he'd have to explain every time, like the tone this client expects, can go into the project instructions or memory. And it's worth checking what's in memory every so often."
+     ]
+    ]
+   },
+   {
+    "at": 298,
+    "title": "Next time",
+    "text": [
+     [
+      299,
+      "Then Ben had an idea. He'd stop opening new chats and do everything on one desk. He spent a whole morning on the team offsite plan in that one chat. By round forty, the AI's final plan included a hot spring. But he'd cut the hot spring back in round eight. So how did it come back? Next time, we'll see what happens when the desk fills up."
+     ]
+    ]
+   },
+   {
+    "at": 322,
+    "title": "Bonus: #file and /context",
+    "text": [
+     [
+      326,
+      "In Copilot Chat, you can type a hash sign and pick a file. That puts the file on the desk on purpose, so you're not just hoping it finds it. And in Claude Code, type slash context to see what's taking up the desk, and how much."
+     ]
+    ]
+   }
+  ]
+ },
+ "zh": {
+  "label": "第 4 集",
+  "title": "AI 的桌面",
+  "videoTitle": "新对话一开，聊了3小时的方案全忘了？5分钟看懂上下文窗口｜AI抽卡毕业课 #4",
+  "summary": [
+   "换一个新对话窗口，ChatGPT 就把昨天聊了三小时的方案忘得一干二净？这集用“桌面”拆解上下文窗口（Context Window）的真实机制。",
+   "每次点下“新建对话”，AI 面前的桌子就被清空重摆了一张。它既不记得你昨天聊过什么，也看不见你电脑里没发给它的文件——它能用上的全部信息，只有此时此刻摊在这张桌子上的东西。"
+  ],
+  "takeaways": [
+   "彻底搞懂“上下文窗口”（Context Window）：哪些东西在桌上、哪些不在，一眼就能分清",
+   "开新对话时先贴背景材料；把每次都要重复交代的身份、偏好和固定规则，一次性存进“项目说明”或“记忆”里，让它们每次自动跟上新桌子"
+  ],
+  "gameTitle": "装桌子",
+  "duration": 334,
+  "video": {
+   "youtube": "V7pi4dIGZrc",
+   "bilibili": "BV15W1FzdEqo",
+   "published": "2026-11-24T02:02:50-08:00"
+  },
+  "chapters": [
+   {
+    "at": 0,
+    "title": "换个对话就接不上了",
+    "text": [
+     [
+      0,
+      "昨天下午，小明跟 AI 一起磨一份客户提案，从两点磨到五点多，改了七版。今天一早，他点开一个新对话，打了一句：“接着昨天的，第三部分再砍短一点。”AI 回得很热情：“好的！请问是哪份文件的第三部分？方便把内容发给我吗？”磨了三个小时、改了七版的东西，它一点都接不上了。"
+     ]
+    ]
+   },
+   {
+    "at": 34,
+    "title": "爪子什么都不带走",
+    "text": [
+     [
+      34,
+      "要弄明白这件事，我们先回到昨天那张桌子。小明每发一句话，机械爪就落下来，把桌上的东西从头看一遍，接出回答，然后收回去。爪子上什么都不带走。第一集说过，训练完以后，函数里的旋钮就不动了。就算跟它聊三个小时，旋钮也一个都没动。那昨天它为什么记得第二版改过什么呢？因为第二版就摊在桌上。"
+     ]
+    ]
+   },
+   {
+    "at": 61,
+    "title": "桌上摆着什么：上下文窗口",
+    "text": [
+     [
+      61,
+      "这张桌子上，到底都摆着些什么呢？桌角有一张卡片，是做这个产品的公司放的，交代它该怎么说话，有时候还写着今天几号。这张卡片，小明从来没见过。然后是小明发的每一句话，还有 AI 自己写的每一句回答。它写过的东西，也摊在这里。小明传上来的那份 PDF，读出来的内容也在桌上。这张桌子就叫上下文窗口，英文是 Context Window。"
+     ],
+     [
+      89,
+      "第一集中，我们把桌上已经摆好的牌叫作 x。现在我们把框拉大一点。桌角那张你没见过的卡片，它自己写的回答，你传的文件，全都是 x。它接出来的每一张牌，都是根据这一整桌的 x 算出来的。AI 训练时学习到的知识，它当然知道，但小明昨天改了七版的提案，已经不在桌上，它就没法知道。"
+     ]
+    ]
+   },
+   {
+    "at": 117,
+    "title": "桌子有多大",
+    "text": [
+     [
+      117,
+      "那这张桌子具体有多大呢？需要用 Token 来算，也就是第二集讲的字牌。现在常见的模型，桌面能放十几万到上百万张牌。十几万张，差不多能放下一本几百页的书。不过同一段话，中文、日文、英文切出来的牌数不一样，具体能放几页，还要看是什么语言。按理说，这张桌子已经够大了，但小明今天早上换了一张新桌子。"
+     ]
+    ]
+   },
+   {
+    "at": 144,
+    "title": "新对话就是一张新桌子",
+    "text": [
+     [
+      144,
+      "点一下“新对话”，一般就等于换了一张桌子。昨天那七版提案，还留在旧桌子上。新桌子上，只有桌角那张卡片，和小明刚打的那句话。爪子落下来，看到“第三部分”，就在桌上到处找，可完全没有。所以它只能询问。这么看来，这个 AI 还是挺称职的。"
+     ]
+    ]
+   },
+   {
+    "at": 168,
+    "title": "项目说明和记忆",
+    "text": [
+     [
+      168,
+      "不过，也有一些东西会跟着你换到新桌子上。比如有的产品可以建“项目”。你在项目里写一份说明，以后在项目里每开一个新对话，这份说明都会放上桌。还有的产品有“记忆”功能，会从你们聊过的内容里挑几条记下来，写成便签，带到之后的新对话里。但便签上就那么几行字，几个小时的对话原文，还是留在旧桌子上。"
+     ],
+     [
+      194,
+      "但便签有时候也会惹麻烦。比如上个月，小明让 AI 帮他筹备公司年会，记忆里就多了一张便签：“小明正在筹备年会。”这周，他开了个新对话，让 AI 写季度报告。结果报告的最后一句是：“建议在年会抽奖环节结束后，向全体员工公布本季度营收。”便签一旦放上桌，就成了 x 的一部分，哪怕这次聊的事跟年会八竿子打不着。"
+     ]
+    ]
+   },
+   {
+    "at": 223,
+    "title": "小测试：哪些在桌上？",
+    "text": [
+     [
+      223,
+      "我们来练习一下。假设你开了一个新对话，刚聊到第二句。屏幕上这五张卡片里，你觉得哪几张在桌子上呢？"
+     ],
+     [
+      235,
+      "答案是：你刚发的这句话，和它上一句的回答，都在桌上。记忆便签，如果开了记忆功能，也在桌上。昨天那份定稿，在另一张桌子上。而那张“周五要交”的卡片，即使你心里清楚，只要没写出来，它就永远都看不到。"
+     ]
+    ]
+   },
+   {
+    "at": 256,
+    "title": "小明该怎么做",
+    "text": [
+     [
+      257,
+      "那么回到开头，小明应该怎么做呢？他可以把昨天的定稿贴进新对话，再在下面补三行：客户是谁，预算多少，语气要什么样。然后再发“第三部分再砍短一点”。这一次，第三部分从六百字砍到了两百二。那些每次都要交代的事，比如这个客户要什么语气，都可以写进项目说明或者记忆里。记忆里存了些什么，最好每隔一段时间打开看看。"
+     ]
+    ]
+   },
+   {
+    "at": 287,
+    "title": "下集预告",
+    "text": [
+     [
+      288,
+      "后来小明想，那我干脆不开新对话了，什么事都在同一张桌子上聊。部门团建的方案，一聊就是一上午。结果聊到第 40 轮，AI 在最终方案里写上了泡温泉。可温泉这一项，早在第 8 轮就被他删掉了。删掉的温泉，怎么又回来了呢？下一集，我们来看看桌子堆满以后会发生什么。"
+     ]
+    ]
+   },
+   {
+    "at": 314,
+    "title": "彩蛋：#文件 和 /context",
+    "text": [
+     [
+      317,
+      "在 Copilot 的对话框里，你打一个井号，再选一个文件，就等于明确地把它放上了桌，不用指望它自己去找。在 Claude Code 里输入斜杠 context，就能看到桌面现在被哪些东西占着，各占多少。"
+     ]
+    ]
+   }
+  ]
+ },
+ "ja": {
+  "label": "第4話",
+  "title": "AIの机",
+  "videoTitle": "新しいチャットで3時間の作業が白紙？コンテキストウィンドウの仕組み｜AIガチャ卒業講座 #4",
+  "summary": [
+   "新しいチャットを開いた瞬間、昨日3時間詰めた提案書をAIが全部忘れるのはなぜ？コンテキストウィンドウの仕組みを「机」で解説します。",
+   "新しいチャットを開くたび、AIの前にある机はまっさらに片付けられます。昨日のやり取りも、自分のPCにある開いていないファイルも、AIのアームからは一切見えません。AIが使えるのは、いまこの瞬間に机の上に並んでいる紙だけです。"
+  ],
+  "takeaways": [
+   "「コンテキストウィンドウ」の正体：今の机の上に何が載っていて、何が載っていないかを見分ける視点",
+   "チャットを替えたら背景資料を最初に渡すこと、そして毎回繰り返す前提やルールは「プロジェクトの説明」や「メモリ」に入れて自動で新しい机に持ち込ませる工夫"
+  ],
+  "gameTitle": "机に詰める",
+  "duration": 454,
+  "video": {
+   "youtube": "myximJWyuT0",
+   "published": "2026-11-24T02:22:00-08:00"
+  },
+  "chapters": [
+   {
+    "at": 0,
+    "title": "チャットを替えたら通じない",
+    "text": [
+     [
+      0,
+      "昨日の午後、小林さんはAIと一緒に、取引先向けの提案書を練っていました。2時から5時過ぎまでかけて、7回も書き直しています。そして今朝、新しいチャットを開いて、こう打ちました。「昨日の続きで、第3章をもう少し短くして」。AIの返事は元気いっぱいです。「承知しました！どの資料の第3章でしょうか？内容を貼っていただけますか？」。3時間かけて7回直した提案書のことが、まったく通じていません。"
+     ]
+    ]
+   },
+   {
+    "at": 44,
+    "title": "アームは何も持ち帰らない",
+    "text": [
+     [
+      45,
+      "なぜこうなるのか、まず昨日の机に戻ってみましょう。小林さんがひとこと送るたびに、上からアームが降りてきて、机の上にあるものを最初から全部読み、返事の札を並べて、また上に戻っていきます。アームは何も持って帰りません。第1話でお話ししたとおり、学習が終わると、関数のつまみはもう動きません。3時間しゃべっても、つまみは1つも動いていないんです。では昨日、「第2版で何を直したか」をどうしてAIは覚えていたのでしょうか。それは、第2版の紙がまだ机の上に置いてあったからです。"
+     ]
+    ]
+   },
+   {
+    "at": 84,
+    "title": "机に何があるか：コンテキストウィンドウ",
+    "text": [
+     [
+      85,
+      "この机には、いったい何が載っているのでしょうか。まず隅に、カードが1枚あります。AIサービスを提供する会社があらかじめ置いたもので、話し方のルールや、ときには今日の日付が書かれています。このカードを、小林さんは一度も見たことがありません。それから、小林さんが送った一言一言。AIが書いた返事も、全部ここに並んでいます。アップロードしたPDFも、読み取った中身が机に載っています。この机のことを、「コンテキストウィンドウ」と呼びます。"
+     ],
+     [
+      120,
+      "第1話では、机に並んだ札をまとめて「x」と呼びました。今度は、その枠を広げてみます。見たことのない隅のカードも、AIのこれまでの返事も、渡したファイルも、全部まとめて「x」なんです。次に置く1枚の札は、どれもこの机全体のxをもとに計算されます。学習で身につけた一般的な知識はもちろん持っていますが、小林さんが昨日7回直した提案書は、今の机の上にはないので、知りようがないんです。"
+     ]
+    ]
+   },
+   {
+    "at": 157,
+    "title": "机はどれくらい広いか",
+    "text": [
+     [
+      157,
+      "では、この机はどれくらい広いのでしょうか。広さは「トークン」で測ります。第2話で見た、あの札のことです。今よく使われるモデルなら、十数万枚から百万枚以上載ります。十数万枚あれば、数百ページの本がだいたい1冊まるごと載ります。ただ、同じ内容の文章でも、日本語と中国語と英語では札の数が変わるので、何ページ分載るかは言語によって違います。とはいえ、机としてはすでに十分すぎるほど広いんです。ところが小林さんは今朝、別の新しい机に移ってしまっていました。"
+     ]
+    ]
+   },
+   {
+    "at": 197,
+    "title": "新しいチャットは新しい机",
+    "text": [
+     [
+      197,
+      "「新しいチャット」を押すと、普通は机ごと新しく替わります。昨日の7つのバージョンは、古い机に置いたままです。新しい机の上にあるのは、隅のカードと、小林さんがさっき打った一文だけです。アームが降りてきて「第3章」という言葉を読み、机じゅうを探します。でも、どこにも見当たりません。だから、聞き返すしかなかったんです。そう考えると、AIはサボったわけではなく、自分の役目をきちんと果たしていたんですね。"
+     ]
+    ]
+   },
+   {
+    "at": 232,
+    "title": "プロジェクトの説明とメモリ",
+    "text": [
+     [
+      233,
+      "ただ、机を替えても、引き継がれるものはあります。たとえば「プロジェクト」を作れるサービスなら、そこに共通の説明を書いておくと、そのプロジェクト内で新しいチャットを開くたびに、同じ説明が自動で机に載ります。「メモリ」機能のあるサービスもあります。これまでの会話から大事なポイントを付箋に書き留めて、次からの新しいチャットに持っていってくれる機能です。ただ、付箋に書けるのは数行のメモだけです。何時間分ものやり取りそのものは、古い机に残ったままです。"
+     ],
+     [
+      270,
+      "ところが、この付箋が思わぬ邪魔をすることもあります。たとえば先月、小林さんは忘年会の幹事の仕事をAIに手伝ってもらいました。するとメモリに、「小林さんは忘年会の幹事をしている」という付箋が1枚増えました。そして今週、新しいチャットで四半期の売上報告を書いてもらったところ、最後の一文がこうなっていました。「本四半期の売上は、忘年会のビンゴ大会のあとに全社員へ発表することをおすすめします」。付箋も、机に載ればxの一部になります。今回の話が、忘年会とまったく関係なくても、です。"
+     ]
+    ]
+   },
+   {
+    "at": 312,
+    "title": "練習問題：机にあるのはどれ？",
+    "text": [
+     [
+      313,
+      "では、練習問題です。新しいチャットを開いて、まだ2往復目だとします。画面の5枚のカードのうち、いま机に載っているのはどれだと思いますか？"
+     ],
+     [
+      327,
+      "答えを見てみましょう。いま送った一言と、AIの1つ前の返事は、机の上にあります。メモリの付箋も、機能がオンなら載っています。一方、昨日の完成版は、別の古い机にあるので見えません。そして「金曜締め切り」のカードは、自分ではわかりきっていることでも、チャットに書かない限り、AIには絶対に見えません。"
+     ]
+    ]
+   },
+   {
+    "at": 355,
+    "title": "小林さんはどうすればよかったか",
+    "text": [
+     [
+      356,
+      "では、冒頭の小林さんは、どうすればよかったのでしょうか。昨日の完成版を新しいチャットに貼りつけて、その下に3行足します。「取引先はどこか」「予算の上限はいくらか」「どんなトーンで書くか」です。そのうえで「第3章をもう少し短くして」と送ると、600字あった第3章が220字にまとまりました。毎回伝えることになる前提条件、たとえば「この取引先向けのトーン」などは、プロジェクトの説明かメモリに書いておきましょう。メモリにどんな付箋が残っているかも、ときどき開いて確かめておくと安心です。"
+     ]
+    ]
+   },
+   {
+    "at": 397,
+    "title": "次回予告",
+    "text": [
+     [
+      397,
+      "そこで小林さんは考えました。もう新しいチャットは開かずに、全部ひとつの机で話そう、と。部署の親睦旅行の計画も、同じチャットで午前中ずっと話し合いました。すると40往復目で、AIが最終案に「温泉」を入れてきました。温泉は、8往復目で小林さんがボツにしたはずなのに、です。消したはずの温泉が、どうして戻ってきたのか。次回は、机がいっぱいになると何が起きるのかを見ていきます。"
+     ]
+    ]
+   },
+   {
+    "at": 430,
+    "title": "おまけ：# でファイル指定と /context",
+    "text": [
+     [
+      433,
+      "Copilotのチャット欄で「#」を打ってファイルを選ぶと、そのファイルを確実に机の上に載せられます。AIが自分で探してくれるのを当てにしなくて済むんです。Claude Codeなら「/context（スラッシュ context）」と打つと、いま机のスペースが何にどれだけ使われているかを確認できます。"
+     ]
+    ]
+   }
+  ]
+ }
+}

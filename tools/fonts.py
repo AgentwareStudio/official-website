@@ -108,8 +108,8 @@ if __name__ == '__main__':
     ap.add_argument('--shared-only', action='store_true', help='Rebuild shared subsets from committed WOFF2s only')
     a = ap.parse_args()
     if not a.shared_only:
-        # The blog has its own full fonts (tools/blog_fonts.py): its copy stays out of the site subset.
-        site = [p for p in [*ROOT.glob('src/**/*.ts'), *ROOT.glob('src/**/*.tsx')] if 'blog' not in p.relative_to(ROOT / 'src').parts]
+        # The blog and the course transcripts use the full fonts (tools/blog_fonts.py): their copy stays out of the site subset.
+        site = [p for p in [*ROOT.glob('src/**/*.ts'), *ROOT.glob('src/**/*.tsx')] if not {'blog', 'course'} & set(p.relative_to(ROOT / 'src').parts)]
         nl = ROOT / 'src/newsletter/strings'  # the newsletter pages' copy (JSON)
         # The product pages' copy (JSON, one directory per product); their list page's words are in src/products/index.ts.
         products = lambda name: [*ROOT.glob(f'src/products/*/strings/{name}'), ROOT / 'src/products/index.ts']

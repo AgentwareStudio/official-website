@@ -7,6 +7,7 @@ import { INDEX_ALTERNATES } from '../blog/pages';
 import { withBlog } from '../blog/source';
 import { BLOG_LANGS, blogIndex, postPath } from '../blog/types';
 import type { Alternates } from '../components/Chrome';
+import { EPISODES, courseAlternates } from '../course';
 import { PRODUCTS, productAlternates } from '../products';
 
 export const prerender = false;
@@ -37,6 +38,8 @@ export async function GET() {
   }
   rows.push(...entries(productAlternates()));
   for (const p of PRODUCTS) rows.push(...entries(productAlternates(p.slug)));
+  rows.push(...entries(courseAlternates()));
+  for (const e of EPISODES) rows.push(...entries(courseAlternates(e.id)));
   // The language versions of a post share its id. A post's page changes when it is edited or becomes visible
   // (a scheduled post appears at publish_at); its blog index changes with it.
   const versions = new Map<string, Alternates>();

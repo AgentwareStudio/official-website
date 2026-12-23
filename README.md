@@ -18,7 +18,7 @@ Core framing on this site:
 
 The home page walks through the paradigm shift (tool era → copilot era → delegation era), what Agentware is not, the architecture, a runnable execution-loop demo, the four pillars, the manifesto, and Agentware Studio itself.
 
-`/learn` introduces the open curriculum and its first course, *Graduating from AI Gacha*, and links to the course site at learn.agentware.studio and to the course videos (the Bilibili collection and the Chinese, Japanese and English YouTube channels, `courseVideos()` in `src/i18n.ts`). Episode lists live on the course site, not here.
+`/learn` introduces the open curriculum and its first course, *Graduating from AI Gacha*, and links to the course site at learn.agentware.studio and to the course videos (the Bilibili collection and the Chinese, Japanese and English YouTube channels, `courseVideos()` in `src/i18n.ts`). It also links the course transcripts (`/learn/ai-gacha/`, see Course Transcripts); the mini-games live on the course site.
 
 The blog and AIKit are separate projects: this site has no blog page and does not link to aikit.pro yet.
 
@@ -91,7 +91,7 @@ npx wrangler dev --local
 node tools/check_routes.mjs http://localhost:8787
 ```
 
-Run `node tools/check_routes.mjs https://agentware.studio` after deploying. The check takes the pages from the deployed `/sitemap.xml` (exactly the 19 localized pages, plus the three blog indexes and the published posts) and requests them as a browser navigation, plus the 301 redirects of the former course introductions in the other five languages. It covers all of those pages, their referenced assets, and missing pages/JS/CSS/fonts on first and repeated requests. It verifies status codes and the existing 404 entry, records cache headers and body fingerprints, and exits unsuccessfully on a regression. Random URLs and `CF-Cache-Status` do not by themselves prove a cache bypass. Keep production issues open until the deployed configuration and responses have been verified.
+Run `node tools/check_routes.mjs https://agentware.studio` after deploying. The check takes the pages from the deployed `/sitemap.xml` (exactly the localized pages, plus the three blog indexes and the published posts) and requests them as a browser navigation, plus the 301 redirects of the former course introductions in the other five languages. It covers all of those pages, their referenced assets, and missing pages/JS/CSS/fonts on first and repeated requests. It verifies status codes and the existing 404 entry, records cache headers and body fingerprints, and exits unsuccessfully on a regression. Random URLs and `CF-Cache-Status` do not by themselves prove a cache bypass. Keep production issues open until the deployed configuration and responses have been verified.
 
 ## Languages
 
@@ -159,6 +159,16 @@ Every page has a Markdown version at its URL plus `index.md`, the [llmstxt.org](
 - Structured data (`src/structured.ts`): every page carries the studio (`Organization`) and the site (`WebSite`) as JSON-LD; a post adds `BlogPosting` and a `BreadcrumbList`.
 
 `wrangler.jsonc` sends `/llms.txt` and `/llms-full.txt` to the Worker first (the blog's Markdown falls under `/blog/*`). `tools/check_routes.mjs` checks every sitemap page's Markdown version, its alternate link and its structured data.
+
+## Course Transcripts
+
+`/learn/ai-gacha/` lists the published episodes of *Graduating from AI Gacha* and `/learn/ai-gacha/<episode>/` has each one's full transcript, by chapter and with video timestamps, in English, Chinese and Japanese (`src/course/`). The HTML is static. The Markdown versions, plus `/learn/ai-gacha/transcripts.md` with every episode in one file, render in the Worker (`run_worker_first`): one header rule per file would pass the 100-rule limit.
+
+`src/course/data/<episode>.json` is generated from the video release packages (summary, takeaways, chapters, subtitles) and the course site's `content/kb` (the same words with punctuation); do not edit it by hand. To add an episode, once its videos are public:
+
+1. Add its video ids and publishing times to `tools/course_videos.json`. This repository is public: only the episodes listed there are written.
+2. Run `python3 tools/build_transcripts.py --library <content library>/series/ai-gacha` (needs PyYAML and a checkout of `ai-gacha-course-site` next to this repository). It stops if the subtitles and the script differ.
+3. Build and deploy. Run step 2 again when the episode's mini-game goes live on the course site, to add its link.
 
 ## Blog Database
 

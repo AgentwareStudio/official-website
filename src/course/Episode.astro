@@ -1,0 +1,78 @@
+---
+// One episode's transcript, laid out like a blog post: a dark title block, then the text on paper with the chapters
+// beside it. Every paragraph starts with its time, linked to that moment of the video.
+import '../blog/blog.css';
+import './course.css';
+import { LEARN_LOCALES, LOCALES, localeHref, type Locale } from '../i18n';
+import { EPISODES, clock, courseLang, coursePath, courseUi, episodePath, findEpisode, gameUrl, publishedDay, watchAt, watchLinks } from './index';
+interface Props { code: Locale; id: string }
+const { code, id } = Astro.props;
+const episode = findEpisode(id)!;
+const lang = courseLang(code);
+const t = episode[lang];
+const ui = courseUi(code);
+const game = gameUrl(episode, code);
+const titled = t.chapters.filter((c) => c.title);
+const at = EPISODES.indexOf(episode);
+const [prev, next] = [EPISODES[at - 1], EPISODES[at + 1]];
+---
+<article class="bp" lang={code}>
+  <header class="bp-head">
+    <div class="wrap bp-head__grid">
+      <p class="eyebrow bp-crumb">
+        <a href={localeHref(code, '/learn/')}>{ui.learn}</a><span aria-hidden="true">//</span><a href={coursePath(code)}>{ui.course}</a><span aria-hidden="true">//</span><span>{t.label}</span>
+      </p>
+      <h1 class="bp-title">{t.title}</h1>
+      {t.summary.map((s) => <p class="bp-summary">{s}</p>)}
+      <dl class="bp-spec">
+        <div><dt class="mono">{ui.watch}</dt><dd class="bp-spec__langs">{watchLinks(t).map((w) => <a href={w.url} target="_blank" rel="noopener">{w.site}</a>)}</dd></div>
+        <div><dt class="mono">{ui.duration}</dt><dd>{clock(t.duration)}</dd></div>
+        <div><dt class="mono">{ui.published}</dt><dd><time datetime={t.video.published}>{publishedDay(t)}</time></dd></div>
+        {game && <div><dt class="mono">{ui.game}</dt><dd><a href={game} target="_blank" rel="noopener">{t.gameTitle}</a></dd></div>}
+        <div>
+          <dt class="mono">{ui.alsoIn}</dt>
+          <dd class="bp-spec__langs">
+            {LEARN_LOCALES.filter((c) => c !== code).map((c) => <a href={episodePath(c, id)} hreflang={c} lang={c}>{LOCALES.find((l) => l.code === c)!.label}</a>)}
+          </dd>
+        </div>
+      </dl>
+    </div>
+  </header>
+  <div class="bp-sheet">
+    <div class="wrap bp-sheet__grid">
+      {titled.length > 1 && (
+        <nav class="bp-rail" aria-label={ui.contents}>
+          <details class="bp-toc" open>
+            <summary class="bp-toc__title mono"><span>{ui.contents}</span></summary>
+            <ol>{titled.map((c, i) => <li class="lvl-2"><a href={`#t${c.at}`}><span class="mono">{String(i + 1).padStart(2, '0')}</span><span>{c.title}</span></a></li>)}</ol>
+          </details>
+        </nav>
+      )}
+      <div class="bp-main">
+        <div class="prose">
+          <h2>{ui.takeaways}</h2>
+          <ul>{t.takeaways.map((s) => <li>{s}</li>)}</ul>
+          <h2>{ui.transcript}</h2>
+          <p class="ct-note">{ui.timesNote}</p>
+          {t.chapters.map((c) => (
+            <Fragment>
+              {c.title && <h3 id={`t${c.at}`}>{c.title}</h3>}
+              {c.text.map(([s, text]) => <p><a class="ct-time" href={watchAt(t, s)} target="_blank" rel="noopener">{clock(s)}</a>{text}</p>)}
+            </Fragment>
+          ))}
+        </div>
+      </div>
+    </div>
+  </div>
+  <nav class="bp-pager" aria-label={ui.all}>
+    <div class="wrap bp-pager__grid">
+      {prev ? (
+        <a class="bp-pager__item" href={episodePath(code, prev.id)} rel="prev"><span class="bp-pager__dir mono">← {ui.prev}</span><span class="bp-pager__title">{prev[lang].title}</span><span class="bp-pager__date mono">{prev[lang].label}</span></a>
+      ) : <span class="bp-pager__item is-empty" aria-hidden="true"></span>}
+      {next ? (
+        <a class="bp-pager__item bp-pager__item--next" href={episodePath(code, next.id)} rel="next"><span class="bp-pager__dir mono">{ui.next} →</span><span class="bp-pager__title">{next[lang].title}</span><span class="bp-pager__date mono">{next[lang].label}</span></a>
+      ) : <span class="bp-pager__item is-empty" aria-hidden="true"></span>}
+      <a class="bp-pager__all link-arrow" href={coursePath(code)}>{ui.all} <span aria-hidden="true">→</span></a>
+    </div>
+  </nav>
+</article>

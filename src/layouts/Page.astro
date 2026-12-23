@@ -32,7 +32,7 @@ interface Props {
   /** Blog pages: title, description, the page's path, its language versions (paths, this page included), its feed
    *  and (posts) their structured data. */
   blog?: { title: string; description: string; path: string; alternates: Alternates; rss: string; graph?: object[] };
-  /** Product pages (src/products/pages.ts): the same, without a feed. */
+  /** Product and course transcript pages (src/products/pages.ts, src/course/pages.ts): the same, without a feed. */
   doc?: Doc;
 }
 const { page, code, blog, doc } = Astro.props;
@@ -101,6 +101,9 @@ const redirect = page === 'home' && !self.path;
       {(page === 'start' || page === 'confirm') && <StartSite client:load page={page} code={code} messages={messages} nl={NEWSLETTER[code]} />}
       {page === 'products' && doc && <ProductsSite client:load code={code} messages={messages} alternates={doc.alternates} />}
       {page === 'product' && doc && <ProductSite client:load code={code} messages={messages} alternates={doc.alternates} slug={Astro.params.slug!} />}
+      {(page === 'course' || page === 'episode') && doc && (
+        <BlogSite client:load page={page} code={code} messages={messages} alternates={doc.alternates}><slot /></BlogSite>
+      )}
       {(page === 'blog' || page === 'post') && (
         <BlogSite client:load page={page} code={code} messages={messages} alternates={blog?.alternates}><slot /></BlogSite>
       )}

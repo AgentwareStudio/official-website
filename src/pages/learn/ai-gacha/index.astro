@@ -1,0 +1,7 @@
+---
+// Page first: its stylesheet has to come before the transcripts' (blog.css overrides the font stacks).
+import Page from '../../../layouts/Page.astro';
+import Course from '../../../course/Course.astro';
+import { courseDoc } from '../../../course/pages';
+---
+<Page page="course" code="en" doc={courseDoc('en')}><Course code="en" /></Page>

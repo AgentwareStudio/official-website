@@ -84,6 +84,10 @@ export function LearnPage() {
                     ))}</Prism>
                   </dd>
                 </div>
+                <div>
+                  <dt>{ui.learn.transcripts}</dt>
+                  <dd className="facts__links"><a href={href('/learn/ai-gacha/')}>{ui.learn.read}</a></dd>
+                </div>
               </dl>
               <ul className="join__actions course__go">
                 <JoinLink primary to={course} label={ui.learn.actions[0]} sub="learn.agentware.studio" />

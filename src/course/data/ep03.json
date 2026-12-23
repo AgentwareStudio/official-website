@@ -1,0 +1,394 @@
+{
+ "id": "ep03",
+ "season": 1,
+ "number": 3,
+ "game": true,
+ "en": {
+  "label": "Episode 3",
+  "title": "Confidently wrong",
+  "videoTitle": "[Graduating from AI Gacha] #3 | 2 of the 3 papers AI cited don't exist: why AI hallucinates",
+  "summary": [
+   "Ask AI for three academic papers on a topic, and it hands you polished citations with real-sounding authors, journals, volume numbers, and page ranges. Then you search for them, and two of the three have never existed.",
+   "The model isn't trying to trick you. During training, a whole library of text gets compressed into a slab of parameters that keeps statistical patterns—which words sound right next to which—while losing almost all of the verbatim pages."
+  ],
+  "takeaways": [
+   "Where AI is most likely to make things up with a straight face: obscure citations, exact page numbers, events after its knowledge cutoff, and plausible-looking API function names that don't exist",
+   "How to protect yourself: turn on web search, require source links, and actually click the link to verify the original text before pasting it into your deck"
+  ],
+  "gameTitle": "Fact Checker",
+  "duration": 319,
+  "video": {
+   "youtube": "50kfSHkTbJQ",
+   "published": "2026-11-20T02:06:28-08:00"
+  },
+  "chapters": [
+   {
+    "at": 0,
+    "title": "Three papers, two made up",
+    "text": [
+     [
+      0,
+      "At the end of the last episode, Ben asked an AI for three papers on remote work and productivity. It gave him three references, with authors, journals, years, volumes, and pages. He found the first one. The journal for the second one was real, but that issue had no such article. For the third one, he couldn't even find the author. Two of the three were made up, and the AI didn't hesitate for a second."
+     ]
+    ]
+   },
+   {
+    "at": 35,
+    "title": "Fluent, but never checked",
+    "text": [
+     [
+      36,
+      "Let's rewind the second one and play it back tile by tile. After the title comes a journal name, then a year, then a volume number. Every tile looks like a natural fit. What it was really doing was continuing a piece of text that looks like a reference, and it's very good at that. But no step along the way ever checks whether the paper exists."
+     ]
+    ]
+   },
+   {
+    "at": 60,
+    "title": "Training keeps patterns",
+    "text": [
+     [
+      61,
+      "So where does that smoothness come from? For that, we have to go back to training. In training, the model reads an enormous amount of text, and all of it gets pressed into that huge panel of knobs. What goes in is mostly patterns and connections, like what a reference looks like, or which words show up near \"remote work.\" Some original text gets memorized too, like scraps of paper stuck in the board. But most of those books can't be flipped back open, page by page."
+     ],
+     [
+      91,
+      "So how much did it read? Let's go back to Llama 3.1 from episode one. According to Meta, it was trained on more than fifteen trillion tiles. And it has four hundred and five billion parameters. Training uses all that text to adjust those parameters, over and over. What's left afterward is mostly patterns and connections, plus a little text it memorized word for word."
+     ]
+    ]
+   },
+   {
+    "at": 117,
+    "title": "Famous line vs. one paragraph",
+    "text": [
+     [
+      117,
+      "Now, take a look at the two questions on screen. One asks for the opening line of a famous novel. The other asks about one paragraph in a research paper. If you asked an AI both, which one do you think it's more likely to make up?"
+     ],
+     [
+      134,
+      "The answer is B. \"It was the best of times\" has been copied countless times. Text that repeats like that tends to get memorized word for word. But one paragraph on page 37 of some paper? It may have seen it once or twice, or never. All that's left on the board is a pattern of what a paragraph in a paper usually looks like. But there's always a most likely next tile, and the tile game doesn't stop just because it's unsure."
+     ]
+    ]
+   },
+   {
+    "at": 164,
+    "title": "That's a hallucination",
+    "text": [
+     [
+      165,
+      "Another time, out of curiosity, Ben typed in his own full name and asked the AI who this person was. It wrote three whole paragraphs saying he was born in Yokohama, studied music, and became a jazz pianist, and that he'd even won a newcomer award. The real Ben makes spreadsheets at his desk all day. He's never touched a piano. We call this kind of confident make-believe a hallucination."
+     ]
+    ]
+   },
+   {
+    "at": 191,
+    "title": "The knowledge cutoff",
+    "text": [
+     [
+      192,
+      "There's one more thing about how these models are trained: what they know has an end date. The training data stops at a certain day, and that day is called the knowledge cutoff. Anything after that day isn't part of what it knows. And by the time a model is released, that day is often months in the past. So if you ask, \"What's the newest AI model?\", it'll often name the newest one it knows, with total confidence. It has no idea several more have come out since."
+     ]
+    ]
+   },
+   {
+    "at": 220,
+    "title": "Web search",
+    "text": [
+     [
+      221,
+      "So what if you want to ask about something recent? Some AIs can search the web. They search first, put the pages they find on the desk, and answer from those. Answers like that usually come with source links. Whether it can search depends on the product, and many have a setting for it. Even when it's on, it might skip the search on a given turn. So when you ask about anything recent, check first whether it actually searched."
+     ]
+    ]
+   },
+   {
+    "at": 246,
+    "title": "Get links, then read the original",
+    "text": [
+     [
+      247,
+      "Later, Ben asked again, this time for a link or DOI for each paper. He opened them one by one, and one was a 404. So links can be made up, too. He searched the other two titles online, and only put them in his report once the authors and years matched. That's why, if you're quoting someone, find the original, turn to that page, and see it with your own eyes."
+     ]
+    ]
+   },
+   {
+    "at": 272,
+    "title": "Next time",
+    "text": [
+     [
+      272,
+      "Another time, Ben spent an afternoon revising a client proposal with an AI. The next morning, he opened a new chat and typed, \"Picking up from yesterday. Make section three a bit shorter.\" The AI asked, \"Which document do you mean?\" And yesterday's chat was right there in the sidebar. Why can't it pick up where they left off? That's what we'll get into next time."
+     ]
+    ]
+   },
+   {
+    "at": 296,
+    "title": "Bonus: the function that isn't there",
+    "text": [
+     [
+      299,
+      "The same thing happens with code. Say you casually mention a function the library doesn't have. It may go along with it and write convincing code, complete with arguments and comments. But when you run it, you get an error saying there's no such attribute. What you can't spot by reading, a quick run will show you in ten seconds."
+     ]
+    ]
+   }
+  ]
+ },
+ "zh": {
+  "label": "第 3 集",
+  "title": "一本正经地胡说八道",
+  "videoTitle": "【AI 抽卡毕业课】第3集 | 作者、期刊、页码一应俱全，一查全是编的：AI 为什么爱胡说八道？",
+  "summary": [
+   "让 AI 推荐三篇行业论文，它连作者姓名、发表年份、期刊卷号和起止页码都写得整整齐齐。结果去数据库一搜，其中两篇在地球上根本不存在。",
+   "它一没坏心眼、二没偷懒，为什么编起假话来比真话还顺溜？因为训练时整个图书馆被压成了一块参数板，留下来的是“什么样的词挨着什么样的词最像论文”，至于那篇论文存不存在，桌面上根本没人管。"
+  ],
+  "takeaways": [
+   "一眼识别 AI 最容易在哪里“一本正经地编造”（冷门出处、具体页码、知识截止日期之后的新闻，还有程序员常踩的假函数名）",
+   "要事实、要引用时，必须让它开启联网搜索并附上原文链接，点开链接核对完再往报告里贴"
+  ],
+  "gameTitle": "查证员",
+  "duration": 310,
+  "video": {
+   "youtube": "SE8B5XPhukA",
+   "bilibili": "BV1E1st6kEKP",
+   "published": "2026-11-20T03:04:02-08:00"
+  },
+  "chapters": [
+   {
+    "at": 0,
+    "title": "三篇论文，两篇是编的",
+    "text": [
+     [
+      0,
+      "上一集最后，小明让 AI 推荐了三篇论文，讲远程办公和工作效率的。AI 列了三条参考文献，作者、期刊、年份、卷号、页码，一样都不缺。第一篇，他搜到了。第二篇，期刊是真的，可那一期从头翻到尾，也没有这篇文章。第三篇，连作者都搜不到。三篇里有两篇是编的，可它推荐的时候，一点都没犹豫。"
+     ]
+    ]
+   },
+   {
+    "at": 35,
+    "title": "接得很顺，却没有查",
+    "text": [
+     [
+      36,
+      "我们把第二篇倒回去，一张牌一张牌地重放一遍。标题后面接刊名，刊名后面接年份，年份后面再接卷号。每一张牌，看上去接得很顺，但其实是在接一段“像参考文献的文字”，而且接得非常像。可是从头到尾，没有哪一步去确认这篇文章到底存不存在。"
+     ]
+    ]
+   },
+   {
+    "at": 61,
+    "title": "训练压进去的是规律",
+    "text": [
+     [
+      61,
+      "那这种顺是从哪儿来的呢？这要说回训练。模型训练的时候，读了海量的文字。读完以后，这些文字就被压进了那块布满旋钮的参数板里。压进去的主要是规律和关联，比如参考文献长什么样，“远程办公”常跟哪些词一起出现。也有一部分原文被记了下来，就像嵌在板子里的纸屑。但大部分的书压完以后，就没法再一页页翻回来了。"
+     ],
+     [
+      91,
+      "它到底读了多少呢？还是拿第一集那个 Llama 3.1 来说。Meta 公布它训练时读过的字牌超过十五万亿张。而它的参数是四千零五十亿个。训练就是拿这么多文字，一遍遍去拧这些参数。拧完以后，留下的大多是规律和关联，也有少数原文被原样记住了。"
+     ]
+    ]
+   },
+   {
+    "at": 116,
+    "title": "唐诗和论文，它会在哪个上编？",
+    "text": [
+     [
+      116,
+      "现在，屏幕上有两个问题，一个问唐诗，一个问某篇论文里的一段话。如果让 AI 来答，你觉得它更可能在哪个上面编呢？"
+     ],
+     [
+      129,
+      "答案是 B。《静夜思》在课本里、网上被抄了无数遍。这样反复出现的原文，它常常能一字不差地记住。可一篇论文第 37 页的某一段，它可能只见过一两回，也可能根本没见过。板子上留下的，只有“论文段落一般长什么样”。但下一张牌照样存在概率最高的那一张，接龙不会因为没把握就停下来。"
+     ]
+    ]
+   },
+   {
+    "at": 158,
+    "title": "这就是“幻觉”",
+    "text": [
+     [
+      159,
+      "还有一次，小明好奇，把自己的全名打进去，让 AI 介绍一下这个人。AI 写了整整三段，说他生在横滨，大学学音乐，是一位爵士钢琴家，还拿过新人奖。可小明本人天天在工位上做表格，钢琴一下都没碰过。像这样一本正经编出来的内容，我们称之为“幻觉”。"
+     ]
+    ]
+   },
+   {
+    "at": 184,
+    "title": "知识截止日期",
+    "text": [
+     [
+      184,
+      "大模型训练还有一个特点，就是自带知识有截止的那一天。训练用的资料只到某一天为止，这一天叫作知识截止日期。这天之后的事，它的知识里没有。而且模型上线的时候，这一天往往已经过去好几个月了。所以问它“现在最新的模型是哪个”，它常常很笃定地报出自己见过的最新那个。后面又出了好几代，它并不知道。"
+     ]
+    ]
+   },
+   {
+    "at": 213,
+    "title": "联网搜索",
+    "text": [
+     [
+      213,
+      "那想问最近的事，该怎么办呢？有些 AI 能联网。它会先去搜，把搜到的网页摆上桌，再照着回答。这样的回答，后面一般带着来源链接。不过能不能联网，各家产品不一样，同一个产品里还可能有开关。就算开着，它也可能这一次没去搜。所以问最近的事，最好先看一眼它这次搜了没有。"
+     ]
+    ]
+   },
+   {
+    "at": 239,
+    "title": "附链接，再核对原文",
+    "text": [
+     [
+      239,
+      "后来小明换了个问法，让它每篇都附上链接或者 DOI。他一个个点开，有一个是 404。原来链接也能编。剩下两篇，他拿标题去互联网又搜了一遍，作者、年份都对上了，才放进报告。因此，如果要引用原话，最好找到原文，翻到那一页亲眼看一下。"
+     ]
+    ]
+   },
+   {
+    "at": 263,
+    "title": "下集预告",
+    "text": [
+     [
+      263,
+      "还有一天，小明跟 AI 改了一下午客户提案。第二天一早，他开了个新对话，问了一句：“接着昨天的，第三部分再砍短一点。”AI 却反问他：“请问是哪份文件？”可昨天那段对话，明明还在边栏里。聊了一下午的内容，为什么换个对话就接不上了？下一集我们来讲。"
+     ]
+    ]
+   },
+   {
+    "at": 287,
+    "title": "彩蛋：库里没有的函数",
+    "text": [
+     [
+      290,
+      "写代码也会遇到这种事。比如你随口提了一个库里根本没有的函数，它也可能顺着写出一段像模像样的代码，参数、注释都很齐全。可一运行，就报错说没有这个属性。光读代码看不出来的问题，跑一下，十秒钟就能发现。"
+     ]
+    ]
+   }
+  ]
+ },
+ "ja": {
+  "label": "第3話",
+  "title": "大真面目に、でたらめを語る",
+  "videoTitle": "【AIガチャ卒業講座】#3｜著者名もページ数も完璧な論文、調べたら3本中2本が存在しない：ハルシネーションの正体",
+  "summary": [
+   "業界の参考論文を3本挙げてもらったら、著者名、掲載誌、発行年、ページ番号までピシッとそろったリストが返ってきた。ところがデータベースで検索してみると、そのうち2本はこの世に存在しない論文でした。",
+   "悪気があるわけでもサボっているわけでもないのに、なぜAIはここまで堂々と作り話（ハルシネーション）をするのでしょうか。図書館まるごと1つ分の文章を1枚のパラメータの板に圧縮したとき、そこに何が残って何テキストが消えたのかを見ていきます。"
+  ],
+  "takeaways": [
+   "AIがもっともらしい作り話をしやすい地雷原（マイナーな出典、具体的なページ番号、学習カットオフ後の出来事、実在しない関数名）の見分け方",
+   "事実や根拠が必要なときはWeb検索をオンにして出典リンクを出させ、必ずリンク先の原文を自分の目で開いてから資料に載せる手順"
+  ],
+  "gameTitle": "ファクトチェッカー",
+  "duration": 458,
+  "video": {
+   "youtube": "4FXlThrZ8B0",
+   "published": "2026-11-20T02:41:02-08:00"
+  },
+  "chapters": [
+   {
+    "at": 0,
+    "title": "3本中2本は作り話",
+    "text": [
+     [
+      0,
+      "前回の最後で、小林さんはAIに、リモートワークと生産性についての論文を3本挙げてもらいました。返ってきた参考文献には、著者、雑誌名、発行年、巻号、ページ数まで、全部そろっています。1本目は、検索するとちゃんと出てきました。2本目は、雑誌自体は実在します。でも、その号のどこにもそんな論文は載っていません。3本目に至っては、著者すら見つかりません。3本のうち2本が作り話なのに、AIには迷いがまったくありませんでした。"
+     ]
+    ]
+   },
+   {
+    "at": 46,
+    "title": "自然につながるが、確かめていない",
+    "text": [
+     [
+      46,
+      "2本目の回答を巻き戻して、札を1枚ずつ再生してみましょう。タイトルの後に雑誌名が来て、雑誌名の後に発行年、発行年の後に巻号が続きます。どの札も、自然につながっているように見えます。ただ実際には、「参考文献らしい文章」の続きを書いていただけで、しかもその「らしさ」が抜群に上手いんです。でも最初から最後まで、「この論文は本当に実在するのか」を確かめる手順は、どこにもありません。"
+     ]
+    ]
+   },
+   {
+    "at": 80,
+    "title": "学習で残るのはパターン",
+    "text": [
+     [
+      80,
+      "では、この自然さはどこから来るのでしょうか。話は「学習」の段階までさかのぼります。学習では、モデルは膨大な量の文章を読みます。読んだ文章の情報は、あの大量のつまみの中にギュッと押し込まれます。そこに残るのは、主に「パターン」と「言葉のつながり」です。たとえば、参考文献はどんな書式か、「リモートワーク」はどんな言葉と一緒に出てきやすいか、といったことです。原文の一部を覚えていることもあります。パラメータの板に埋まった、紙の切れ端のようなものです。ただ、ほとんどの文章は、一度圧縮してしまったあとで元のページをめくり直すことはできません。"
+     ],
+     [
+      123,
+      "では、どれくらいの量を読んだのでしょうか。第1話と同じLlama 3.1で見てみましょう。Metaの発表によると、学習で読んだ札は15兆枚以上。それに対して、パラメータは4050億個です。学習では、これだけの膨大な文章を使って、パラメータを何度も調整します。調整が終わったあとに残るのは、ほとんどがパターンや言葉どうしのつながりで、原文をそのまま覚えている部分はごく一部しかありません。"
+     ]
+    ]
+   },
+   {
+    "at": 160,
+    "title": "有名な古典と論文、作り話をしやすいのは？",
+    "text": [
+     [
+      160,
+      "では、画面の2つの質問を見てください。1つは古典の有名作品の冒頭、もう1つは、ある専門論文の中の一段落についての質問です。AIに答えさせたら、作り話をしやすいのはどちらだと思いますか？"
+     ],
+     [
+      180,
+      "正解は「B」です。『平家物語』の冒頭は、教科書にもネットにも、数えきれないほど載っています。こんなふうに何度も出てくる文章は、一字一句そのまま覚えていることがよくあります。でも、ある論文の37ページの一段落となると、学習のときに1、2回見たか、一度も見ていないかです。そうなると、パラメータの板に残っているのは、「論文の段落はだいたいこんな感じ」というパターンだけです。それでも、次に置く札の候補には、必ず「一番確率の高い1枚」が存在します。AIのしりとりは、自信がないからといって途中で止まったりはしないんです。"
+     ]
+    ]
+   },
+   {
+    "at": 226,
+    "title": "これが「ハルシネーション」",
+    "text": [
+     [
+      227,
+      "こんなこともありました。小林さんが興味本位で、自分のフルネームを入れて「この人を紹介して」と頼んでみたんです。するとAIは、たっぷり3段落書いてきました。「横浜生まれで、大学では音楽を専攻。ジャズピアニストとして活動し、新人賞の受賞歴もある」と。でも当の本人は、毎日デスクで表計算と向き合っている会社員で、ピアノには一度も触ったことがありません。こうした大真面目な作り話のことを、「ハルシネーション（幻覚）」と呼んでいます。"
+     ]
+    ]
+   },
+   {
+    "at": 267,
+    "title": "知識のカットオフ",
+    "text": [
+     [
+      267,
+      "大規模言語モデルの学習には、もう1つ特徴があります。身につけた知識に「ここまで」という区切りの日があることです。学習に使うデータは、ある日付で区切られています。この日を「知識のカットオフ」と呼びます。その日より後の出来事は、モデルの知識には入っていません。しかも、モデルが世の中に公開される頃には、その日から何か月も経っていることが多いんです。ですから「今いちばん新しいAIモデルは？」と聞くと、自分が知っている中で最新のものを、自信たっぷりに答えてしまいます。その後に何世代も新しいモデルが出ていることは、知らないからです。"
+     ]
+    ]
+   },
+   {
+    "at": 311,
+    "title": "Web検索",
+    "text": [
+     [
+      311,
+      "では、最近のことを聞きたいときは、どうすればいいでしょうか。ネット検索ができるAIもあります。まず検索して、見つけたウェブページを机に載せてから、それをもとに答える仕組みです。そういう回答には、たいてい出典のリンクがついています。ただ、検索できるかどうかは製品によって違いますし、同じ製品でもオン・オフの設定があったりします。オンになっていても、AIがそのときは検索せずに答えてしまうこともあります。最近の出来事を聞くときは、今回ちゃんと検索したかどうかを、まず確かめてください。"
+     ]
+    ]
+   },
+   {
+    "at": 349,
+    "title": "リンクを付けさせ、原文で確かめる",
+    "text": [
+     [
+      349,
+      "そのあと、小林さんは聞き方を変えて、「それぞれ、リンクかDOI（論文の識別番号）をつけて」と頼みました。1つずつ開いてみると、1つは「404エラー（ページが見つかりません）」でした。実はURLのリンクでさえ、AIが勝手に作ってしまうことがあるんです。残りの2本は、タイトルでネット検索して、著者と発行年が実在のものと一致した論文だけをレポートに入れました。ですから、原文の言葉を引用したいときは、必ず元の資料を探して、そのページを自分の目で確かめてください。"
+     ]
+    ]
+   },
+   {
+    "at": 391,
+    "title": "次回予告",
+    "text": [
+     [
+      392,
+      "最後に、もう1つ。ある日、小林さんは午後いっぱい、AIと一緒に提案書を直していました。翌朝、新しいチャットを開いて、こう打ちます。「昨日の続きで、第3章をもう少し短くして」。するとAIは、「どの資料でしょうか？」と聞き返してきました。昨日のやり取りは、画面の左側の履歴にちゃんと残っているのに、です。午後いっぱい話した内容が、チャットを切り替えただけでなぜ通じなくなるのか。次回はその話をします。"
+     ]
+    ]
+   },
+   {
+    "at": 428,
+    "title": "おまけ：存在しない関数",
+    "text": [
+     [
+      431,
+      "コードを書くときも、同じことが起きます。たとえば、ライブラリに存在しない関数を何気なく指定すると、いかにもそれらしいコードを書いてくることがあります。引数もコメントも、きれいにそろっています。ところが実行してみると、エラーになって「そんな属性はありません」と言われます。目で読んだだけでは気づけない間違いも、実際に動かしてみれば10秒でわかります。"
+     ]
+    ]
+   }
+  ]
+ }
+}

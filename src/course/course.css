@@ -1,0 +1,20 @@
+/* =====================================================================
+   Transcript pages (/learn/ai-gacha/) — the blog's list and paper sheet (blog.css), plus the times.
+   ===================================================================== */
+.ct-note { margin-bottom: 0; font-size: 14px; color: var(--b-ink-2); }
+.prose .ct-time {
+  margin-right: 10px; font-family: var(--mono); font-size-adjust: var(--mono-size-adjust); font-size: 12px; letter-spacing: .06em;
+  color: var(--b-ink-2); font-variant-numeric: tabular-nums;
+}
+.prose .ct-time:hover { color: var(--ink); }
+.bp-spec dd a { border-bottom: 1px solid var(--hair-2); transition: border-color .2s ease; }
+.bp-spec dd a:hover { border-color: var(--fg); }
+.ct-list { padding: clamp(56px, 7vw, 96px) 0 clamp(96px, 12vw, 160px); }
+.ct-list__all { margin-top: 40px; font-size: 14px; color: var(--slate); }
+.ct-list__all a { text-decoration: underline; text-decoration-color: var(--hair-2); text-underline-offset: 4px; }
+.ct-list__all a:hover { text-decoration-color: currentColor; }
+.ct-list .bi-row { grid-template-columns: 92px 56px minmax(0, 1fr); }
+@media (max-width: 767px) {
+  .ct-list .bi-row { grid-template-columns: auto 1fr; row-gap: 8px; }
+  .ct-list .bi-row__main { grid-column: 1 / -1; }
+}

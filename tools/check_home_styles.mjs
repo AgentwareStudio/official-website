@@ -9,6 +9,7 @@ const dist = fileURLToPath(new URL('../dist/client/', import.meta.url));
 const exists = (path) => readdirSync(join(dist, 'assets')).includes(path.replace(/^\/?assets\//, ''));
 let homes = 0;
 let otherPages = 0;
+let transcripts = 0;
 const shared = new Set();
 for (const file of readdirSync(dist, { recursive: true }).filter((f) => f.endsWith('.html'))) {
   const html = readFileSync(join(dist, file), 'utf8');
@@ -34,11 +35,15 @@ for (const file of readdirSync(dist, { recursive: true }).filter((f) => f.endsWi
     assert.equal(styles.length, 0);
     assert.equal(brandPreloads.length, 0);
     const sheets = [...head.matchAll(/<link rel="stylesheet" href="([^"]+)"/g)].map((m) => m[1]);
-    assert.equal(sheets.length, 1, `${file}: learn and 404 link the shared stylesheet only`);
+    // The transcript pages add the blog's stylesheet, after the shared one: it overrides the CJK font stacks.
+    const transcript = /data-page="(?:course|episode)"/.test(html);
+    if (transcript) transcripts++;
+    assert.ok(transcript ? sheets.length > 1 : sheets.length === 1, `${file}: learn and 404 link the shared stylesheet only`);
     shared.add(sheets[0]);
   }
 }
 assert.equal(homes, 8);
-assert.equal(otherPages, 26); // learn in en, zh and ja, 8 newsletter sign-up and 8 confirmation pages, 3 product lists and 3 product pages, plus 404
+assert.equal(transcripts, 3 * (1 + readdirSync(new URL('../src/course/data/', import.meta.url)).length)); // the list and every episode, in en, zh and ja
+assert.equal(otherPages - transcripts, 26); // learn in en, zh and ja, 8 newsletter sign-up and 8 confirmation pages, 3 product lists and 3 product pages, plus 404
 assert.equal(shared.size, 1, 'All pages share one site stylesheet');
 console.log(JSON.stringify({ homes, otherPages, fullCascadeIdentical: true, inlineAssetURLsValid: true }));
