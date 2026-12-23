@@ -1,4 +1,4 @@
-// Every page in every locale (the course introduction and the product pages in en, zh-CN and ja only), each entry listing all its language versions. Blog pages list the versions that exist (transcript pages have <lastmod> too),
+// Every page in every locale (the course introduction and the product pages in en, zh-CN and ja only), each entry listing all its language versions. Blog pages list the versions that exist (transcript and product pages have <lastmod> too),
 // with <lastmod>: when a post last changed or became visible, and for a blog index its newest such change.
 // Rendered in the Worker, so published posts appear without a build.
 import { LOCALES } from '../i18n';
@@ -37,7 +37,10 @@ export async function GET() {
     for (const c of versions) rows.push(`  <url>\n    <loc>${pageUrl(path(c), sub)}</loc>\n${alts}  </url>\n`);
   }
   rows.push(...entries(productAlternates()));
-  for (const p of PRODUCTS) rows.push(...entries(productAlternates(p.slug)));
+  for (const p of PRODUCTS) {
+    const versions = productAlternates(p.slug);
+    rows.push(...entries(versions, new Map(Object.values(versions).map((path) => [path, new Date(p.updated)]))));
+  }
   const transcripts = courseLastmod();
   rows.push(...entries(courseAlternates(), transcripts));
   for (const e of EPISODES) rows.push(...entries(courseAlternates(e.id), transcripts));

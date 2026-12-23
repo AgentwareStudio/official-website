@@ -91,6 +91,107 @@ export function UseCases({ copy }: { copy: ProductCopy }) {
   );
 }
 
+/** What the product is: a plain definition beside its key facts. */
+export function Overview({ o }: { o: NonNullable<ProductCopy['overview']> }) {
+  return (
+    <section className="pd-block" aria-labelledby="pd-overview-t">
+      <div className="wrap pd-split">
+        <div>
+          <h2 className="pd-h2 is-small" id="pd-overview-t">{o.title}</h2>
+          {o.body.map((p) => <p key={p} className="pd-lead">{p}</p>)}
+        </div>
+        <dl className="pd-facts">
+          {o.facts.map((f) => <div key={f.label}><dt>{f.label}</dt><dd>{f.value}</dd></div>)}
+        </dl>
+      </div>
+    </section>
+  );
+}
+
+/** Everything the product does, group by group. */
+export function Capabilities({ c }: { c: NonNullable<ProductCopy['capabilities']> }) {
+  return (
+    <section className="pd-block" aria-labelledby="pd-caps-t">
+      <div className="wrap">
+        <div className="pd-head">
+          <h2 className="pd-h2" id="pd-caps-t">{c.title}</h2>
+          <p className="pd-lead">{c.lead}</p>
+        </div>
+        <ul className="pd-caps">
+          {c.items.map((it) => (
+            <li key={it.title}>
+              <h3>{it.title}</h3>
+              <p>{it.body}</p>
+              <ul>{it.points.map((p) => <li key={p}>{p}</li>)}</ul>
+            </li>
+          ))}
+        </ul>
+      </div>
+    </section>
+  );
+}
+
+/** The product against the usual way. On narrow screens each row stacks and its cells name their column. */
+export function Compare({ c }: { c: NonNullable<ProductCopy['compare']> }) {
+  return (
+    <section className="pd-block" aria-labelledby="pd-compare-t">
+      <div className="wrap">
+        <h2 className="pd-h2" id="pd-compare-t">{c.title}</h2>
+        <table className="pd-compare" aria-labelledby="pd-compare-t">
+          <thead><tr>{c.head.map((h) => <th key={h} scope="col">{h}</th>)}</tr></thead>
+          <tbody>
+            {c.rows.map(([what, ...cells]) => (
+              <tr key={what}>
+                <th scope="row">{what}</th>
+                {cells.map((cell, i) => <td key={i} data-label={c.head[i + 1]}>{cell}</td>)}
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+    </section>
+  );
+}
+
+/** When the product fits and when it does not, side by side. */
+export function Fit({ f }: { f: NonNullable<ProductCopy['fit']> }) {
+  return (
+    <section className="pd-block" aria-labelledby="pd-fit-t">
+      <div className="wrap">
+        <h2 className="pd-h2" id="pd-fit-t">{f.title}</h2>
+        <div className="pd-fit">
+          {f.groups.map((g) => (
+            <div key={g.label}>
+              <h3>{g.label}</h3>
+              <ul className="pd-trust__list">{g.items.map((t) => <li key={t}>{t}</li>)}</ul>
+            </div>
+          ))}
+        </div>
+      </div>
+    </section>
+  );
+}
+
+/** From the first request to daily use, in order. */
+export function Steps({ s }: { s: NonNullable<ProductCopy['steps']> }) {
+  return (
+    <section className="pd-block" aria-labelledby="pd-steps-t">
+      <div className="wrap">
+        <h2 className="pd-h2" id="pd-steps-t">{s.title}</h2>
+        <ol className="pd-steps">
+          {s.items.map((it, i) => (
+            <li key={it.title}>
+              <span className="pd-case__no" aria-hidden="true">{String(i + 1).padStart(2, '0')}</span>
+              <h3>{it.title}</h3>
+              <p>{it.body}</p>
+            </li>
+          ))}
+        </ol>
+      </div>
+    </section>
+  );
+}
+
 export function TrustList({ copy }: { copy: ProductCopy }) {
   return (
     <section className="pd-block pd-trust" aria-labelledby="pd-trust-t">

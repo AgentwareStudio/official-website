@@ -155,8 +155,9 @@ Every page has a Markdown version at its URL plus `index.md`, the [llmstxt.org](
 
 - Site pages (`src/markdown.ts`): built with the static pages from the same copy as the HTML (`content.ts` and the locale's messages), section by section; they are not converted from the HTML. `/agentware.md`, the standalone English guide, is the home page and the curriculum page in one document.
 - Blog pages (`src/blog/markdown.ts`): rendered in the Worker from the stored Markdown (`body_md`) under a header with title, summary, author, dates, the page URL and the other languages. A blog index lists its posts.
-- `/llms.txt` ([llmstxt.org](https://llmstxt.org/)) links the Markdown versions and the 20 newest posts; `/llms-full.txt` is `/agentware.md`, the English course transcripts and every published post. Both render in the Worker, so they follow publishing without a build, and share the blog's five-minute edge cache (the publish script purges them).
-- Structured data (`src/structured.ts`): every page carries the studio (`Organization`) and the site (`WebSite`) as JSON-LD; a post adds `BlogPosting` and a `BreadcrumbList`.
+- `/llms.txt` ([llmstxt.org](https://llmstxt.org/)) links the Markdown versions and the 20 newest posts; `/llms-full.txt` is `/agentware.md`, the English product pages, the English course transcripts and every published post. Both render in the Worker, so they follow publishing without a build, and share the blog's five-minute edge cache (the publish script purges them).
+- Structured data (`src/structured.ts`): every page carries the studio (`Organization`) and the site (`WebSite`) as JSON-LD; a post adds `BlogPosting` and a `BreadcrumbList`; a product adds `SoftwareApplication`, its questions as `FAQPage` and a `BreadcrumbList`.
+- Product pages (`src/products/`): HTML, Markdown and structured data come from the same copy (`strings/<locale>.json`). Other companies use the name VoxNexus too, so the title, the definition and one question say who makes this one. When a product's copy changes, set `updated` in its `product.ts`: it is the page's `dateModified` and its `<lastmod>` in the sitemap.
 
 `wrangler.jsonc` sends `/llms.txt` and `/llms-full.txt` to the Worker first (the blog's Markdown falls under `/blog/*`). `tools/check_routes.mjs` checks every sitemap page's Markdown version, its alternate link and its structured data.
 

@@ -1,10 +1,10 @@
 {
   "meta": {
-    "title": "VoxNexus — Hand work over, by voice | Agentware Studio",
-    "description": "VoxNexus is a voice AI agent platform: create an agent by speaking, and let it handle real work over voice. Connected to your business systems, it looks up records, logs requests, and hands calls over."
+    "title": "VoxNexus — Enterprise voice AI agent platform | Agentware Studio",
+    "description": "VoxNexus by Agentware Studio is an enterprise voice AI agent platform that runs on your own servers. Its agents answer calls, call out, join Teams meetings, and get work done in your business systems."
   },
   "name": "VoxNexus",
-  "summary": "A voice AI agent platform: describe an agent aloud, and it handles real work through natural conversation.",
+  "summary": "An enterprise voice AI agent platform that runs on your own servers: describe the agent you need, and it takes the calls and gets the work done in your business systems.",
   "features": [
     "Natural voice conversations with instant barge-in across languages",
     "Lookups, intake, bookings, and updates across connected business systems",
@@ -12,13 +12,15 @@
     "Seamless hand-over between agents and staff with full conversation context",
     "Admin Agent creates and configures Voice Agents",
     "Admin Agent diagnoses call failures and answers how-to questions",
-    "Per-action rules (allow, confirm with the caller, or refuse), human approval for key changes, and full audit logs",
-    "Runs on your own servers"
+    "Per-action rules (allow, confirm with the customer, or refuse), human approval for key changes, and full audit logs",
+    "Runs on your own servers",
+    "Outbound campaigns with calling hours, concurrency and redial rules, skipping do-not-call numbers",
+    "Human operator desk with queues, hand-over summaries, outcomes and callback records"
   ],
   "hero": {
     "eyebrow": "PRODUCT // VOXNEXUS",
     "title": "Hand work over,\nby voice",
-    "lead": "Create AI agents just by speaking. They take the call and see the job through.",
+    "lead": "Just describe the AI agent you need. It takes the call and sees the job through.",
     "film": "Watch the 90-second film"
   },
   "shift": {
@@ -91,7 +93,233 @@
       "Executes only explicitly permitted operations",
       "Requires human approval for important changes",
       "Logs every operation and lets you restore earlier settings",
-      "Runs on your own servers so call records stay inside the company"
+      "Runs on your own servers, where call records are stored"
+    ]
+  },
+  "overview": {
+    "title": "What is VoxNexus?",
+    "body": [
+      "VoxNexus is an enterprise voice AI agent platform developed by Agentware Studio. It runs on your own servers. Its Voice Agents answer calls in natural conversation, run outbound campaigns, and join Teams meetings, completing lookups, intake, bookings and updates in the business systems you connect.",
+      "Administrators describe what they need in everyday language; the Admin Agent drafts the configuration, and it goes live once reviewed and approved. Your company decides what each agent may do, what needs the customer’s consent, and what it must refuse."
+    ],
+    "facts": [
+      {
+        "label": "Category",
+        "value": "Enterprise voice AI agent platform"
+      },
+      {
+        "label": "Developer",
+        "value": "Agentware Studio"
+      },
+      {
+        "label": "Deployment",
+        "value": "Your own servers, one separate environment per company"
+      },
+      {
+        "label": "Used for",
+        "value": "Inbound calls, outbound campaigns, Teams meetings"
+      },
+      {
+        "label": "System connections",
+        "value": "Your existing business systems, through MCP and APIs"
+      },
+      {
+        "label": "Spoken languages",
+        "value": "English, Japanese, Chinese and more, depending on the voice model you choose"
+      },
+      {
+        "label": "Languages for admins",
+        "value": "English, Japanese, Chinese"
+      },
+      {
+        "label": "Target response time",
+        "value": "1.2 seconds median, including the model provider’s processing"
+      },
+      {
+        "label": "First released",
+        "value": "November 25, 2026"
+      }
+    ]
+  },
+  "capabilities": {
+    "title": "What it can do",
+    "lead": "From picking up the phone to finishing the job and keeping the record.",
+    "items": [
+      {
+        "title": "Answer calls",
+        "body": "Natural conversation in real time. Callers can interrupt whenever they like.",
+        "points": [
+          "Send calls to different agents by number called and time of day",
+          "Keep to one language, or follow the caller’s"
+        ]
+      },
+      {
+        "title": "Work in your business systems",
+        "body": "It looks things up and logs them during the call, so nobody waits for a callback.",
+        "points": [
+          "Look up customers, orders, stock and internal documents",
+          "Open tickets and change bookings once the customer agrees",
+          "If a write cannot be confirmed, flag the call as needing verification instead of retrying automatically"
+        ]
+      },
+      {
+        "title": "Hand over to people",
+        "body": "When a person should take over, the whole story goes with the call.",
+        "points": [
+          "Transfer between agents, with identity checks carried over",
+          "Queue callers when every operator is busy",
+          "Show operators a summary and the conversation before they pick up",
+          "Record outcomes and callback times"
+        ]
+      },
+      {
+        "title": "Call out in bulk",
+        "body": "Delivery changes and inspection reminders, worked through from a list.",
+        "points": [
+          "Build lists from phone book groups or CSV files",
+          "Set calling hours, concurrency and redial rules",
+          "Skip do-not-call numbers automatically",
+          "Pause and resume at any time"
+        ]
+      },
+      {
+        "title": "Join Teams meetings",
+        "body": "It attends like a colleague and answers participants’ questions.",
+        "points": [
+          "Can be set to answer only when called by name",
+          "Keeps no recording or transcript of the meeting"
+        ]
+      },
+      {
+        "title": "Create and adjust agents by asking",
+        "body": "Tell the Admin Agent what you need, and it drafts the setup.",
+        "points": [
+          "Every change is proposed first and made only after you confirm",
+          "Works only within the permissions of the person using it",
+          "Try an agent by talking to it in the browser before release"
+        ]
+      },
+      {
+        "title": "Teach your way of working with Skills",
+        "body": "Write down how your company handles things, and share it across agents.",
+        "points": [
+          "Five included: consultative selling, calming upset callers, confirming bookings, reading back key details, opening outbound calls",
+          "In English, Japanese and Chinese, all editable",
+          "Skills teach methods; they never add permissions"
+        ]
+      },
+      {
+        "title": "Permissions, approval and audit",
+        "body": "Decide who can change what, and who signs off.",
+        "points": [
+          "Permissions by role, so people can do only what their job requires",
+          "Approval for key changes such as releases and credentials",
+          "Credentials for connected systems are stored encrypted"
+        ]
+      },
+      {
+        "title": "Records, diagnosis and recovery",
+        "body": "When something goes wrong, find out why and go back.",
+        "points": [
+          "Turn recordings and transcripts on or off separately, and set how long to keep them",
+          "Ask the Admin Agent why calls failed and which were affected",
+          "A backup voice model takes over if the main one stops responding",
+          "Return to an earlier version at any time"
+        ]
+      }
+    ]
+  },
+  "compare": {
+    "title": "How it differs from a phone menu",
+    "head": [
+      "Compared on",
+      "Phone menu (IVR)",
+      "VoxNexus"
+    ],
+    "rows": [
+      [
+        "Saying what you need",
+        "Listen to options, press a number",
+        "Just say it, and interrupt at any time"
+      ],
+      [
+        "How far it gets",
+        "Routing and fixed announcements",
+        "Lookups, intake, bookings and updates in business systems"
+      ],
+      [
+        "Languages",
+        "A separate set of prompts for each",
+        "One agent follows the caller’s language"
+      ],
+      [
+        "Reaching a person",
+        "Callers often start over",
+        "Passed on with a summary and the conversation"
+      ],
+      [
+        "Changing how it responds",
+        "Rework the flow and re-record",
+        "Tell the Admin Agent, confirm, release"
+      ],
+      [
+        "Requests it may not fulfill",
+        "No matching option",
+        "Refuses clearly and passes the caller to staff"
+      ]
+    ]
+  },
+  "fit": {
+    "title": "When it fits, and when it doesn’t",
+    "groups": [
+      {
+        "label": "A good fit",
+        "items": [
+          "The same calls keep coming in: stock, delivery dates, bookings, repairs",
+          "You want to answer on the spot after hours and on holidays",
+          "Call records must be stored on your own servers",
+          "You want AI to look up and log work directly in the systems you already have",
+          "Your company must control what is allowed and what needs approval"
+        ]
+      },
+      {
+        "label": "Probably not a fit",
+        "items": [
+          "You have no server for it and want a ready-to-use cloud service",
+          "Routing by keypad is all you need",
+          "You need to clone a particular person’s voice",
+          "You mainly want meeting recordings or minutes"
+        ]
+      }
+    ]
+  },
+  "steps": {
+    "title": "From request to release",
+    "items": [
+      {
+        "title": "Say what you need",
+        "body": "Tell the Admin Agent what the Voice Agent is for, which languages it speaks, and what it must not do."
+      },
+      {
+        "title": "Connect your systems",
+        "body": "Connect through MCP or APIs, test the connection, and choose the operations to hand over."
+      },
+      {
+        "title": "Set the limits",
+        "body": "Mark each operation as allowed, confirmed with the customer, or refused."
+      },
+      {
+        "title": "Try it by talking",
+        "body": "Hold a conversation in the browser and check how it responds."
+      },
+      {
+        "title": "Approve and release",
+        "body": "Review the changes and release. New calls use the new version from then on."
+      },
+      {
+        "title": "Review and improve",
+        "body": "Find problems in the call records, adjust, and release again, or return to an earlier version."
+      }
     ]
   },
   "film": {
@@ -101,8 +329,8 @@
     "title": "Questions",
     "items": [
       {
-        "q": "How is this different from an ordinary phone menu?",
-        "a": "A phone menu follows fixed menus and scripts. A VoxNexus Voice Agent understands what callers need, runs lookups, intake and updates in your connected systems, and hands over when needed."
+        "q": "How is this different from a traditional phone menu (IVR)?",
+        "a": "A traditional phone menu follows fixed options and scripts. A VoxNexus Voice Agent understands what callers need, runs lookups, intake and updates in your connected systems, and hands over when needed."
       },
       {
         "q": "Can it connect to the production system we already have?",
@@ -122,11 +350,31 @@
       },
       {
         "q": "Can it join Teams meetings?",
-        "a": "Yes. It joins the meeting and answers questions on the spot from your connected systems."
+        "a": "Yes. It joins the meeting and answers questions on the spot from your connected systems. No recording or transcript of the meeting is kept."
       },
       {
         "q": "Where does it run?",
-        "a": "On your own servers, with call records kept inside the company."
+        "a": "On your own servers, where call records are stored."
+      },
+      {
+        "q": "Does call content leave our company?",
+        "a": "Recordings, transcripts and operation logs are stored on your own servers. Live audio is processed by the voice model you choose; with a cloud model, that audio is sent to its provider."
+      },
+      {
+        "q": "Can it make calls as well?",
+        "a": "Yes. It works through a list, following the calling hours, concurrency and redial rules you set, and skips do-not-call numbers automatically."
+      },
+      {
+        "q": "How do you keep it from doing the wrong thing?",
+        "a": "Each operation can be allowed, confirmed with the customer first, or refused. When confirmation is required, it repeats back what it is about to do and proceeds only after the customer clearly agrees. Refused operations cannot run."
+      },
+      {
+        "q": "What happens if the voice model fails?",
+        "a": "You can set a backup model. If the main one stops responding or disconnects, the backup carries on the call. If neither is available, callers hear an apology, and the call is passed to a person or ended, as you configured."
+      },
+      {
+        "q": "Who makes VoxNexus?",
+        "a": "VoxNexus is an enterprise voice AI agent platform developed by Agentware Studio and released on November 25, 2026. Other voice products share the name or have similar ones; they are unrelated to this product. The official page is on agentware.studio."
       }
     ]
   },

@@ -5,7 +5,7 @@ import type { Locale } from '../i18n';
 
 /** Shared blocks every product page can use, and `scene`: a block the product brings itself (its `scenes` map). */
 export type Section =
-  | { kind: 'hero' | 'shift' | 'useCases' | 'trust' | 'film' | 'faq' | 'ending' }
+  | { kind: 'hero' | 'shift' | 'overview' | 'capabilities' | 'useCases' | 'compare' | 'fit' | 'steps' | 'trust' | 'film' | 'faq' | 'ending' }
   | { kind: 'scene'; id: string };
 
 export interface Film {
@@ -31,6 +31,13 @@ export interface ProductCopy {
   shift: { old: string; now: string };
   useCases: { title: string; tabs: { label: string; items: { title: string; body: string }[] }[] };
   trust: { title: string; items: string[] };
+  /** Reference blocks, in plain words for readers (and AI search) deciding whether the product fits; a product may leave any out. */
+  overview?: { title: string; body: string[]; facts: { label: string; value: string }[] };
+  capabilities?: { title: string; lead: string; items: { title: string; body: string; points: string[] }[] };
+  /** `head` and every row: what is compared, the usual way, the product. */
+  compare?: { title: string; head: string[]; rows: string[][] };
+  fit?: { title: string; groups: { label: string; items: string[] }[] };
+  steps?: { title: string; items: { title: string; body: string }[] };
   film: { title: string };
   faq: { title: string; items: { q: string; a: string }[] };
   ending: { title: string; again: string; all: string };
@@ -43,6 +50,8 @@ export interface Product<C extends ProductCopy = ProductCopy> {
   status: 'new' | 'beta' | 'ga';
   /** ISO date, for the structured data and the list order. */
   released: string;
+  /** ISO date the page's content last changed (structured data, the sitemap's <lastmod>). */
+  updated: string;
   /** The product's own colour (CSS), used by its scenes. */
   accent: string;
   film?: Film;

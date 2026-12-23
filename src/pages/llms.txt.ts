@@ -42,7 +42,7 @@ export async function GET() {
     ...PRODUCTS.flatMap((p) => PRODUCT_LOCALES.map((c) => {
       const copy = copyOf(p, c);
       const lang = LOCALES.find((l) => l.code === c)!.label;
-      return `- [${label(copy.name)}${c === 'en' ? '' : ` (${lang})`}](${md(productPath(c, p.slug))}): ${c === 'en' ? `${copy.summary} What it does, the systems it connects to, how agents are created with the Admin Agent, the limits it keeps, use cases and questions.` : `The ${copy.name} product page in ${lang}.`}`;
+      return `- [${label(copy.name)}${c === 'en' ? '' : ` (${lang})`}](${md(productPath(c, p.slug))}): ${c === 'en' ? `${copy.summary} Definition and key facts, capabilities, use cases, comparison with phone menus, when it fits and when it does not, steps to release, and questions.` : `The ${copy.name} product page in ${lang}.`}`;
     })),
   ].join('\n');
   const inLang = (c: string) => LOCALES.find((l) => l.code === c)!.label;
@@ -63,7 +63,7 @@ Every page has a Markdown version at its URL plus \`index.md\` (\`/zh/learn/\` â
 
 - [Agentware Guide](${SITE}/agentware.md): Comprehensive standalone Markdown guide covering the core definition, paradigm shift (Tool, Copilot, and Delegation eras), what Agentware is not, deterministic core and agentic control plane architecture, the eight-step execution loop, the four pillars, the six manifesto principles, studio initiatives and the open curriculum.
 - [Agentware Studio](${md('/')}): Official multilingual website presenting the Agentware paradigm, architecture comparison, execution loop, four foundational pillars, and manifesto.
-- [Full text](${SITE}/llms-full.txt): Full text of the Agentware Guide, the English course transcripts, and every published blog post, in one file.
+- [Full text](${SITE}/llms-full.txt): Full text of the Agentware Guide, the English product pages and course transcripts, and every published blog post, in one file.
 - [Public Access Policy](${SITE}/auth.md): Audience, anonymous access policy, and GET request instructions for AI agents, bots, and automated clients; all public pages and documentation require no registration, credentials, or Authorization header.
 
 ## Products

@@ -135,7 +135,7 @@ export async function guideMarkdown() {
   await useLocale('en');
   const { hero, LINKS } = C;
   const links = [
-    ['Official website', `${SITE}/`], ['Blog', `${SITE}/blog/`], ['Courses & labs', `${SITE}/learn/`], ['Course platform', LINKS.learn],
+    ['Official website', `${SITE}/`], ['Products', `${SITE}/products/`], ['Blog', `${SITE}/blog/`], ['Courses & labs', `${SITE}/learn/`], ['Course platform', LINKS.learn],
     ['GitHub', LINKS.github], ['X (Twitter)', LINKS.x], ['YouTube', LINKS.youtube],
   ].map(([k, v]) => `- **${k}**: ${v}`).join('\n');
   const home = homeBody().replace(/\n\n## Links\n[\s\S]*$/, '');

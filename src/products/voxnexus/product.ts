@@ -28,6 +28,7 @@ export const voxnexus: Product<VoxCopy> = {
   slug: 'voxnexus',
   status: 'new',
   released: '2026-11-25',
+  updated: '2026-12-23',
   accent: '#4f5bd5',
   // The 90-second film is added here once it is delivered (`film`); until then the page has no film block.
   sections: [
@@ -38,7 +39,12 @@ export const voxnexus: Product<VoxCopy> = {
     { kind: 'scene', id: 'connect' },
     { kind: 'scene', id: 'forge' },
     { kind: 'scene', id: 'boundary' },
+    { kind: 'overview' },
+    { kind: 'capabilities' },
     { kind: 'useCases' },
+    { kind: 'compare' },
+    { kind: 'fit' },
+    { kind: 'steps' },
     { kind: 'film' },
     { kind: 'faq' },
     { kind: 'ending' },
