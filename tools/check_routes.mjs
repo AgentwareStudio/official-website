@@ -96,6 +96,7 @@ async function check(path, kind, visit = 'first') {
       expect(response.status === 200, 'llms-full.txt must return HTTP 200');
       expect(/^text\/plain\s*;\s*charset=utf-8$/i.test(type), 'llms-full.txt must declare UTF-8');
       expect(text.startsWith('# Agentware\n') && text.includes('## The Agentware Manifesto'), 'llms-full.txt must start with the Agentware guide');
+      expect(EPISODES.every((e) => text.includes(`Source: https://agentware.studio/learn/ai-gacha/${e}/\n`)), 'llms-full.txt must include every English transcript');
     } else if (kind === 'markdown') {
       expect(response.status === 200, 'Markdown version must return HTTP 200');
       expect(/^text\/markdown\s*;\s*charset=utf-8$/i.test(type), 'Markdown version must declare UTF-8 Markdown');

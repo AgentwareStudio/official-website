@@ -17,7 +17,7 @@ export interface Transcript {
   /** `at` and each paragraph's time: seconds from the start of the video. */
   chapters: { at: number; title: string | null; text: [at: number, text: string][] }[];
 }
-export type Episode = { id: string; season: number; number: number; /** Its mini-game is on the course site. */ game: boolean } & Record<CourseLang, Transcript>;
+export type Episode = { id: string; season: number; number: number; /** Its mini-game is on the course site. */ game: boolean; /** The day its content last changed (YYYY-MM-DD). */ updated: string } & Record<CourseLang, Transcript>;
 
 export const EPISODES = Object.values(import.meta.glob<Episode>('./data/*.json', { eager: true, import: 'default' }))
   .sort((a, b) => a.season - b.season || a.number - b.number);
@@ -37,6 +37,17 @@ export const transcriptsPath = (code: Locale) => `${coursePath(code)}transcripts
 /** A page's language versions (paths). */
 export const courseAlternates = (id?: string) =>
   Object.fromEntries(LEARN_LOCALES.map((c) => [c, id ? episodePath(c, id) : coursePath(c)])) as Partial<Record<Locale, string>>;
+
+/** When each transcript page last changed; the list changes with its newest episode. */
+export function courseLastmod() {
+  const dates = new Map<string, Date>();
+  const newest = new Date(EPISODES.map((e) => e.updated).sort().reverse()[0]);
+  for (const c of LEARN_LOCALES) {
+    dates.set(coursePath(c), newest);
+    for (const e of EPISODES) dates.set(episodePath(c, e.id), new Date(e.updated));
+  }
+  return dates;
+}
 
 export const heading = (t: Transcript) => `${t.label} · ${t.title}`;
 export const clock = (s: number) => `${Math.floor(s / 60)}:${String(s % 60).padStart(2, '0')}`;

@@ -1,9 +1,10 @@
-// /llms-full.txt: the Agentware guide (/agentware.md, a static file) followed by every published post in full,
-// newest first. Rendered in the Worker, so new posts appear without a build.
+// /llms-full.txt: the Agentware guide (/agentware.md, a static file), the English course transcripts, then every
+// published post in full, newest first. Rendered in the Worker, so new posts appear without a build.
 import { env } from 'cloudflare:workers';
 import { postMarkdown } from '../blog/markdown';
 import { withBlog } from '../blog/source';
 import type { Post } from '../blog/types';
+import { transcriptsMarkdown } from '../course/markdown';
 
 export const prerender = false;
 
@@ -14,6 +15,6 @@ export async function GET({ request }: { request: Request }) {
   const byId = new Map<string, Post[]>();
   for (const p of rows) byId.set(p.id, [...(byId.get(p.id) ?? []), p]);
   const posts = rows.map((p) => postMarkdown(p, byId.get(p.id)!.filter((o) => o !== p)));
-  const text = [await guide.text(), ...posts].map((s) => s.trim()).join('\n\n---\n\n') + '\n';
+  const text = [await guide.text(), transcriptsMarkdown('en'), ...posts].map((s) => s.trim()).join('\n\n---\n\n') + '\n';
   return new Response(text, { headers: { 'Content-Type': 'text/plain; charset=utf-8' } });
 }

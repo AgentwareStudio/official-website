@@ -63,7 +63,7 @@ Every page has a Markdown version at its URL plus \`index.md\` (\`/zh/learn/\` â
 
 - [Agentware Guide](${SITE}/agentware.md): Comprehensive standalone Markdown guide covering the core definition, paradigm shift (Tool, Copilot, and Delegation eras), what Agentware is not, deterministic core and agentic control plane architecture, the eight-step execution loop, the four pillars, the six manifesto principles, studio initiatives and the open curriculum.
 - [Agentware Studio](${md('/')}): Official multilingual website presenting the Agentware paradigm, architecture comparison, execution loop, four foundational pillars, and manifesto.
-- [Full text](${SITE}/llms-full.txt): The Agentware Guide followed by every published blog post in full, in one file.
+- [Full text](${SITE}/llms-full.txt): Full text of the Agentware Guide, the English course transcripts, and every published blog post, in one file.
 - [Public Access Policy](${SITE}/auth.md): Audience, anonymous access policy, and GET request instructions for AI agents, bots, and automated clients; all public pages and documentation require no registration, credentials, or Authorization header.
 
 ## Products

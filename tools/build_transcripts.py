@@ -11,7 +11,7 @@ repository is public too, so unreleased episodes must not appear in it). Sources
   <course>/release.json                whether the episode's mini-game is on the course site
 Subtitles and script must agree word for word, or the build stops: a transcript has to be what the video says.
 """
-import argparse, bisect, difflib, json, pathlib, re, sys, unicodedata
+import argparse, bisect, datetime, difflib, json, pathlib, re, sys, unicodedata
 
 import yaml
 
@@ -108,6 +108,13 @@ if __name__ == '__main__':
     released = json.loads((a.course / 'release.json').read_text(encoding='utf-8'))['production']
     built = {ep: episode(ep, videos, a.library, a.course, released) for ep, videos in published.items()}
     OUT.mkdir(parents=True, exist_ok=True)
+    # The sitemap's <lastmod>: the day an episode's content last changed, kept when a rebuild changes nothing.
+    today = datetime.date.today().isoformat()
+    for ep, data in built.items():
+        path = OUT / f'{ep}.json'
+        old = json.loads(path.read_text(encoding='utf-8')) if path.exists() else {}
+        updated = old.pop('updated', None)
+        data['updated'] = updated if updated and old == data else today
     for old in OUT.glob('*.json'):
         old.unlink()
     for ep, data in built.items():

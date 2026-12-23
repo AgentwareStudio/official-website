@@ -1,7 +1,7 @@
 // What the routes need for the transcript pages: their static paths and each page's head with its structured data.
 import { LINKS } from '../content';
 import { LEARN_LOCALES, LOCALES, localeHref, type Locale } from '../i18n';
-import { SITE } from '../meta';
+import { SITE, short } from '../meta';
 import type { Doc } from '../products/pages';
 import { EPISODES, courseAlternates, courseLang, coursePath, courseUi, episodePath, findEpisode, heading, watchLinks } from './index';
 
@@ -25,6 +25,17 @@ const trail = (code: Locale): [string, string][] => [
   ['Agentware Studio', localeHref(code, '/')], [courseUi(code).learn, localeHref(code, '/learn/')], [courseUi(code).course, coursePath(code)],
 ];
 
+/** A search description: the summary's leading sentences that fit in a result, never cut inside one if avoidable. */
+function describe(text: string, max = 160) {
+  if (text.length <= max) return text;
+  let out = '';
+  for (const s of text.match(/[^.!?。！？]+[.!?。！？]+["”」]?\s*/g) ?? []) {
+    if ((out + s).trimEnd().length > max) break;
+    out += s;
+  }
+  return out.trimEnd() || short(text);
+}
+
 export function courseDoc(code: Locale): Doc {
   const ui = courseUi(code);
   const path = coursePath(code);
@@ -47,12 +58,12 @@ export function episodeDoc(id: string, code: Locale): Doc {
   const t = e[courseLang(code)];
   const ui = courseUi(code);
   const path = episodePath(code, id);
-  const description = t.summary[0];
+  const description = describe(t.summary[0]);
   return {
     title: ui.episodeTitle(t.title, t.label), description, path, alternates: courseAlternates(id),
     graph: [{
       '@type': 'LearningResource', '@id': `${SITE + path}#transcript`, name: heading(t), description: t.summary.join(code === 'en' ? ' ' : ''), url: SITE + path, mainEntityOfPage: SITE + path,
-      learningResourceType: 'Transcript', inLanguage: code, isAccessibleForFree: true,
+      learningResourceType: 'Transcript', inLanguage: code, isAccessibleForFree: true, dateModified: e.updated,
       teaches: t.takeaways, author: ORG, publisher: { '@id': ORG['@id'] }, isPartOf: course(code),
       video: {
         '@type': 'VideoObject', name: t.videoTitle, description, inLanguage: code, uploadDate: t.video.published,
