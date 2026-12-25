@@ -15,7 +15,7 @@ const organization = {
   url: `${SITE}/`,
   // An unversioned copy of src/assets/brand (tools/astro_site.mjs), so the URL stays stable.
   logo: { '@type': 'ImageObject', url: `${SITE}/brand/agentware_icon_app_dark_180.png`, width: 180, height: 180 },
-  email: 'dev@agentware.studio',
+  email: LINKS.email,
   sameAs: [LINKS.github, LINKS.x, LINKS.youtube, ...Object.values(LINKS.youtubeByLocale), LINKS.bilibili],
 };
 

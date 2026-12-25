@@ -784,6 +784,10 @@ html.js .dock.is-docked::before { transform: scaleX(1); }
 .site-footer__links a { color: var(--slate); transition: color .2s ease; }
 .site-footer__links a:hover { color: var(--fg); }
 .screen--last .site-footer { padding: clamp(24px, 4.4vh, 48px) 0; }
+/* narrow desktops: keep the footer on one line, or the last home screen outgrows the viewport */
+@media (min-width: 1024px) and (max-width: 1099px) {
+  .site-footer__row, .site-footer__links { gap: 12px; }
+}
 
 /* 05 pillars without the side column */
 .pillars-x__tabs { grid-column: 1 / 6; margin-top: 0; align-self: center; }

@@ -91,6 +91,10 @@ ${posts ? `\n## Latest posts\n\n${posts}\n` : ''}
 
 ${languages}
 
+## Contact
+
+- [Email](mailto:${LINKS.email}): The studio's general contact address.
+
 ## Optional
 
 - [GitHub](${LINKS.github}): Official Agentware Studio organization and open-source repositories.

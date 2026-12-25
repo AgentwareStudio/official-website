@@ -2,6 +2,8 @@
 // Headings use "|" between phrases (line may wrap there) and "\n" for a forced line break.
 
 export const LINKS = {
+  // the studio's public contact address, shown in the footer of every page
+  email: 'hello@agentware.studio',
   github: 'https://github.com/AgentwareStudio',
   x: 'https://x.com/AgentwareStudio',
   youtube: 'https://www.youtube.com/@agentwarestudio',

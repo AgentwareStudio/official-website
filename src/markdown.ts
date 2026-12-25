@@ -82,7 +82,7 @@ function homeBody() {
       + (it.href && it.action ? `\n\n[${label(text(it.action).replace(/\s*[↗→]$/, ''))}](${it.href.startsWith('http') ? it.href : SITE + href(it.href)})` : '')
       + (it.href === '/learn/' && ui.learnNote ? `\n\n${ui.learnNote} 中文 · English · 日本語` : '')).join('\n\n'));
 
-  out.push(`## Links\n\n- GitHub: ${LINKS.github}\n- X: ${LINKS.x}\n- YouTube: ${youtubeLink()}\n- Bilibili: ${LINKS.bilibili}\n- Course site: ${LINKS.learn}`);
+  out.push(`## Links\n\n- Email: ${LINKS.email}\n- GitHub: ${LINKS.github}\n- X: ${LINKS.x}\n- YouTube: ${youtubeLink()}\n- Bilibili: ${LINKS.bilibili}\n- Course site: ${LINKS.learn}`);
   return out.join('\n\n');
 }
 
@@ -136,7 +136,7 @@ export async function guideMarkdown() {
   const { hero, LINKS } = C;
   const links = [
     ['Official website', `${SITE}/`], ['Products', `${SITE}/products/`], ['Blog', `${SITE}/blog/`], ['Courses & labs', `${SITE}/learn/`], ['Course platform', LINKS.learn],
-    ['GitHub', LINKS.github], ['X (Twitter)', LINKS.x], ['YouTube', LINKS.youtube],
+    ['Email', LINKS.email], ['GitHub', LINKS.github], ['X (Twitter)', LINKS.x], ['YouTube', LINKS.youtube],
   ].map(([k, v]) => `- **${k}**: ${v}`).join('\n');
   const home = homeBody().replace(/\n\n## Links\n[\s\S]*$/, '');
   return `# Agentware\n\n> ${text(hero.intro)}\n\n${links}\n\n${home}\n\n${learnBody()}\n`;

@@ -255,6 +255,7 @@ export function Footer() {
           <a href={LINKS.github} target="_blank" rel="noopener">GitHub</a>
           <a href={LINKS.x} target="_blank" rel="noopener">X</a>
           <a href={youtubeLink()} target="_blank" rel="noopener">YouTube</a>
+          <a href={`mailto:${LINKS.email}`}>{LINKS.email}</a>
         </nav>
       </div>
     </footer>
